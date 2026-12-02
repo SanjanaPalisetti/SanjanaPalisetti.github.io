@@ -1,35 +1,22 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Who Pays, Who Profits · Sanjana Palisetti</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../kite.css">
+<script>try{var r=document.documentElement,th=localStorage.getItem('kite-theme'),ac=localStorage.getItem('kite-accent-v2');if(th==='dark'||th==='light')r.setAttribute('data-theme',th);if(ac&&ac!=='plum')r.setAttribute('data-accent',ac);}catch(e){}</script>
 <style>
+/* Themed with Kite UI: every colour below is a Kite token, so light, dark and accent follow the main site */
 :root{
-  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF3; --ink:#16202C; --muted:#5B6774; --line:#D6DCE4;
-  --accent:#1F4E8C; --accent-ink:#FFFFFF; --accent-tint:#E4ECF8;
-  --good:#1E7B5A; --good-tint:#DFF3EA; --bad:#B5443A; --bad-tint:#FBE5E2;
-  --flag:#9A5B05; --flag-tint:#FFF1D6; --flag-line:#F0C778;
-  --shadow:0 1px 2px rgba(22,32,44,.06), 0 8px 24px -12px rgba(22,32,44,.18);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0F1317; --surface:#171D24; --surface-2:#1F2730; --ink:#E7ECF2; --muted:#98A4B3; --line:#2B343E;
-    --accent:#8AB6F2; --accent-ink:#0F1317; --accent-tint:#1C2C42;
-    --good:#4FC593; --good-tint:#153126; --bad:#F08A80; --bad-tint:#3A1D1B;
-    --flag:#F0B44C; --flag-tint:#33260F; --flag-line:#6B4E14;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0F1317; --surface:#171D24; --surface-2:#1F2730; --ink:#E7ECF2; --muted:#98A4B3; --line:#2B343E;
-  --accent:#8AB6F2; --accent-ink:#0F1317; --accent-tint:#1C2C42;
-  --good:#4FC593; --good-tint:#153126; --bad:#F08A80; --bad-tint:#3A1D1B;
-  --flag:#F0B44C; --flag-tint:#33260F; --flag-line:#6B4E14;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  --bg:var(--k-bg); --surface:var(--k-raised); --surface-2:var(--k-surface); --ink:var(--k-ink); --muted:var(--k-muted); --line:var(--k-line-strong);
+  --accent:var(--k-accent); --accent-ink:var(--k-on-accent); --accent-tint:var(--k-accent-soft);
+  --good:var(--k-success); --good-tint:var(--k-success-soft); --bad:var(--k-danger); --bad-tint:var(--k-danger-soft);
+  --flag:var(--k-warning); --flag-tint:var(--k-warning-soft); --flag-line:color-mix(in srgb, var(--k-warning) 45%, transparent);
+  --shadow:var(--k-shadow-sm);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--k-font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:780px;margin:0 auto;padding-block:28px 64px;padding-inline:16px}
-h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--k-font-display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 /* header */
@@ -100,7 +87,7 @@ header{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
 
 /* summary */
 .score{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;margin-bottom:22px}
-.score .big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(44px,9vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.score .big{font-family:var(--k-font-display);font-size:clamp(44px,9vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em}
 .score .big small{font-size:.45em;color:var(--muted);font-weight:500}
 .score p{margin:0;color:var(--muted);max-width:52ch}
 .sumlist{display:flex;flex-direction:column;gap:14px}
@@ -130,7 +117,7 @@ header{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 details.raw{margin-top:14px}
 details.raw summary{cursor:pointer;color:var(--muted);font-size:14px}
-textarea#rawsum{width:100%;min-height:220px;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea#rawsum{width:100%;min-height:220px;margin-top:8px;font-family:var(--k-font-mono);font-size:12.5px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
 footer{margin-top:28px;color:var(--muted);font-size:13px;max-width:66ch}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -171,7 +158,7 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-tint);border-rad
 </style>
 
 <div class="wrap">
-  <p style="margin:0 0 14px;font-size:13px"><a href="../" style="color:var(--accent)">← Sanjana Palisetti</a> · a business-model quiz I built to practise for product interviews</p>
+  <p style="margin:0 0 14px;font-size:13px"><a href="../" style="color:var(--k-accent-ink)">← Sanjana Palisetti</a> · a business-model quiz I built to practise for product interviews</p>
   <header>
     <div class="masthead">
       <div>
