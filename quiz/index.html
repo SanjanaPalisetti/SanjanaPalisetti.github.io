@@ -178,7 +178,7 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-tint);border-rad
         <div class="eyebrow" id="eyebrow">Business-model rep</div>
         <h1>Who Pays, Who Profits</h1>
       </div>
-      <div class="sub">10 companies · who pays, for what, and where the profit actually sits</div>
+      <div class="sub">10 companies · who pays, for what, and where the profit sits · some questions have more than one right answer</div>
     </div>
     <div class="setbar" hidden>
       <span class="lab">Day</span>
@@ -188,14 +188,11 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-tint);border-rad
       <button class="nav" id="newerSet" type="button" aria-label="Next day">›</button>
       <button class="latest" id="latestSet" type="button">Next up</button>
     </div>
-    <div class="rules"><span>☑</span><span><b>A few questions have more than one correct answer.</b> Which ones isn't marked — select every option you think applies on any question, then press <b>Check answer</b>. A question counts as right only when your selection matches exactly. Every acronym and piece of jargon on the page is defined under <b>Terms used in this set</b> — dotted-underlined words show the definition on hover or tap.</span></div>
     <details class="gloss" id="gloss"><summary id="glossSum">Terms used in this set</summary><div class="glossbox"><input type="search" id="glossFind" placeholder="Find a term…" aria-label="Find a term"><dl class="glist" id="glossList"></dl></div></details>
     <div class="progress" id="progress" aria-label="Progress"></div>
   </header>
 
   <main id="main"></main>
-
-  <footer id="foot">This set uses the latest annual report available when it was written — the fiscal year is named in each explanation — and all figures are rounded, because the point is the shape of each model, not the decimals. Numbers inside wrong options are deliberately plausible; don't trust an option because it has a figure in it. ⚑ marks items that are new or easy to get wrong in an interview. Your answers are kept in this browser only.</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
@@ -332,7 +329,7 @@ function renderPicker(){
   document.getElementById("olderSet").disabled = idx <= 0;
   document.getElementById("newerSet").disabled = idx >= SETS.length - 1;
   document.getElementById("latestSet").disabled = nu.id === activeN;
-  eyebrow.textContent = `Business-model quiz · 10 questions · figures as of ${fmtDate(SET.date)}`;
+  eyebrow.textContent = "Business-model quiz · 10 questions";
 }
 
 function switchTo(id){
