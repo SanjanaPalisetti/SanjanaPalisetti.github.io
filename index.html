@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sanjana Palisetti: product, payments and UX. Case studies, projects and Kite UI.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Sanjana Palisetti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/*
+ * Kite UI v0.1.0
+ * A small design system for fintech interfaces: tokens + components.
+ * Framework-agnostic CSS. Prefix: k-  · License: MIT · © 2026 Sanjana Palisetti
+ *
+ * Theming
+ *   Light is the default. Dark follows the OS (prefers-color-scheme) unless
+ *   <html data-theme="light|dark"> is set explicitly.
+ *   Accent: <html data-accent="plum|persimmon|teal|magenta|amber">  (default plum)
+ */
+
+/* ───────────────────────── Tokens ───────────────────────── */
+:root {
+  /* Type */
+  --k-font-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --k-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --k-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --k-text-xs: 0.75rem;     /* 12 */
+  --k-text-sm: 0.8125rem;   /* 13 */
+  --k-text-base: 0.9375rem; /* 15 */
+  --k-text-md: 1.0625rem;   /* 17 */
+  --k-text-lg: 1.25rem;     /* 20 */
+  --k-text-xl: 1.625rem;    /* 26 */
+  --k-text-2xl: 2.125rem;   /* 34 */
+  --k-text-3xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.5rem);
+
+  /* Space (4px base) */
+  --k-space-1: 4px;  --k-space-2: 8px;  --k-space-3: 12px; --k-space-4: 16px;
+  --k-space-5: 24px; --k-space-6: 32px; --k-space-7: 48px; --k-space-8: 64px;
+
+  /* Shape + motion */
+  --k-radius-sm: 4px; --k-radius: 6px; --k-radius-lg: 10px; --k-radius-pill: 999px;
+  --k-ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Neutrals (navy-biased) */
+  --k-bg: #ffffff;
+  --k-surface: #f6f9fc;
+  --k-raised: #ffffff;
+  --k-ink: #0a2540;
+  --k-muted: #4b5d74;
+  --k-subtle: #6b7d93;
+  --k-line: #e3e8ee;
+  --k-line-strong: #c9d3de;
+
+  /* Semantic */
+  --k-success: #0b7a53; --k-success-soft: #e4f5ec;
+  --k-warning: #a1580a; --k-warning-soft: #fdf2df;
+  --k-danger:  #c22a4a; --k-danger-soft:  #fdebef;
+  --k-info:    #1b62d4; --k-info-soft:    #e9f1fe;
+
+  /* Depth */
+  --k-shadow-sm: 0 1px 2px rgba(10, 37, 64, .06), 0 2px 6px -2px rgba(50, 50, 93, .14);
+  --k-shadow-md: 0 13px 27px -5px rgba(50, 50, 93, .2), 0 8px 16px -8px rgba(0, 0, 0, .2);
+
+  /* Accent: plum (default). Deliberately not a status hue: green, amber, red and blue are reserved. */
+  --k-accent: #8a3ac2;
+  --k-accent-ink: #74309f;
+  --k-accent-soft: #f6ecfc;
+  --k-accent-2: #ff9a62;
+  --k-on-accent: #ffffff;
+
+  --k-focus: 0 0 0 3px color-mix(in srgb, var(--k-accent) 35%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --k-bg: #0b1a2e; --k-surface: #10233b; --k-raised: #142a45;
+    --k-ink: #eef3f9; --k-muted: #a8b7ca; --k-subtle: #8496ad;
+    --k-line: #21384f; --k-line-strong: #2f4a66;
+    --k-success: #34d399; --k-success-soft: #0f2e27;
+    --k-warning: #fbbf24; --k-warning-soft: #2e2612;
+    --k-danger:  #fb7185; --k-danger-soft:  #34182a;
+    --k-info:    #7cb2ff; --k-info-soft:    #13284a;
+    --k-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 6px -2px rgba(0, 0, 0, .45);
+    --k-shadow-md: 0 13px 27px -5px rgba(0, 0, 0, .5), 0 8px 16px -8px rgba(0, 0, 0, .5);
+    --k-accent: #c998f5; --k-accent-ink: #dbb8fa; --k-accent-soft: #2a1b3a;
+    --k-accent-2: #ffb07a; --k-on-accent: #1f0a33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --k-bg: #0b1a2e; --k-surface: #10233b; --k-raised: #142a45;
+  --k-ink: #eef3f9; --k-muted: #a8b7ca; --k-subtle: #8496ad;
+  --k-line: #21384f; --k-line-strong: #2f4a66;
+  --k-success: #34d399; --k-success-soft: #0f2e27;
+  --k-warning: #fbbf24; --k-warning-soft: #2e2612;
+  --k-danger:  #fb7185; --k-danger-soft:  #34182a;
+  --k-info:    #7cb2ff; --k-info-soft:    #13284a;
+  --k-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 6px -2px rgba(0, 0, 0, .45);
+  --k-shadow-md: 0 13px 27px -5px rgba(0, 0, 0, .5), 0 8px 16px -8px rgba(0, 0, 0, .5);
+  --k-accent: #c998f5; --k-accent-ink: #dbb8fa; --k-accent-soft: #2a1b3a;
+  --k-accent-2: #ffb07a; --k-on-accent: #1f0a33;
+  color-scheme: dark;
+}
+
+/* Accent variants: light values, then dark values (both dark selectors) */
+:root[data-accent="persimmon"] { --k-accent: #d9481c; --k-accent-ink: #b23a12; --k-accent-soft: #fff0ea; --k-accent-2: #f5a524; --k-on-accent: #ffffff; }
+:root[data-accent="teal"]    { --k-accent: #0b7f72; --k-accent-ink: #0a6e63; --k-accent-soft: #e6f6f3; --k-accent-2: #4fa3f7; --k-on-accent: #ffffff; }
+:root[data-accent="magenta"] { --k-accent: #c2255c; --k-accent-ink: #a81e4f; --k-accent-soft: #fdebf2; --k-accent-2: #8b5cf6; --k-on-accent: #ffffff; }
+:root[data-accent="amber"]   { --k-accent: #b45309; --k-accent-ink: #9a4708; --k-accent-soft: #fef4e4; --k-accent-2: #f0643c; --k-on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-accent="persimmon"] { --k-accent: #ff7a50; --k-accent-ink: #ff9b7a; --k-accent-soft: #33201c; --k-accent-2: #ffc24d; --k-on-accent: #1c0b04; }
+  :root:not([data-theme="light"])[data-accent="teal"]    { --k-accent: #3fd1bd; --k-accent-ink: #6ee0cf; --k-accent-soft: #0f2e31; --k-accent-2: #7cb2ff; --k-on-accent: #04201c; }
+  :root:not([data-theme="light"])[data-accent="magenta"] { --k-accent: #ff6fa3; --k-accent-ink: #ff9dc0; --k-accent-soft: #33182a; --k-accent-2: #b197fc; --k-on-accent: #2a0614; }
+  :root:not([data-theme="light"])[data-accent="amber"]   { --k-accent: #fbbf24; --k-accent-ink: #fcd34d; --k-accent-soft: #2e2510; --k-accent-2: #ff7a50; --k-on-accent: #261a02; }
+}
+:root[data-theme="dark"][data-accent="persimmon"] { --k-accent: #ff7a50; --k-accent-ink: #ff9b7a; --k-accent-soft: #33201c; --k-accent-2: #ffc24d; --k-on-accent: #1c0b04; }
+:root[data-theme="dark"][data-accent="teal"]    { --k-accent: #3fd1bd; --k-accent-ink: #6ee0cf; --k-accent-soft: #0f2e31; --k-accent-2: #7cb2ff; --k-on-accent: #04201c; }
+:root[data-theme="dark"][data-accent="magenta"] { --k-accent: #ff6fa3; --k-accent-ink: #ff9dc0; --k-accent-soft: #33182a; --k-accent-2: #b197fc; --k-on-accent: #2a0614; }
+:root[data-theme="dark"][data-accent="amber"]   { --k-accent: #fbbf24; --k-accent-ink: #fcd34d; --k-accent-soft: #2e2510; --k-accent-2: #ff7a50; --k-on-accent: #261a02; }
+
+/* ───────────────────────── Components ───────────────────────── */
+
+/* Box model for everything Kite styles */
+[class^="k-"], [class*=" k-"], [class^="k-"]::before, [class*=" k-"]::before, [class^="k-"]::after, [class*=" k-"]::after { box-sizing: border-box; }
+
+
+/* Eyebrow label */
+.k-eyebrow { font: 500 var(--k-text-xs)/1.2 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-accent-ink); }
+
+/* Button */
+.k-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 var(--k-text-base)/1 var(--k-font-body); padding: 11px 16px;
+  border-radius: var(--k-radius); border: 1px solid transparent; cursor: pointer;
+  text-decoration: none; white-space: nowrap;
+  transition: transform .15s var(--k-ease), box-shadow .15s var(--k-ease), background-color .15s, border-color .15s;
+}
+.k-btn:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.k-btn--primary { background: var(--k-accent); color: var(--k-on-accent); box-shadow: var(--k-shadow-sm); }
+.k-btn--primary:hover { transform: translateY(-1px); box-shadow: var(--k-shadow-md); }
+.k-btn--secondary { background: var(--k-raised); color: var(--k-ink); border-color: var(--k-line-strong); }
+.k-btn--secondary:hover { border-color: var(--k-subtle); }
+.k-btn--ghost { background: transparent; color: var(--k-accent-ink); }
+.k-btn--ghost:hover { background: var(--k-accent-soft); }
+.k-btn--sm { padding: 7px 11px; font-size: var(--k-text-sm); }
+.k-btn--block { width: 100%; }
+.k-btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.k-btn:active { transform: translateY(0) scale(.98); }
+
+/* Arrow: a chevron that grows a tail on hover. Use inside a button or link. */
+.k-arrow { flex: none; width: 10px; height: 10px; margin-left: 2px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.k-arrow__line { opacity: 0; transition: opacity .2s var(--k-ease); }
+.k-arrow__tip { transition: transform .2s var(--k-ease); }
+a:hover > .k-arrow .k-arrow__line, button:hover > .k-arrow .k-arrow__line, .k-btn:hover .k-arrow__line { opacity: 1; }
+a:hover > .k-arrow .k-arrow__tip, button:hover > .k-arrow .k-arrow__tip, .k-btn:hover .k-arrow__tip { transform: translateX(3px); }
+
+/* Badge / status pill */
+.k-badge {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: 500 var(--k-text-xs)/1 var(--k-font-body); padding: 5px 9px;
+  border-radius: var(--k-radius-pill); background: var(--k-surface); color: var(--k-muted);
+  border: 1px solid var(--k-line);
+}
+.k-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.k-badge--plain::before { display: none; }
+.k-badge--success { background: var(--k-success-soft); color: var(--k-success); border-color: transparent; }
+.k-badge--warning { background: var(--k-warning-soft); color: var(--k-warning); border-color: transparent; }
+.k-badge--danger  { background: var(--k-danger-soft);  color: var(--k-danger);  border-color: transparent; }
+.k-badge--info    { background: var(--k-info-soft);    color: var(--k-info);    border-color: transparent; }
+.k-badge--accent  { background: var(--k-accent-soft);  color: var(--k-accent-ink); border-color: transparent; }
+
+/* Field, input, select */
+.k-field { display: grid; gap: 6px; min-width: 0; }
+.k-label { font: 500 var(--k-text-sm)/1.3 var(--k-font-body); color: var(--k-ink); }
+.k-hint { font-size: var(--k-text-xs); line-height: 1.4; color: var(--k-subtle); }
+.k-input, .k-select {
+  font: 400 var(--k-text-base)/1.4 var(--k-font-body); color: var(--k-ink);
+  background-color: var(--k-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius);
+  padding: 9px 12px; width: 100%; min-width: 0;
+  transition: border-color .15s, box-shadow .15s;
+}
+.k-input::placeholder { color: var(--k-subtle); }
+.k-input:focus, .k-select:focus { outline: none; border-color: var(--k-accent); box-shadow: var(--k-focus); }
+.k-field--error .k-input { border-color: var(--k-danger); }
+.k-field--error .k-hint { color: var(--k-danger); }
+.k-select {
+  appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%238496ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.k-affix { display: flex; align-items: stretch; min-width: 0; }
+.k-affix > .k-affix__add {
+  display: grid; place-items: center; padding: 0 10px; font: 500 var(--k-text-sm)/1 var(--k-font-mono);
+  color: var(--k-muted); background: var(--k-surface); border: 1px solid var(--k-line-strong);
+  border-right: 0; border-radius: var(--k-radius) 0 0 var(--k-radius);
+}
+.k-affix > .k-input { border-radius: 0 var(--k-radius) var(--k-radius) 0; }
+
+/* Switch */
+.k-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: var(--k-text-sm); color: var(--k-ink); }
+.k-switch input {
+  appearance: none; flex: none; margin: 0; width: 34px; height: 20px; border-radius: var(--k-radius-pill);
+  background: var(--k-line-strong); position: relative; cursor: pointer; transition: background-color .15s;
+}
+.k-switch input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s var(--k-ease);
+}
+.k-switch input:checked { background: var(--k-accent); }
+.k-switch input:checked::after { transform: translateX(14px); }
+.k-switch input:focus-visible { outline: none; box-shadow: var(--k-focus); }
+
+/* Card */
+.k-card { background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); box-shadow: var(--k-shadow-sm); min-width: 0; }
+.k-card--float { box-shadow: var(--k-shadow-md); }
+.k-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--k-line); }
+.k-card__body { padding: 18px; display: grid; gap: 14px; }
+
+/* Tabs */
+.k-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--k-line); overflow-x: auto; }
+.k-tab {
+  appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: 10px 12px; font: 500 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-muted);
+  cursor: pointer; white-space: nowrap;
+}
+.k-tab:hover { color: var(--k-ink); }
+.k-tab[aria-selected="true"] { color: var(--k-accent-ink); border-bottom-color: var(--k-accent); }
+.k-tab:focus-visible { outline: 2px solid var(--k-accent); outline-offset: -2px; border-radius: var(--k-radius-sm); }
+
+/* Amount + currency chip */
+.k-amount { font: 600 var(--k-text-xl)/1.1 var(--k-font-display); letter-spacing: -.015em; color: var(--k-ink); font-variant-numeric: tabular-nums; }
+.k-amount--sm { font-size: var(--k-text-md); }
+.k-amount__code { font: 500 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .05em; color: var(--k-subtle); margin-left: 6px; }
+.k-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; cursor: pointer;
+  border-radius: var(--k-radius-pill); border: 1px solid var(--k-line-strong); background: var(--k-raised);
+  font: 500 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-ink); transition: border-color .15s, background-color .15s;
+}
+.k-chip__code { font: 600 10px/1 var(--k-font-mono); padding: 4px 5px; border-radius: var(--k-radius-pill); background: var(--k-surface); color: var(--k-muted); }
+.k-chip:hover { border-color: var(--k-subtle); }
+.k-chip[aria-pressed="true"] { border-color: var(--k-accent); background: var(--k-accent-soft); }
+.k-chip[aria-pressed="true"] .k-chip__code { background: var(--k-accent); color: var(--k-on-accent); }
+.k-chip:focus-visible { outline: none; box-shadow: var(--k-focus); }
+
+/* Progress */
+.k-progress { height: 6px; border-radius: var(--k-radius-pill); background: var(--k-surface); overflow: hidden; border: 1px solid var(--k-line); }
+.k-progress > span { display: block; height: 100%; width: var(--value, 0%); background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); border-radius: inherit; }
+
+/* Stepper (vertical) */
+.k-stepper { list-style: none; margin: 0; padding: 0; display: grid; }
+.k-step { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding-bottom: 14px; }
+.k-step:last-child { padding-bottom: 0; }
+.k-step::after { content: ""; position: absolute; left: 11px; top: 27px; bottom: 3px; width: 2px; border-radius: 2px; background: var(--k-line); }
+.k-step:last-child::after { display: none; }
+.k-step__mark {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 11px/1 var(--k-font-mono); color: var(--k-subtle); background: var(--k-raised); border: 2px solid var(--k-line-strong);
+}
+.k-step__title { font: 500 var(--k-text-sm)/1.3 var(--k-font-body); color: var(--k-ink); padding-top: 3px; }
+.k-step__meta { font-size: var(--k-text-xs); color: var(--k-subtle); margin-top: 2px; }
+.k-step--done .k-step__mark { background: var(--k-success); border-color: var(--k-success); color: var(--k-raised); }
+.k-step--done::after { background: var(--k-success); }
+.k-step--current .k-step__mark { border-color: var(--k-accent); color: var(--k-accent-ink); box-shadow: var(--k-focus); }
+.k-step--todo .k-step__title { color: var(--k-muted); }
+
+/* Timeline (event log) */
+.k-timeline { list-style: none; margin: 0; padding: 0; }
+.k-event { display: grid; grid-template-columns: 10px 1fr auto; gap: 2px 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--k-line); }
+.k-event:first-child { border-top: 0; padding-top: 0; }
+.k-event__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--k-line-strong); align-self: center; }
+.k-event__title { font: 500 var(--k-text-sm)/1.35 var(--k-font-body); color: var(--k-ink); min-width: 0; }
+.k-event__time { font: 400 var(--k-text-xs)/1 var(--k-font-mono); color: var(--k-subtle); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-event__detail { grid-column: 2 / -1; font-size: var(--k-text-xs); line-height: 1.45; color: var(--k-muted); }
+.k-event--done .k-event__dot { background: var(--k-success); }
+.k-event--current .k-event__dot { background: var(--k-accent); box-shadow: var(--k-focus); }
+.k-event--pending .k-event__dot { background: transparent; border: 2px solid var(--k-line-strong); width: 9px; height: 9px; }
+.k-event--pending .k-event__title { color: var(--k-muted); }
+
+/* Alert */
+.k-alert {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+  padding: 12px 14px; border-radius: var(--k-radius); font-size: var(--k-text-sm); line-height: 1.45;
+  background: var(--k-info-soft); color: var(--k-ink);
+}
+.k-alert__icon { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font: 700 11px/1 var(--k-font-body); background: var(--k-info); color: var(--k-raised); margin-top: 1px; }
+.k-alert__title { display: block; font-weight: 600; }
+.k-alert--success { background: var(--k-success-soft); } .k-alert--success .k-alert__icon { background: var(--k-success); }
+.k-alert--warning { background: var(--k-warning-soft); } .k-alert--warning .k-alert__icon { background: var(--k-warning); }
+.k-alert--danger  { background: var(--k-danger-soft);  } .k-alert--danger  .k-alert__icon { background: var(--k-danger); }
+
+/* Table */
+.k-table-wrap { overflow-x: auto; border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); background: var(--k-raised); }
+.k-table { width: 100%; border-collapse: collapse; font-size: var(--k-text-sm); font-variant-numeric: tabular-nums; }
+.k-table th {
+  text-align: left; padding: 10px 14px; background: var(--k-surface); border-bottom: 1px solid var(--k-line);
+  font: 500 var(--k-text-xs)/1 var(--k-font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--k-subtle); white-space: nowrap;
+}
+.k-table td { padding: 11px 14px; border-bottom: 1px solid var(--k-line); color: var(--k-ink); white-space: nowrap; }
+.k-table tr:last-child td { border-bottom: 0; }
+.k-table tbody tr:hover td { background: var(--k-surface); }
+.k-table .k-num { text-align: right; }
+
+/* Code */
+.k-code {
+  margin: 0; padding: 12px 14px; overflow-x: auto; white-space: pre;
+  font: 400 12.5px/1.6 var(--k-font-mono); color: var(--k-ink);
+  background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="k-"], [class*=" k-"], [class^="k-"]::after, [class*=" k-"]::after { transition: none !important; animation: none !important; }
+}
+
+
+/* ───────── Site layout (built on Kite tokens) ─────────
+   Layout: sticky nav, skewed gradient band behind the hero's live demo,
+   then one centered 1080px column per view. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--k-bg); color: var(--k-ink);
+  font: 400 var(--k-text-base)/1.6 var(--k-font-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--k-bg); }
+a { color: var(--k-accent-ink); }
+h1, h2, h3 { font-family: var(--k-font-display); letter-spacing: -.02em; text-wrap: balance; margin: 0; color: var(--k-ink); }
+p { margin: 0; }
+[id] { scroll-margin-top: 96px; }
+
+.wrap {
+  max-width: 1080px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.stack { display: grid; gap: var(--k-space-4); }
+
+/* Header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--k-bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--k-line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding-block: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--k-ink); font: 700 var(--k-text-md)/1 var(--k-font-display); letter-spacing: -.02em; }
+.kite-mark { width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, var(--k-accent), var(--k-accent-2)); flex: none; }
+.nav-links { display: flex; gap: 2px; overflow-x: auto; min-width: 0; }
+.nav-links a { padding: 8px 10px; border-radius: var(--k-radius); color: var(--k-muted); font: 500 var(--k-text-sm)/1 var(--k-font-body); text-decoration: none; white-space: nowrap; }
+.nav-tools { display: flex; align-items: center; gap: 10px; flex: none; }
+.nav-accents { display: flex; align-items: center; gap: 4px; }
+.nav-accents button { width: 26px; height: 26px; padding: 3px; border-radius: 50%; border: 1px solid transparent; background: none; cursor: pointer; display: grid; place-items: center; }
+.nav-accents i { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.nav-accents button[aria-pressed="true"] { border-color: var(--k-ink); box-shadow: 0 0 0 1px var(--k-ink); }
+.nav-accents button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+.theme-toggle { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--k-line-strong); background: var(--k-raised); color: var(--k-ink); cursor: pointer; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-toggle .sun { display: none; } :root:not([data-theme="light"]) .theme-toggle .moon { display: block; } }
+@media (max-width: 720px) { .nav-tools { order: 1; margin-left: auto; } .nav-links { order: 2; width: 100%; } }
+.nav-links a:hover { color: var(--k-ink); }
+.nav-links a[aria-current="page"] { color: var(--k-ink); background: var(--k-surface); }
+.nav-links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-block: 64px 72px; }
+.hero-ground { pointer-events: none; }
+.hero-ground {
+  position: absolute; top: -140px; right: -12%; width: 68%; height: 640px; z-index: 0;
+  transform: skewY(-9deg); transform-origin: 100% 0;
+  background:
+    radial-gradient(40% 55% at 22% 38%, var(--k-accent) 0%, transparent 70%),
+    radial-gradient(45% 60% at 72% 30%, var(--k-accent-2) 0%, transparent 72%),
+    radial-gradient(50% 55% at 55% 85%, var(--k-info) 0%, transparent 72%),
+    var(--k-accent-soft);
+  background-size: 140% 140%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+  opacity: .85; animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 60%; } }
+@media (prefers-reduced-motion: reduce) { .hero-ground { animation: none; } }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero-copy { display: grid; gap: 20px; }
+.hero h1 { font-size: var(--k-text-3xl); line-height: 1.04; letter-spacing: -.035em; max-width: 16ch; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: var(--k-text-md); line-height: 1.6; color: var(--k-muted); max-width: 52ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+
+.hero-stage { position: relative; display: grid; }
+.hero-stage .checkout { width: min(340px, 100%); justify-self: start; }
+.hero-stage .onboard-mini { position: relative; justify-self: end; width: 232px; margin-top: -16px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.stage-caption { position: relative; z-index: 1; margin-top: 18px; font: 400 var(--k-text-xs)/1.4 var(--k-font-mono); color: var(--k-subtle); text-align: right; }
+
+/* Sections */
+.band { padding-block: 64px; }
+.band--alt { background: var(--k-surface); border-block: 1px solid var(--k-line); }
+.section-head { display: grid; gap: 10px; margin-bottom: 28px; max-width: 62ch; }
+.section-head h2 { font-size: var(--k-text-2xl); line-height: 1.12; }
+.section-head p { color: var(--k-muted); font-size: var(--k-text-md); }
+.page-head { padding-block: 56px 8px; }
+.page-head h1 { font-size: var(--k-text-3xl); line-height: 1.05; letter-spacing: -.035em; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.work-card { display: grid; gap: 10px; align-content: start; padding: 22px; text-decoration: none; color: inherit; transition: box-shadow .35s var(--k-smooth); }
+.work-card:hover { box-shadow: var(--k-shadow-lg); }
+.work-card:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.work-card h3 { font-size: var(--k-text-lg); line-height: 1.2; }
+.work-card p { color: var(--k-muted); }
+.work-card p strong { color: var(--k-ink); font-weight: 600; }
+.work-card .more { font: 600 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-accent-ink); margin-top: 6px; }
+
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.principle { display: grid; gap: 10px; align-content: start; padding: 4px 28px; border-left: 2px dotted var(--k-line-strong); }
+.principle:first-child { padding-left: 0; border-left: 0; }
+.principle h3 em { font-style: normal; display: block; font-size: var(--k-text-2xl); line-height: 1.1; letter-spacing: -.03em; background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p-mark-old { width: 28px; height: 28px; border-radius: 8px; transform: rotate(45deg) scale(.7); background: linear-gradient(135deg, var(--k-accent), var(--k-accent-2)); opacity: .9; margin-bottom: 4px; }
+.principle:nth-child(2) .p-mark { border-radius: 50%; }
+.principle:nth-child(3) .p-mark { border-radius: 8px 50% 50% 50%; }
+.principle h3 { font-size: var(--k-text-md); line-height: 1.35; }
+.principle p { color: var(--k-muted); font-size: var(--k-text-sm); line-height: 1.6; }
+
+/* Case studies */
+.case { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-block: 48px; border-top: 1px solid var(--k-line); }
+.case:first-of-type { border-top: 0; }
+.case-copy { display: grid; gap: 18px; align-content: start; }
+.case-copy h2 { font-size: var(--k-text-2xl); line-height: 1.12; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.case-copy h3 { font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-subtle); margin-top: 6px; }
+.case-copy p, .case-copy li { color: var(--k-muted); line-height: 1.65; max-width: 62ch; }
+.case-copy ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.case-copy strong { color: var(--k-ink); font-weight: 600; }
+.case-art { align-self: start; display: grid; gap: 10px; }
+.case-art .shot-fig + .shot-fig { margin-top: 14px; }
+.shot-fig .stage { display: block; padding: 7% 7.5%; border-radius: var(--k-radius-lg); border: 1px solid var(--k-line); background: linear-gradient(135deg, var(--k-accent-soft), var(--k-info-soft)); overflow: hidden; }
+.shot-fig .stage img { border: 0; border-radius: 8px; box-shadow: 0 18px 36px -16px rgba(22, 33, 58, .42), 0 2px 6px rgba(22, 33, 58, .08); }
+.shot-fig .stage--panels { padding: 3% 4%; }
+.shot-fig .stage--panels img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 14px 18px rgba(22, 33, 58, .2)); }
+.shot-fig .stage--one img { width: 46%; margin-inline: auto; }
+.art-note { font: 400 var(--k-text-xs)/1.4 var(--k-font-mono); color: var(--k-subtle); }
+.sub-case { display: grid; gap: 12px; padding: 18px; border-radius: var(--k-radius-lg); background: var(--k-surface); border: 1px solid var(--k-line); }
+.score { display: flex; align-items: baseline; gap: 8px; }
+
+.also { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 0; margin: 0; list-style: none; }
+.also li { padding: 14px 0; border-top: 1px solid var(--k-line); display: grid; gap: 4px; }
+.also strong { font-weight: 600; }
+.also span { color: var(--k-muted); font-size: var(--k-text-sm); }
+
+/* Projects */
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 28px; align-items: center; }
+.project + .project { margin-top: 16px; }
+.project h2 { font-size: var(--k-text-xl); line-height: 1.15; }
+.project p { color: var(--k-muted); max-width: 54ch; }
+.mini-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mini-list li { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; padding: 10px 12px; border-radius: var(--k-radius); background: var(--k-surface); font-size: var(--k-text-sm); }
+
+/* Kite docs */
+.docs { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; padding-block: 24px 64px; }
+.docs-nav { position: sticky; top: 96px; align-self: start; display: grid; gap: 2px; }
+.docs-nav a { padding: 6px 10px; border-radius: var(--k-radius); font-size: var(--k-text-sm); color: var(--k-muted); text-decoration: none; }
+.docs-nav a:hover { color: var(--k-ink); background: var(--k-surface); }
+.docs-nav .group { font: 500 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-subtle); padding: 14px 10px 6px; }
+.docs-body { display: grid; gap: 48px; min-width: 0; }
+.docs-section { display: grid; gap: 16px; }
+.docs-section > h2 { font-size: var(--k-text-xl); }
+.docs-section > p { color: var(--k-muted); max-width: 62ch; }
+.accent-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: var(--k-radius-pill); border: 1px solid var(--k-line-strong); background: var(--k-raised); color: var(--k-ink); font: 500 var(--k-text-sm)/1 var(--k-font-body); cursor: pointer; }
+.swatch-btn i { width: 20px; height: 20px; border-radius: 50%; display: block; }
+.swatch-btn[aria-pressed="true"] { border-color: var(--k-ink); box-shadow: inset 0 0 0 1px var(--k-ink); }
+.swatch-btn:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.token { border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); overflow: hidden; background: var(--k-raised); }
+.token i { display: block; height: 52px; border-bottom: 1px solid var(--k-line); }
+.token div { padding: 8px 10px; display: grid; gap: 2px; }
+.token code { font: 500 11.5px/1.3 var(--k-font-mono); color: var(--k-ink); }
+.token span { font: 400 11px/1.3 var(--k-font-mono); color: var(--k-subtle); }
+.type-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--k-line); }
+.type-row code { font: 400 11.5px/1.3 var(--k-font-mono); color: var(--k-subtle); }
+.type-row div { overflow-wrap: anywhere; min-width: 0; }
+.space-row { display: flex; align-items: center; gap: 14px; font: 400 12px/1 var(--k-font-mono); color: var(--k-subtle); }
+.space-row i { height: 10px; background: var(--k-accent); border-radius: 2px; opacity: .8; }
+.demo { border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); overflow: hidden; background: var(--k-raised); }
+.demo-head { padding: 14px 18px; display: grid; gap: 4px; border-bottom: 1px solid var(--k-line); }
+.demo-head h3 { font-size: var(--k-text-md); }
+.demo-head p { color: var(--k-muted); font-size: var(--k-text-sm); }
+.demo-stage { padding: 24px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--k-bg); }
+.demo-stage.col { display: grid; }
+.demo .k-code { border: 0; border-top: 1px solid var(--k-line); border-radius: 0; max-height: 260px; }
+.demo .copy-btn { top: 9px; }
+
+/* Writing */
+.notes { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; max-width: 760px; }
+.notes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; padding: 22px 0; border-top: 1px solid var(--k-line); }
+.notes h2 { font-size: var(--k-text-lg); line-height: 1.25; }
+.notes p { grid-column: 1; color: var(--k-muted); }
+.notes .k-badge { grid-column: 2; grid-row: 1; align-self: start; }
+
+/* Resume */
+.resume { max-width: 820px; padding: clamp(20px, 4vw, 44px); display: grid; gap: 26px; margin-block: 8px 64px; }
+.resume header { display: grid; gap: 6px; }
+.resume h1 { font-size: var(--k-text-2xl); }
+.resume .contact { color: var(--k-muted); font-size: var(--k-text-sm); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.resume h2 { font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--k-accent-ink); padding-bottom: 8px; border-bottom: 1px solid var(--k-line); }
+.resume section { display: grid; gap: 12px; }
+.resume p, .resume li { font-size: var(--k-text-sm); line-height: 1.65; color: var(--k-muted); }
+.resume ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.role-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; }
+.role-line strong { color: var(--k-ink); font-size: var(--k-text-base); }
+.role-line span { font: 400 var(--k-text-xs)/1.4 var(--k-font-mono); color: var(--k-subtle); font-variant-numeric: tabular-nums; }
+.resume h3 { font: 600 var(--k-text-sm)/1.3 var(--k-font-body); color: var(--k-ink); margin-top: 6px; }
+.resume b { color: var(--k-ink); font-weight: 600; }
+
+
+/* Loader: the diamond spins in, then the name slides out from behind it */
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--k-bg); pointer-events: none; animation: loader-out .45s ease 1.75s forwards; }
+.loader-inner { display: flex; align-items: center; font: 700 var(--k-text-xl)/1.2 var(--k-font-display); letter-spacing: -.02em; color: var(--k-ink); }
+.loader .kite-mark { position: relative; z-index: 2; width: 26px; height: 26px; border-radius: 5px; transform: rotate(45deg); animation: loader-spin 1s cubic-bezier(.3, .1, .2, 1) both; }
+.loader-name { overflow: hidden; margin-left: -13px; padding-left: 29px; }
+.loader-name > span { display: block; white-space: nowrap; transform: translateX(calc(-100% - 34px)); animation: loader-name .7s cubic-bezier(.16, 1, .3, 1) .8s forwards; }
+@keyframes loader-spin { 0% { transform: rotate(-495deg) scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: rotate(45deg) scale(1); opacity: 1; } }
+@keyframes loader-name { to { transform: none; } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+
+/* Tags + TL;DR */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tldr { display: grid; gap: 10px; padding: 16px 18px; margin: 0; border-radius: var(--k-radius-lg); background: var(--k-surface); border: 1px solid var(--k-line); }
+.tldr > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.tldr dt { font: 600 var(--k-text-xs)/1.4 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-accent-ink); }
+.tldr dd { margin: 0; color: var(--k-ink); font-size: var(--k-text-sm); line-height: 1.5; }
+
+/* Case-study fan: stacked cards that spread out on scroll (desktop) */
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+
+/* Hero fan: cards start stacked in the hero's right column, then spread into a row on scroll */
+.fan-row { position: relative; z-index: 1; display: grid; gap: 14px; padding-top: 40px; }
+.kite-hero { padding-block: 56px 48px; }
+.copy-btn { position: absolute; top: 8px; right: 8px; }
+.code-wrap { position: relative; min-width: 0; max-width: 100%; }
+.docs-section > *, .steps > li > *, .steps { min-width: 0; }
+.code-wrap .k-code { padding-right: 76px; }
+
+
+/* Project cards: portrait, screenshot on top */
+.fan-card { padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; gap: 0; will-change: transform; }
+.fan-card .shot { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--k-line); background: var(--k-surface); }
+.fan-card .body { padding: 20px 20px 22px; display: grid; gap: 10px; align-content: start; }
+.fan-card { transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1)); transition: box-shadow .35s var(--k-smooth); }
+.fan-slot { min-height: 500px; }
+
+/* Text motion: words rise in, one after another */
+:root { --k-smooth: cubic-bezier(.16, 1, .3, 1); }
+.rise-w { display: inline-block; opacity: 0; transform: translateY(.55em); animation: rise .9s var(--k-smooth) forwards; animation-delay: calc(var(--base, 0ms) + var(--i, 0) * 45ms); }
+.rise-b { opacity: 0; transform: translateY(16px); animation: rise .9s var(--k-smooth) forwards; animation-delay: calc(var(--base, 0ms) + var(--i, 0) * 90ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rise-w, .rise-b { opacity: 1; transform: none; animation: none; } }
+
+
+/* Living gradient behind heroes: canvas blobs in theme colours, dissolves on scroll */
+.hero-ground canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-ground.is-live { background: var(--k-accent-soft); animation: none; will-change: opacity; }
+
+/* Case-study screenshots */
+.shot-fig { margin: 0; display: grid; gap: 8px; }
+.shot-fig img { display: block; width: 100%; height: auto; border-radius: var(--k-radius-lg); border: 1px solid var(--k-line); box-shadow: var(--k-shadow-md); }
+
+/* Footer: let's talk */
+.site-footer { padding-block: 56px 32px; background: var(--k-surface); }
+.site-footer .wrap.talk { display: flex; flex-wrap: wrap; gap: 20px 32px; justify-content: space-between; align-items: end; }
+.talk-mail { font: 700 clamp(1.25rem, .8rem + 2.2vw, 2.25rem)/1.15 var(--k-font-display); letter-spacing: -.025em; color: var(--k-ink); text-decoration: none; overflow-wrap: anywhere; }
+.talk-mail:hover { color: var(--k-accent-ink); }
+.talk-mail .k-arrow { width: .5em; height: .5em; }
+.foot-meta { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--k-line); }
+.email-text { user-select: all; overflow-wrap: anywhere; }
+.more { display: inline-flex; align-items: center; gap: 8px; }
+:root { --k-shadow-lg: 0 30px 60px -12px rgba(50, 50, 93, .25), 0 18px 36px -18px rgba(0, 0, 0, .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-shadow-lg: 0 30px 60px -12px rgba(0, 0, 0, .6), 0 18px 36px -18px rgba(0, 0, 0, .7); } }
+:root[data-theme="dark"] { --k-shadow-lg: 0 30px 60px -12px rgba(0, 0, 0, .6), 0 18px 36px -18px rgba(0, 0, 0, .7); }
+.work-card:hover .k-arrow__line, .talk-mail:hover .k-arrow__line { opacity: 1; }
+.work-card:hover .k-arrow__tip, .talk-mail:hover .k-arrow__tip { transform: translateX(3px); }
+
+
+/* Pinned hero: the hero holds still while the card stack spreads into a row */
+.hero-track.pin-on { height: calc(100vh + 1100px); }
+.pin-on .hero-pin { position: sticky; top: var(--hdr, 57px); height: calc(100vh - var(--hdr, 57px)); padding-block: 0; display: grid; align-items: center; }
+.pin-on .fan-row { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) scale(var(--rs, 1)); padding-top: 0; pointer-events: none; }
+.pin-on .fan-row .fan-card { pointer-events: auto; }
+.pin-on .hero-copy { will-change: transform, opacity; }
+.fan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fan-card h3 { font-size: var(--k-text-md); }
+.fan-card .body { padding: 16px 16px 18px; }
+.fan-card .body p { font-size: var(--k-text-sm); }
+.hero-pin .hero-ground { transform: none; -webkit-clip-path: polygon(0% 0%, 100% 0%, 100.00% 75.35%, 97.92% 75.41%, 95.83% 75.43%, 93.75% 75.42%, 91.67% 75.40%, 89.58% 75.37%, 87.50% 75.36%, 85.42% 75.38%, 83.33% 75.44%, 81.25% 75.55%, 79.17% 75.72%, 77.08% 75.96%, 75.00% 76.29%, 72.92% 76.69%, 70.83% 77.18%, 68.75% 77.76%, 66.67% 78.43%, 64.58% 79.18%, 62.50% 80.01%, 60.42% 80.91%, 58.33% 81.87%, 56.25% 82.88%, 54.17% 83.94%, 52.08% 85.02%, 50.00% 86.11%, 47.92% 87.21%, 45.83% 88.29%, 43.75% 89.34%, 41.67% 90.35%, 39.58% 91.32%, 37.50% 92.21%, 35.42% 93.04%, 33.33% 93.79%, 31.25% 94.46%, 29.17% 95.04%, 27.08% 95.53%, 25.00% 95.94%, 22.92% 96.26%, 20.83% 96.50%, 18.75% 96.67%, 16.67% 96.78%, 14.58% 96.84%, 12.50% 96.86%, 10.42% 96.85%, 8.33% 96.83%, 6.25% 96.80%, 4.17% 96.79%, 2.08% 96.81%, 0.00% 96.87%); clip-path: polygon(0% 0%, 100% 0%, 100.00% 75.35%, 97.92% 75.41%, 95.83% 75.43%, 93.75% 75.42%, 91.67% 75.40%, 89.58% 75.37%, 87.50% 75.36%, 85.42% 75.38%, 83.33% 75.44%, 81.25% 75.55%, 79.17% 75.72%, 77.08% 75.96%, 75.00% 76.29%, 72.92% 76.69%, 70.83% 77.18%, 68.75% 77.76%, 66.67% 78.43%, 64.58% 79.18%, 62.50% 80.01%, 60.42% 80.91%, 58.33% 81.87%, 56.25% 82.88%, 54.17% 83.94%, 52.08% 85.02%, 50.00% 86.11%, 47.92% 87.21%, 45.83% 88.29%, 43.75% 89.34%, 41.67% 90.35%, 39.58% 91.32%, 37.50% 92.21%, 35.42% 93.04%, 33.33% 93.79%, 31.25% 94.46%, 29.17% 95.04%, 27.08% 95.53%, 25.00% 95.94%, 22.92% 96.26%, 20.83% 96.50%, 18.75% 96.67%, 16.67% 96.78%, 14.58% 96.84%, 12.50% 96.86%, 10.42% 96.85%, 8.33% 96.83%, 6.25% 96.80%, 4.17% 96.79%, 2.08% 96.81%, 0.00% 96.87%); top: -30%; right: -10%; left: -10%; width: auto; height: 126%; opacity: 1; -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.12) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.7) 52%, #000 68%); mask-image: linear-gradient(to right, rgba(0,0,0,.12) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.7) 52%, #000 68%); }
+
+/* Card illustrations: drawn in Kite tokens, so they follow the accent and the light or dark theme */
+.il text { font-family: var(--k-font-body); }
+.fan-card { background: transparent; }
+.fan-card .body { background: var(--k-raised); border-radius: 0 0 var(--k-radius-lg) var(--k-radius-lg); }
+.fan-card .il { background: var(--il-glass); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-radius: var(--k-radius-lg) var(--k-radius-lg) 0 0; }
+.il .il-ground { opacity: .4; }
+:root[data-theme="dark"] .il { --il-panel: #2b3b61; --il-l1: #7483a8; --il-l2: #46567e; --il-sh: rgba(0, 0, 0, .35); --il-glass: color-mix(in srgb, var(--k-accent) 20%, rgba(255, 255, 255, .07)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .il { --il-panel: #2b3b61; --il-l1: #7483a8; --il-l2: #46567e; --il-sh: rgba(0, 0, 0, .35); --il-glass: color-mix(in srgb, var(--k-accent) 20%, rgba(255, 255, 255, .07)); } }
+:root[data-theme="dark"] .il .il-ground { opacity: .15; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .il .il-ground { opacity: .15; } }
+.il { --il-panel: var(--k-raised); --il-l1: var(--k-line-strong); --il-l2: var(--k-line); --il-sh: rgba(22, 33, 58, .1); --il-glass: color-mix(in srgb, var(--k-raised) 38%, transparent); }
+.il .il-panel { fill: var(--il-panel); } .il .il-sh { fill: var(--il-sh); }
+.il .il-line { fill: var(--il-l1); } .il .il-line2 { fill: var(--il-l2); }
+.il .il-acc { fill: var(--k-accent); } .il .il-soft { fill: var(--k-accent-soft); } .il .il-on { fill: var(--k-on-accent); }
+.il .il-t { fill: var(--k-ink); } .il .il-m { fill: var(--k-subtle); }
+.il .il-field { fill: var(--il-panel); stroke: var(--il-l1); stroke-width: 1; } .il .il-focus { stroke: var(--k-accent); stroke-width: 1.4; }
+.il .il-info { fill: var(--k-info); } .il .il-ok { fill: var(--k-success); } .il .il-tick { fill: none; stroke: var(--il-panel); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.il .il-side { fill: #16213a; } .il .il-sideline { fill: #ffffff; opacity: .3; }
+.il .il-oks { fill: var(--k-success-soft); } .il .il-warns { fill: var(--k-warning-soft); } .il .il-infs { fill: var(--k-info-soft); } .il .il-bads { fill: var(--k-danger-soft); }
+.il text.il-ok, .il .il-okt { fill: var(--k-success); } .il text.il-warn { fill: var(--k-warning); } .il text.il-inf { fill: var(--k-info); } .il .il-bad { fill: var(--k-danger); }
+.il .il-badf { fill: var(--k-danger); } .il .il-warnf { fill: var(--k-warning); }
+.il .il-ring { fill: none; stroke: var(--il-l2); stroke-width: 9; } .il .il-ringv { fill: none; stroke: var(--k-danger); stroke-width: 9; stroke-linecap: round; }
+
+/* Sticky numbers: the left column scrolls, the stats stay put until the section ends */
+.pinned { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: start; }
+.pinned-main { display: grid; gap: 16px; }
+.pinned-main .section-head { margin-bottom: 12px; }
+.box { padding: 28px; min-height: 220px; display: grid; gap: 10px; align-content: start; }
+.box h3 { font-size: var(--k-text-lg); line-height: 1.25; }
+.box p { color: var(--k-muted); }
+.pinned-aside { position: sticky; top: calc(var(--hdr, 57px) + 40px); display: grid; gap: 22px; }
+.stat { display: grid; gap: 2px; padding-left: 18px; border-left: 2px solid var(--k-accent); }
+.stat b { font: 700 clamp(2rem, 1.4rem + 2vw, 3rem)/1.05 var(--k-font-display); letter-spacing: -.03em; color: var(--k-ink); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--k-muted); font-size: var(--k-text-sm); max-width: 34ch; }
+
+
+/* Light touches: dotted dividers and small washes of the accent */
+.dots { height: 2px; background: radial-gradient(circle, var(--k-line-strong) 1px, transparent 1.3px) 0 0 / 9px 2px repeat-x; }
+.band--alt { background: linear-gradient(180deg, color-mix(in srgb, var(--k-accent-soft) 55%, var(--k-surface)) 0%, var(--k-surface) 55%); }
+.stats-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 20px; padding-top: 28px; }
+.stats-row .stat { border-left: 2px dotted var(--k-line-strong); padding-left: 16px; }
+.stat b { background: linear-gradient(90deg, var(--k-ink) 30%, var(--k-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tile--accent { background: linear-gradient(140deg, var(--k-accent-soft), color-mix(in srgb, var(--k-accent-2) 14%, var(--k-raised))); }
+.also li, .notes li, .foot-meta { border-top-style: dotted; border-top-width: 2px; }
+
+
+/* Hero name */
+.hero-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 var(--k-text-lg)/1.2 var(--k-font-display); letter-spacing: -.02em; color: var(--k-ink); }
+.hero-name > span:last-child { font: 500 var(--k-text-xs)/1.2 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-accent-ink); padding-left: 10px; border-left: 2px dotted var(--k-line-strong); }
+
+/* Case-study numbers */
+.case-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.case-art .case-stats { margin-top: 10px; }
+.case-stats .stat { border-left: 2px dotted var(--k-line-strong); padding-left: 14px; }
+.case-stats .stat b { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); }
+.case-stats .stat span { font-size: var(--k-text-xs); line-height: 1.45; }
+
+/* Habit icons */
+.p-icon { width: 40px; height: 40px; display: block; margin-bottom: 4px; }
+
+/* Docs prose */
+.doc-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--k-muted); max-width: 64ch; }
+.doc-list b, .docs-section p b { color: var(--k-ink); font-weight: 600; }
+.docs-section code { font: 500 .88em var(--k-font-mono); padding: 1px 5px; border-radius: 4px; background: var(--k-surface); border: 1px solid var(--k-line); color: var(--k-ink); }
+.docs-section .k-code code { all: unset; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 28px; }
+.steps > li { counter-increment: step; position: relative; padding-left: 48px; display: grid; gap: 10px; min-width: 0; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 var(--k-text-sm)/1 var(--k-font-mono); color: var(--k-on-accent); background: linear-gradient(135deg, var(--k-accent), var(--k-accent-2)); }
+.steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: -22px; border-left: 2px dotted var(--k-line-strong); }
+.steps > li:last-child::after { display: none; }
+.steps h3 { font-size: var(--k-text-md); }
+.steps p { color: var(--k-muted); max-width: 62ch; }
+
+/* Page patterns: a faint texture behind the top of each page, fading out */
+[data-view] { position: relative; isolation: isolate; }
+[data-view]::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 460px; pointer-events: none; opacity: .9;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); }
+[data-view="about"]::before { background: radial-gradient(circle, var(--k-line-strong) 1.1px, transparent 1.4px) 0 0 / 18px 18px; }
+[data-view="work"]::before { background: repeating-linear-gradient(135deg, var(--k-line) 0 1px, transparent 1px 14px); }
+[data-view="projects"]::before { background: linear-gradient(var(--k-line) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--k-line) 1px, transparent 1px) 0 0 / 28px 28px; }
+[data-view="writing"]::before { background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--k-line) 27px 28px); }
+[data-view="resume"]::before { background: radial-gradient(circle, var(--k-line-strong) 1px, transparent 1.3px) 0 0 / 14px 14px; }
+
+
+
+/* Galaxy button. Structure and motion follow Jhey Tompkins' "Galaxy Button" pen (CodePen, MIT), recoloured to the Kite accent. */
+.galaxy-button { position: relative; display: inline-block; font-size: 1.25rem; }
+.galaxy-button a { --cut: .1em; --active: 0; --spark: 1.8s; --glow: var(--k-accent);
+  --bg: radial-gradient(30% 48% at 94% 108%, color-mix(in srgb, color-mix(in srgb, #ffffff 86%, var(--k-accent-2)) calc(var(--active) * 90%), transparent) 38%, transparent 100%),
+        radial-gradient(60% 100% at 96% 130%, color-mix(in srgb, var(--k-accent) calc(var(--active) * 100%), transparent), transparent 70%),
+        color-mix(in srgb, color-mix(in srgb, var(--k-accent) 9%, #040404) calc(var(--active) * 100%), #1f1f1f);
+  display: grid; place-items: center; position: relative; isolation: isolate; cursor: pointer; text-decoration: none; white-space: nowrap;
+  font: 500 1em/1 var(--k-font-body); padding: .9em 1.5em; border: 0; border-radius: 2em; background: var(--bg);
+  box-shadow: 0 0 calc(var(--active) * 6em) calc(var(--active) * 2.6em) color-mix(in srgb, var(--glow) 50%, transparent),
+              0 .05em 0 0 color-mix(in srgb, var(--k-accent-2) calc(var(--active) * 80%), #4d4d4d) inset,
+              0 -.05em 0 0 color-mix(in srgb, var(--k-accent) calc(var(--active) * 30%), #000000) inset;
+  transition: box-shadow .25s, scale .25s, background .25s; scale: calc(1 + (var(--active) * .1)); }
+.galaxy-button a:active { scale: 1; }
+.galaxy-button a:is(:hover, :focus-visible) { --active: 1; outline: none; }
+.galaxy-button .text { position: relative; z-index: 1; translate: 2% -6%; letter-spacing: .01ch; color: color-mix(in srgb, #ffffff calc(60% + var(--active) * 30%), #000000); transition: color .25s; }
+.galaxy-button .spark { position: absolute; inset: 0; border-radius: 2em; rotate: 0deg; overflow: hidden; -webkit-mask: linear-gradient(white, transparent 50%); mask: linear-gradient(white, transparent 50%); animation: gb-flip calc(var(--spark) * 2) infinite steps(2, end); }
+@keyframes gb-flip { to { rotate: 360deg; } }
+.galaxy-button .spark::before { content: ""; position: absolute; width: 200%; aspect-ratio: 1; top: 0; left: 50%; z-index: -1; translate: -50% -15%; rotate: 0deg; transform: rotate(-90deg); opacity: var(--active);
+  background: conic-gradient(from 0deg, transparent 0 340deg, white 360deg); transition: opacity .25s; animation: gb-rotate var(--spark) linear infinite both; }
+@keyframes gb-rotate { to { transform: rotate(90deg); } }
+.galaxy-button .backdrop { position: absolute; inset: var(--cut); background: var(--bg); border-radius: 2em; transition: background .25s; }
+.galaxy-button .galaxy__container { position: absolute; inset: 0; border-radius: 2em; overflow: hidden; opacity: var(--active); transition: opacity .25s; -webkit-mask: radial-gradient(white, transparent); mask: radial-gradient(white, transparent); }
+.galaxy-button .galaxy { position: absolute; width: 100%; aspect-ratio: 1; top: 50%; left: 50%; translate: -50% -50%; overflow: hidden; }
+.galaxy-button .galaxy__ring { height: 200%; width: 200%; position: absolute; top: 50%; left: 50%; border-radius: 50%; transform-style: preserve-3d; transform: translate(-28%, -40%) rotateX(-24deg) rotateY(-30deg) rotateX(90deg); }
+.galaxy-button .star { --duration: 12; --delay: 1; --size: 3; --distance: 80; --alpha: .7; position: absolute; top: 50%; left: 50%; width: calc(var(--size) * 1px); aspect-ratio: 1; border-radius: 50%; background: #ffffff; opacity: var(--alpha);
+  transform: translate(-50%, -50%) rotate(360deg) translate(0, calc(var(--distance) * 1px)); animation: gb-orbit calc(var(--duration) * 1s) calc(var(--delay) * -1s) infinite linear; }
+@keyframes gb-orbit { to { transform: translate(-50%, -50%) rotate(0deg) translate(0, calc(var(--distance) * 1px)); } }
+.galaxy-button .star--static { animation: gb-move-x calc(var(--duration) * .1s) calc(var(--delay) * -.1s) infinite linear alternate, gb-move-y calc(var(--duration) * .2s) calc(var(--delay) * -.2s) infinite linear alternate; top: 50%; left: 50%; max-height: 4px; max-width: 4px; filter: brightness(4); opacity: .9; transform: none; animation-play-state: running; }
+.galaxy-button .static { position: absolute; inset: 0; border-radius: 2em; overflow: hidden; opacity: var(--active); transition: opacity .25s; }
+.galaxy-button a:is(:hover, :focus-visible) .star--static { animation-play-state: paused; }
+@keyframes gb-move-x { 0% { translate: -100px 0; } 100% { translate: 100px 0; } }
+@keyframes gb-move-y { 0% { transform: translate(0, -50px); } 100% { transform: translate(0, 50px); } }
+@media (prefers-reduced-motion: reduce) { .galaxy-button .spark, .galaxy-button .spark::before, .galaxy-button .star { animation: none; } }
+.site-footer .wrap.talk { align-items: center; }
+.talk-line, .burst-hint { position: relative; z-index: 2; }
+.talk-line { font-size: clamp(1.375rem, 1rem + 1.8vw, 2.125rem) !important; font-weight: 700 !important; letter-spacing: -.025em !important; color: var(--k-ink) !important; }
+
+/* Footer toy: a burst of threads that lean toward the cursor */
+.burst-wrap { position: relative; height: 190px; margin-top: 8px; overflow: hidden; }
+.talk-line { font: 600 var(--k-text-lg)/1.2 var(--k-font-display); letter-spacing: -.01em; color: var(--k-accent-ink); }
+.talk-mail { font-size: clamp(1.125rem, .8rem + 1.6vw, 1.75rem) !important; }
+.site-footer { padding-block: 44px 28px !important; }
+#burst { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.burst-hint { position: absolute; right: max(16px, calc(50% - 524px)); top: 6px; font: 400 var(--k-text-xs)/1 var(--k-font-mono); color: var(--k-subtle); pointer-events: none; white-space: nowrap; }
+.foot-meta { margin-top: 0; }
+@media (max-width: 640px) { .burst-wrap { height: 160px; } }
+
+
+/* Footer layout: text and buttons on the left, kites behind and to the right */
+.talk-area { position: relative; }
+.talk-area .burst-wrap { position: absolute; inset: 0; height: auto; margin: 0; }
+.site-footer .talk-area .wrap.talk { position: relative; z-index: 1; display: grid; justify-content: start; justify-items: start; gap: 22px; padding-block: 8px 96px; pointer-events: none; }
+.talk-area .wrap.talk a { pointer-events: auto; }
+.talk-area .burst-hint { position: static; transform: none; white-space: normal; max-width: 34ch; line-height: 1.5; }
+@media (max-width: 640px) { .talk-area .burst-wrap { height: auto; } .site-footer .talk-area .wrap.talk { padding-bottom: 130px; } }
+
+
+/* Sketchbook: a masonry wall of drawings */
+.art-grid { columns: 3 240px; column-gap: 16px; }
+.art { display: block; width: 100%; margin: 0 0 16px; padding: 0; border: 0; background: var(--k-surface); border-radius: 14px; overflow: hidden; position: relative; cursor: zoom-in; break-inside: avoid;
+  box-shadow: var(--k-shadow-sm); transition: box-shadow .35s var(--k-smooth), transform .35s var(--k-smooth); }
+.art img { display: block; width: 100%; height: auto; transition: transform .6s var(--k-smooth); }
+.art span { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; font: 500 var(--k-text-xs)/1 var(--k-font-body); color: #ffffff; background: rgba(10, 22, 40, .62);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s var(--k-smooth); }
+.art:hover, .art:focus-visible { box-shadow: var(--k-shadow-lg); outline: none; }
+.art:focus-visible { box-shadow: var(--k-focus); }
+.art:hover img { transform: scale(1.04); }
+.art:hover span, .art:focus-visible span { opacity: 1; transform: none; }
+.art:nth-child(3n+1) { border-radius: 14px 14px 14px 28px; } .art:nth-child(3n+2) { border-radius: 28px 14px 14px 14px; }
+.lightbox { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px 16px; background: rgba(6, 14, 28, .88); cursor: zoom-out; }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; display: grid; gap: 10px; justify-items: center; max-width: min(1100px, 100%); }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.lightbox figcaption { color: #dbe4ef; font: 500 var(--k-text-sm)/1.3 var(--k-font-body); }
+.lightbox__close { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; }
+@media (max-width: 640px) { .art-grid { columns: 2 140px; column-gap: 10px; } .art { margin-bottom: 10px; } }
+
+
+/* About photo */
+.about-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+.about-head .section-head { padding-bottom: 28px; }
+.me-wrap { position: relative; width: clamp(260px, 42vw, 480px); flex: none; margin-left: auto; isolation: isolate; }
+.me-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 2.5%; width: 60%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: linear-gradient(150deg, color-mix(in srgb, var(--k-accent-2) 80%, var(--k-bg)), var(--k-accent)); transition: border-radius 1s var(--k-smooth), transform 1s var(--k-smooth); }
+.me-wrap:hover::before { border-radius: 58% 42% 46% 54% / 46% 56% 44% 54%; transform: translateX(-50%) rotate(8deg) scale(1.06); }
+.wave { position: absolute; z-index: 2; left: 3%; bottom: -3%; font-size: clamp(4rem, 11.5vw, 8.25rem); line-height: 1; transform-origin: 65% 85%; animation: wave 4.5s ease-in-out 1.5s infinite; filter: drop-shadow(0 8px 14px rgba(10, 22, 40, .2)); cursor: default; }
+@keyframes wave { 0%, 40%, 100% { transform: rotate(0deg); } 10% { transform: rotate(7deg); } 20% { transform: rotate(-4deg); } 30% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+.me { display: block; width: 100%; height: auto;
+  /* everything above the circle's middle shows (so the head pops out); below it, only what's inside the circle */
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 51.1% no-repeat, radial-gradient(ellipse 30% 48.55% at 50% 51.05%, #000 99.4%, transparent 100%);
+          mask: linear-gradient(#000, #000) 0 0 / 100% 51.1% no-repeat, radial-gradient(ellipse 30% 48.55% at 50% 51.05%, #000 99.4%, transparent 100%); }
+
+/* Bento */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.tile { padding: 22px; display: grid; gap: 8px; align-content: start; }
+.tile--link { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: box-shadow .35s var(--k-smooth); }
+.tile--link:hover { box-shadow: var(--k-shadow-lg); }
+.tile--link:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.tile--link .more { font: 600 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-accent-ink); margin-top: 6px; }
+.clay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.clay-grid .art { margin: 0; }
+@media (max-width: 640px) { .clay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile h3 { font-size: var(--k-text-md); line-height: 1.3; }
+.tile p { color: var(--k-muted); font-size: var(--k-text-sm); line-height: 1.6; }
+.tile .big { font: 600 var(--k-text-lg)/1.45 var(--k-font-display); letter-spacing: -.01em; color: var(--k-ink); }
+.tile--accent { background: var(--k-accent-soft); border-color: transparent; }
+.s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
+.route { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 500 var(--k-text-sm)/1 var(--k-font-mono); color: var(--k-ink); }
+.route i { flex: 1; min-width: 24px; height: 2px; background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); border-radius: 2px; }
+
+/* Reveal on scroll: only applied by script to things below the fold */
+.pre { opacity: 0; transform: translateY(24px); }
+.reveal { transition: opacity .8s var(--k-smooth), transform .8s var(--k-smooth); }
+@media (prefers-reduced-motion: reduce) { .pre { opacity: 1; transform: none; } .fan-card, .tile { transition: none; } }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--k-line); color: var(--k-subtle); font-size: var(--k-text-sm); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid, .case, .project { grid-template-columns: minmax(0, 1fr); }
+  .hero-ground { top: auto; bottom: -60px; right: -30%; width: 160%; height: 460px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%); mask-image: linear-gradient(to bottom, transparent 0%, #000 40%); }
+  .hero-pin .hero-ground { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.34) 0%, rgba(0,0,0,.2) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.34) 0%, rgba(0,0,0,.2) 100%); }
+  .hero-pin .lede { color: var(--k-ink); }
+  .case-art { position: static; }
+  .grid-3, .principles, .fan { grid-template-columns: minmax(0, 1fr); }
+  .fan-slot { display: none; }
+  .pinned { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pinned-aside { position: static; grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pinned-aside .art-note { grid-column: 1 / -1; }
+  .box { min-height: 0; }
+  .fan-row { padding-top: 32px; }
+  .s2, .s3, .s4 { grid-column: span 6; }
+  .principles { gap: 24px; }
+  .principle, .principle:first-child { padding: 20px 0 0; border-left: 0; border-top: 2px dotted var(--k-line-strong); }
+  .case-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .docs { grid-template-columns: minmax(0, 1fr); }
+  .docs-nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  .docs-nav .group { display: none; }
+  .docs-nav a { background: var(--k-surface); }
+}
+@media (max-width: 640px) {
+  .me-wrap { margin-inline: auto; width: min(100%, 340px); order: -1; }
+  .about-head .section-head { padding-bottom: 0; }
+  .grid-2, .also { grid-template-columns: minmax(0, 1fr); }
+  .tldr > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hero { padding-block: 40px 56px; }
+  .hero-stage { gap: 14px; }
+  .hero-stage .checkout { width: 100%; }
+  .hero-stage .onboard-mini { width: auto; justify-self: stretch; margin-top: 0; }
+  .stage-caption { text-align: left; justify-self: start; display: inline-block; padding: 6px 10px; border-radius: var(--k-radius); background: var(--k-raised); border: 1px solid var(--k-line); }
+  .notes li { grid-template-columns: minmax(0, 1fr); }
+  .notes .k-badge { grid-column: 1; grid-row: auto; justify-self: start; }
+  .type-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .band { padding-block: 48px; }
+}
+</style>
+
+<div class="loader" aria-hidden="true"><div class="loader-inner"><span class="kite-mark"></span><span class="loader-name"><span>Sanjana Palisetti</span></span></div></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#kite" data-nav="kite">Kite UI</a>
+      <a href="#resume" data-nav="resume">Resume</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="nav-accents" id="navAccents" role="group" aria-label="Accent colour">
+        <button type="button" data-accent="plum" aria-pressed="true" aria-label="Plum" title="Plum"><i style="background:linear-gradient(135deg,#8a3ac2,#ff9a62)"></i></button>
+        <button type="button" data-accent="persimmon" aria-pressed="false" aria-label="Persimmon" title="Persimmon"><i style="background:linear-gradient(135deg,#ef4a1c,#ffb02e)"></i></button>
+        <button type="button" data-accent="teal" aria-pressed="false" aria-label="Teal" title="Teal"><i style="background:linear-gradient(135deg,#0b9484,#4fa3f7)"></i></button>
+        <button type="button" data-accent="magenta" aria-pressed="false" aria-label="Magenta" title="Magenta"><i style="background:linear-gradient(135deg,#d6246a,#8b5cf6)"></i></button>
+        <button type="button" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"><i style="background:linear-gradient(135deg,#8a4a06,#d9a406)"></i></button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light or dark">
+        <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ═════════════ HOME ═════════════ -->
+<section data-view="home">
+  <div class="hero-track" id="heroTrack">
+  <div class="hero hero-pin" id="heroPin">
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy" id="heroCopy">
+        <p class="hero-name"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti <span>Product · Payments · UX</span></p>
+        <h1>I do the thinking so your customers <em>don’t have to.</em></h1>
+        <p class="lede">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. I notice the small details customers feel but never mention. That’s how you build products people love, and keep.</p>
+        <div class="cta-row">
+          <a class="k-btn k-btn--primary" href="#work">See my work <span class="k-arrow"></span></a>
+          <a class="k-btn k-btn--secondary" href="mailto:sanjana.palisetti.pm@gmail.com" data-copy="sanjana.palisetti.pm@gmail.com" data-done="Email copied">Reach out</a>
+        </div>
+      </div>
+      <div class="fan-slot" id="fanSlot" aria-hidden="true"></div>
+    </div>
+    <div class="wrap fan-row">
+      <span class="k-eyebrow" id="fanLabel">Selected work</span>
+      <div class="fan" id="fan">
+        <a class="k-card work-card fan-card" href="#payflow">
+          <svg class="shot il" data-key="payflow" viewBox="0 0 400 300" role="img" aria-label="Illustration of a checkout form with a pay button" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg1)"/><rect class="il-sh" x="36" y="120" width="54" height="26" rx="13"/><rect class="il-panel" x="34" y="112" width="58" height="26" rx="13"/><text class="il-t" x="63" y="129" font-size="11" font-weight="600" text-anchor="middle">USD</text><rect class="il-sh" x="28" y="164" width="54" height="26" rx="13"/><rect class="il-panel" x="26" y="156" width="58" height="26" rx="13"/><text class="il-t" x="55" y="173" font-size="11" font-weight="600" text-anchor="middle">EUR</text><rect class="il-sh" x="310" y="100" width="54" height="26" rx="13"/><rect class="il-panel" x="308" y="92" width="58" height="26" rx="13"/><text class="il-t" x="337" y="109" font-size="11" font-weight="600" text-anchor="middle">GBP</text><rect class="il-sh" x="304" y="194" width="68" height="26" rx="13"/><rect class="il-panel" x="302" y="186" width="72" height="26" rx="13"/><circle class="il-ok" cx="317" cy="199" r="4"/><text class="il-t" x="327" y="203" font-size="11" font-weight="600">Paid</text><rect class="il-sh" x="112" y="38" width="176" height="240" rx="14"/><rect class="il-panel" x="110" y="30" width="180" height="240" rx="14"/><rect class="il-soft" x="126" y="46" width="22" height="22" rx="6"/><rect class="il-line" x="156" y="50" width="70" height="6" rx="3.0"/><rect class="il-line2" x="156" y="61" width="44" height="5" rx="2.5"/><rect class="il-line" x="110" y="80" width="180" height="3"/><rect class="il-acc" x="110" y="80" width="112" height="3"/><rect class="il-line" x="126" y="98" width="56" height="6" rx="3.0"/><rect class="il-field" x="126" y="112" width="148" height="34" rx="8"/><text class="il-t" x="137" y="133" font-size="11" letter-spacing=".5">•••• •••• 4242</text><rect class="il-info" x="246" y="123" width="20" height="13" rx="3"/><rect class="il-field" x="126" y="154" width="70" height="30" rx="8"/><rect class="il-line2" x="136" y="166" width="34" height="5" rx="2.5"/><rect class="il-field il-focus" x="204" y="154" width="70" height="30" rx="8"/><text class="il-t" x="214" y="174" font-size="12">•••</text><circle class="il-line" cx="131" cy="202" r="4.5"/><rect class="il-line2" x="142" y="199" width="104" height="5" rx="2.5"/><rect class="il-acc" x="126" y="218" width="148" height="36" rx="9"/><text class="il-on" x="200" y="241" font-size="13" font-weight="600" text-anchor="middle">Pay $189.00</text></svg>
+          <div class="body">
+            <div class="tags"><span class="k-badge k-badge--plain">Checkout</span><span class="k-badge k-badge--plain">UX</span><span class="k-badge k-badge--plain">Analytics</span></div>
+            <h3>Payflow, the live checkout</h3>
+            <p>I owned the UX of the page where international customers actually pay.</p>
+            <span class="more">Read the case study <span class="k-arrow"></span></span>
+          </div>
+        </a>
+        <a class="k-card work-card fan-card" href="#onboarding">
+          <svg class="shot il" data-key="onb" viewBox="0 0 400 300" role="img" aria-label="Illustration of one login leading into a step-by-step account setup" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg2)"/><rect class="il-sh" x="58" y="74" width="284" height="196" rx="14"/><rect class="il-panel" x="56" y="66" width="288" height="196" rx="14"/><rect class="il-line" x="76" y="86" width="120" height="8" rx="4.0"/><text class="il-t" x="76" y="134" font-size="24" font-weight="700">45%</text><rect class="il-line2" x="76" y="143" width="48" height="5" rx="2.5"/><rect class="il-ok" x="150" y="127" width="25" height="6" rx="3.0"/><circle class="il-ok" cx="162" cy="111" r="7"/><path class="il-tick" d="M158 111l2.4 2.4 4.2-4.6"/><rect class="il-ok" x="180" y="127" width="25" height="6" rx="3.0"/><circle class="il-ok" cx="192" cy="111" r="7"/><path class="il-tick" d="M188 111l2.4 2.4 4.2-4.6"/><rect class="il-line" x="210" y="127" width="25" height="6" rx="3.0"/><rect class="il-acc" x="210" y="127" width="14" height="6" rx="3.0"/><circle class="il-acc" cx="222" cy="111" r="7"/><circle class="il-panel" cx="222" cy="111" r="2.6"/><rect class="il-line" x="240" y="127" width="25" height="6" rx="3.0"/><circle class="il-line" cx="252" cy="111" r="7"/><rect class="il-line" x="270" y="127" width="25" height="6" rx="3.0"/><circle class="il-line" cx="282" cy="111" r="7"/><rect class="il-line" x="300" y="127" width="25" height="6" rx="3.0"/><circle class="il-line" cx="312" cy="111" r="7"/><rect class="il-line" x="76" y="164" width="90" height="6" rx="3.0"/><rect class="il-field il-focus" x="76" y="178" width="248" height="34" rx="8"/><rect class="il-acc" x="88" y="187" width="1.6" height="16"/><rect class="il-field" x="76" y="222" width="62" height="28" rx="8"/><text class="il-t" x="107" y="240" font-size="11" font-weight="600" text-anchor="middle">Back</text><rect class="il-acc" x="262" y="222" width="62" height="28" rx="8"/><text class="il-on" x="293" y="240" font-size="11" font-weight="600" text-anchor="middle">Next</text><rect class="il-sh" x="30" y="34" width="166" height="44" rx="12"/><rect class="il-panel" x="28" y="26" width="170" height="44" rx="12"/><circle class="il-soft" cx="52" cy="48" r="12"/><circle class="il-acc" cx="52" cy="45" r="4"/><path class="il-acc" d="M44.500 55a7.500 6 0 0 1 15 0z"/><rect class="il-line" x="72" y="40" width="70" height="6" rx="3.0"/><rect class="il-line2" x="72" y="51" width="44" height="5" rx="2.5"/><circle class="il-ok" cx="176" cy="48" r="8"/><path class="il-tick" d="M172.300 48l2.600 2.600 4.600-5"/></svg>
+          <div class="body">
+            <div class="tags"><span class="k-badge k-badge--plain">Login</span><span class="k-badge k-badge--plain">Onboarding</span><span class="k-badge k-badge--plain">KYC</span></div>
+            <h3>Unified login and self-serve onboarding</h3>
+            <p>Two weeks of email became one login and a flow that can finish in 15 minutes.</p>
+            <span class="more">Read the case study <span class="k-arrow"></span></span>
+          </div>
+        </a>
+        <a class="k-card work-card fan-card" href="#dashboard">
+          <svg class="shot il" data-key="dash" viewBox="0 0 400 300" role="img" aria-label="Illustration of a merchant dashboard listing payments with their status" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg3)"/><rect class="il-sh" x="42" y="48" width="316" height="220" rx="14"/><rect class="il-panel" x="40" y="40" width="320" height="220" rx="14"/><path class="il-side" d="M54 40H100V260H54a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z"/><rect class="il-acc" x="50" y="62" width="40" height="12" rx="4"/><rect class="il-sideline" x="52" y="84" width="34" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="100" width="28" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="116" width="36" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="132" width="24" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="148" width="30" height="5" rx="2.500"/><rect class="il-line" x="116" y="58" width="96" height="8" rx="4.0"/><rect class="il-line2" x="116" y="72" width="60" height="5" rx="2.5"/><rect class="il-line2" x="116" y="88" width="228" height="1"/><text class="il-t" x="116" y="110" font-size="11" font-weight="600">GBP</text><rect class="il-line" x="146" y="102" width="46" height="6" rx="3.0"/><rect class="il-oks" x="272.8" y="96" width="57.2" height="20" rx="10"/><text class="il-ok il-tx" x="301.4" y="109" font-size="9.500" font-weight="600" text-anchor="middle">Settled</text><rect class="il-line2" x="116" y="126" width="228" height="1"/><text class="il-t" x="116" y="148" font-size="11" font-weight="600">USD</text><rect class="il-line" x="146" y="140" width="46" height="6" rx="3.0"/><rect class="il-warns" x="239.2" y="134" width="90.8" height="20" rx="10"/><text class="il-warn il-tx" x="284.6" y="147" font-size="9.500" font-weight="600" text-anchor="middle">Action needed</text><rect class="il-line2" x="116" y="164" width="228" height="1"/><text class="il-t" x="116" y="186" font-size="11" font-weight="600">EUR</text><rect class="il-line" x="146" y="178" width="46" height="6" rx="3.0"/><rect class="il-oks" x="272.8" y="172" width="57.2" height="20" rx="10"/><text class="il-ok il-tx" x="301.4" y="185" font-size="9.500" font-weight="600" text-anchor="middle">Settled</text><rect class="il-line2" x="116" y="202" width="228" height="1"/><text class="il-t" x="116" y="224" font-size="11" font-weight="600">USD</text><rect class="il-line" x="146" y="216" width="46" height="6" rx="3.0"/><rect class="il-infs" x="261.6" y="210" width="68.4" height="20" rx="10"/><text class="il-inf il-tx" x="295.8" y="223" font-size="9.500" font-weight="600" text-anchor="middle">In review</text></svg>
+          <div class="body">
+            <div class="tags"><span class="k-badge k-badge--plain">Dashboard</span><span class="k-badge k-badge--plain">Design</span></div>
+            <h3>Merchant dashboard</h3>
+            <p>An internal-looking tool became a dashboard that adapts to each merchant.</p>
+            <span class="more">Read the case study <span class="k-arrow"></span></span>
+          </div>
+        </a>
+        <a class="k-card work-card fan-card" href="#underwriting">
+          <svg class="shot il" data-key="risk" viewBox="0 0 400 300" role="img" aria-label="Illustration of a merchant risk score with automated checks" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg4)"/><rect class="il-sh" x="42" y="48" width="316" height="220" rx="14"/><rect class="il-panel" x="40" y="40" width="320" height="220" rx="14"/><circle class="il-ring" cx="112" cy="124" r="38"/><circle class="il-ringv" cx="112" cy="124" r="38" stroke-dasharray="198 239" transform="rotate(-90 112 124)"/><text class="il-t" x="112" y="131" font-size="24" font-weight="700" text-anchor="middle">83</text><text class="il-m" x="112" y="144" font-size="6.500" font-weight="600" letter-spacing="1.2" text-anchor="middle">SCORE</text><rect class="il-bads" x="76" y="180" width="72" height="22" rx="11"/><text class="il-bad il-tx" x="112" y="195" font-size="10" font-weight="600" text-anchor="middle">High risk</text><rect class="il-line" x="184" y="70" width="96" height="6" rx="3.0"/><rect class="il-line2" x="184" y="86" width="126" height="6" rx="3.0"/><rect class="il-badf" x="184" y="86" width="122.22" height="6" rx="3.0"/><text class="il-bad il-tx" x="340" y="93" font-size="12" font-weight="700" text-anchor="end">97</text><rect class="il-line" x="184" y="116" width="70" height="6" rx="3.0"/><rect class="il-line2" x="184" y="132" width="126" height="6" rx="3.0"/><rect class="il-warnf" x="184" y="132" width="91.98" height="6" rx="3.0"/><text class="il-warn il-tx" x="340" y="139" font-size="12" font-weight="700" text-anchor="end">73</text><rect class="il-line" x="184" y="162" width="84" height="6" rx="3.0"/><rect class="il-line2" x="184" y="178" width="126" height="6" rx="3.0"/><rect class="il-ok" x="184" y="178" width="15.12" height="6" rx="3.0"/><text class="il-okt il-tx" x="340" y="185" font-size="12" font-weight="700" text-anchor="end">12</text><rect class="il-field" x="222" y="218" width="54" height="26" rx="8"/><text class="il-bad il-tx" x="249" y="235" font-size="10" font-weight="600" text-anchor="middle">Reject</text><rect class="il-field" x="282" y="218" width="58" height="26" rx="8"/><text class="il-okt il-tx" x="311" y="235" font-size="10" font-weight="600" text-anchor="middle">Approve</text></svg>
+          <div class="body">
+            <div class="tags"><span class="k-badge k-badge--plain">Risk</span><span class="k-badge k-badge--plain">AI</span><span class="k-badge k-badge--plain">Automation</span></div>
+            <h3>AI-assisted risk underwriting</h3>
+            <p>The manual risk check became an assisted review that is live in production.</p>
+            <span class="more">Read the case study <span class="k-arrow"></span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="k-eyebrow">How I work</span>
+        <h2>Habits I picked up shipping payments.</h2>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent)"/><stop offset="1" style="stop-color:var(--k-accent-2)"/></linearGradient></defs><path fill="url(#pg1)" fill-rule="evenodd" d="M2 20C8 9.5 14.5 6 20 6s12 3.5 18 14c-6 10.5-12.500 14-18 14S8 30.500 2 20Zm18 8a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><circle fill="url(#pg1)" cx="20" cy="20" r="4.2"/></svg>
+          <h3><em>Find</em> the step where people give up.</h3>
+          <p>I start with where users stall, not with the feature list. On Payflow that meant building a clickstream log that showed the exact screen customers abandoned.</p>
+        </div>
+        <div class="principle">
+          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent)"/><stop offset="1" style="stop-color:var(--k-accent-2)"/></linearGradient></defs><path fill="url(#pg2)" d="M36.500 4.300a1.500 1.500 0 0 0-1.900-.800L4.100 16.200a1.500 1.500 0 0 0-.100 2.700l10.300 5 3 10.600a1.500 1.500 0 0 0 2.600.600l5.300-6 7 3.400a1.500 1.500 0 0 0 2.100-1L36.600 5.200a1.500 1.500 0 0 0-.100-.900ZM16.600 23.200l12.900-11.500-9.700 13.600-.900 5.100-2.300-7.200Z"/></svg>
+          <h3><em>Ship</em> to the safest group first.</h3>
+          <p>The new onboarding went to brand-new multi-currency merchants before anyone with an existing account. Less to break, faster to learn.</p>
+        </div>
+        <div class="principle">
+          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent)"/><stop offset="1" style="stop-color:var(--k-accent-2)"/></linearGradient></defs><g fill="url(#pg3)"><path opacity=".35" d="M3 8h7l8 12-8 12H3l8-12L3 8Z"/><path opacity=".65" d="M13 8h7l8 12-8 12h-7l8-12-8-12Z"/><path d="M23 8h7l8 12-8 12h-7l8-12-8-12Z"/></g></svg>
+          <h3><em>Follow</em> the bottleneck when it moves.</h3>
+          <p>Once onboarding was self-serve, manual risk review became the slowest step. So that became the next product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="k-eyebrow">On the side</span>
+        <h2>Things I build for myself.</h2>
+      </div>
+      <div class="grid-2">
+        <a class="k-card work-card" href="#kite">
+          <span class="k-eyebrow">Design system</span>
+          <h3>Kite UI</h3>
+          <p>My own tokens and components for fintech interfaces: amounts, currency pickers, onboarding steppers, payment timelines. This site runs on it.</p>
+          <span class="more">Browse the components <span class="k-arrow"></span></span>
+        </a>
+        <a class="k-card work-card" href="#projects">
+          <span class="k-eyebrow">Workflow</span>
+          <h3>A job search run like a product</h3>
+          <p>A daily industry brief, a quiz that drills how companies make money, and a dashboard that tracks it all. Built with Claude.</p>
+          <span class="more">See how it works <span class="k-arrow"></span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ ABOUT ═════════════ -->
+<section data-view="about" hidden>
+  <div class="wrap page-head">
+    <div class="about-head">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="k-eyebrow">About</span>
+        <h1>Hi, I’m Sanjana.</h1>
+      </div>
+      <div class="me-wrap"><span class="wave" role="img" aria-label="waving hand">👋</span><img class="me" src="art/me.webp" alt="Sanjana Palisetti, smiling" width="1000" height="618"></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-block:24px 56px">
+      <div class="bento">
+        <div class="k-card tile s4">
+          <p class="big">I’m an engineer who kept drifting toward the product questions. Why are people dropping off here? What should this screen actually say?</p>
+          <p>I spent four years building payment products in Bengaluru, most of it at PayGlocal, where I ended up running the UI team and making the product and UX calls on the things merchants touch. In 2026 I moved to Connecticut, and now I’m looking for my first product manager role in the US.</p>
+        </div>
+        <div class="k-card tile tile--accent s2">
+          <span class="k-eyebrow">Right now</span>
+          <h3>Looking for product manager roles</h3>
+          <p>Payments and fintech are home, but I’m curious about anything with a hard onboarding or checkout problem. Happy to relocate.</p>
+        </div>
+        <div class="k-card tile s3">
+          <span class="k-eyebrow">Studied</span>
+          <h3>Computer Science, NIT Surathkal</h3>
+          <p>Class of 2021.</p>
+        </div>
+        <div class="k-card tile s3">
+          <span class="k-eyebrow">Let’s talk</span>
+          <h3 class="email-text">sanjana.palisetti.pm@gmail.com</h3>
+          <p><button class="k-btn k-btn--secondary k-btn--sm" type="button" data-copy="sanjana.palisetti.pm@gmail.com">Copy email</button> <a class="k-btn k-btn--ghost k-btn--sm" href="https://www.linkedin.com/in/sanjana-palisetti-968a87182/" target="_blank" rel="noopener">LinkedIn <span class="k-arrow"></span></a></p>
+        </div>
+      </div>
+  </div>
+  <div class="band band--alt" id="offclock">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="k-eyebrow">Off the clock</span>
+        <h2>What I do when I’m not thinking about payments.</h2>
+      </div>
+      <div class="bento">
+        <div class="k-card tile s2">
+          <span class="k-eyebrow">Music</span>
+          <h3>Ukulele and singing</h3>
+          <p>I play ukulele and sing. I once recorded a song in the middle of Central Park.</p>
+        </div>
+        <div class="k-card tile s2">
+          <span class="k-eyebrow">Playlists</span>
+          <h3>Making playlists</h3>
+          <p>I enjoy creating playlists. My taste: indie rock, shoegaze and good ol’ girly pop.</p>
+        </div>
+        <div class="k-card tile s2">
+          <span class="k-eyebrow">Games</span>
+          <h3>Indie games</h3>
+          <p>I’m in a metroidvania phase. Current favourites: Nine Sols, Celeste, Hades and Slay the Spire. I also write down a new game idea every week.</p>
+        </div>
+        <div class="k-card tile s2">
+          <span class="k-eyebrow">Outdoors</span>
+          <h3>Hikes</h3>
+          <p>I love touching grass, ideally at a height. I’m still exploring this one, but it has been life-changing so far.</p>
+        </div>
+        <button class="k-card tile tile--link s2" type="button" data-jump="clay">
+          <span class="k-eyebrow">Clay</span>
+          <h3>Tiny clay charms</h3>
+          <p>I needed a hobby where I use my hands to ground myself. Clay turned out to be it.</p>
+          <span class="more">See the charms <span class="k-arrow"></span></span>
+        </button>
+        <button class="k-card tile tile--link s2" type="button" data-jump="art">
+          <span class="k-eyebrow">Drawing</span>
+          <h3>Digital art</h3>
+          <p>Lots of fan art and a couple of originals, based on my mood for the day.</p>
+          <span class="more">See the drawings <span class="k-arrow"></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="band" id="clay">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="k-eyebrow">Clay</span>
+        <h2>Clay charms.</h2>
+        <p>Small things I shape and paint by hand. Tap one to see it larger.</p>
+      </div>
+      <div class="clay-grid">
+        <button class="art" type="button" data-full="art/clay-fruit-full.jpg" data-title="Fruit charms"><img src="art/clay-fruit.jpg" alt="Fruit charms, clay piece by Sanjana" width="640" height="800" loading="lazy"><span>Fruit charms</span></button>
+        <button class="art" type="button" data-full="art/clay-balloon-dog-full.jpg" data-title="Balloon dog"><img src="art/clay-balloon-dog.jpg" alt="Balloon dog, clay piece by Sanjana" width="640" height="800" loading="lazy"><span>Balloon dog</span></button>
+        <button class="art" type="button" data-full="art/clay-heart-dish-full.jpg" data-title="Heart coaster"><img src="art/clay-heart-dish.jpg" alt="Heart coaster, clay piece by Sanjana" width="640" height="800" loading="lazy"><span>Heart coaster</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="band band--alt" id="art">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="k-eyebrow">Sketchbook</span>
+        <h2>Things I draw.</h2>
+        <p>Digital paintings, mostly made in Procreate. Tap one to see it larger.</p>
+      </div>
+      <div class="art-grid">
+        <button class="art" type="button" data-full="art/pink-paradise-full.jpg" data-title="Pink Paradise"><img src="art/pink-paradise.jpg" alt="Pink Paradise, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>Pink Paradise</span></button>
+        <button class="art" type="button" data-full="art/curtain-full.jpg" data-title="When the curtain falls"><img src="art/curtain.jpg" alt="When the curtain falls, digital artwork by Sanjana" width="640" height="359" loading="lazy"><span>When the curtain falls</span></button>
+        <button class="art" type="button" data-full="art/boots-full.jpg" data-title="Combat boots"><img src="art/boots.jpg" alt="Combat boots, digital artwork by Sanjana" width="640" height="640" loading="lazy"><span>Combat boots</span></button>
+        <button class="art" type="button" data-full="art/wires-full.jpg" data-title="Wires x Sky"><img src="art/wires.jpg" alt="Wires x Sky, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>Wires x Sky</span></button>
+        <button class="art" type="button" data-full="art/forest-full.jpg" data-title="The quiet glade"><img src="art/forest.jpg" alt="The quiet glade, digital artwork by Sanjana" width="640" height="360" loading="lazy"><span>The quiet glade</span></button>
+        <button class="art" type="button" data-full="art/jett-full.jpg" data-title="Jett"><img src="art/jett.jpg" alt="Jett, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>Jett</span></button>
+        <button class="art" type="button" data-full="art/sakura-full.jpg" data-title="Sakura"><img src="art/sakura.jpg" alt="Sakura, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>Sakura</span></button>
+        <button class="art" type="button" data-full="art/ethereal-full.jpg" data-title="Lady Ethereal"><img src="art/ethereal.jpg" alt="Lady Ethereal, digital artwork by Sanjana" width="640" height="360" loading="lazy"><span>Lady Ethereal</span></button>
+        <button class="art" type="button" data-full="art/stack-full.jpg" data-title="Fintech stack"><img src="art/stack.jpg" alt="Fintech stack, digital artwork by Sanjana" width="528" height="900" loading="lazy"><span>Fintech stack</span></button>
+        <button class="art" type="button" data-full="art/universe-full.jpg" data-title="Universe"><img src="art/universe.jpg" alt="Universe, digital artwork by Sanjana" width="640" height="640" loading="lazy"><span>Universe</span></button>
+        <button class="art" type="button" data-full="art/portrait-full.jpg" data-title="Portrait in yellow"><img src="art/portrait.jpg" alt="Portrait in yellow, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>Portrait in yellow</span></button>
+        <button class="art" type="button" data-full="art/ethereal-2-full.jpg" data-title="Lady Ethereal II"><img src="art/ethereal-2.jpg" alt="Lady Ethereal II, digital artwork by Sanjana" width="640" height="360" loading="lazy"><span>Lady Ethereal II</span></button>
+        <button class="art" type="button" data-full="art/swirl-full.jpg" data-title="Dragon at dusk"><img src="art/swirl.jpg" alt="Dragon at dusk, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>Dragon at dusk</span></button>
+        <button class="art" type="button" data-full="art/wall-full.jpg" data-title="A wall of my drawings"><img src="art/wall.jpg" alt="A wall of my drawings, digital artwork by Sanjana" width="640" height="854" loading="lazy"><span>A wall of my drawings</span></button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═════════════ WORK ═════════════ -->
+<section data-view="work" hidden>
+  <div class="wrap page-head">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="k-eyebrow">Work · PayGlocal, 2022–2025</span>
+      <h1>Case studies</h1>
+      <p>PayGlocal helps Indian businesses get paid by customers around the world. These are the four products I owned the most of.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="case" id="payflow">
+      <div class="case-copy">
+        <span class="k-eyebrow">Senior Software Developer · 2022–2025</span>
+        <h2>Payflow, the live checkout</h2>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>A checkout that changes by country, currency and merchant is easy to get lost in.</dd></div>
+          <div><dt>I did</dt><dd>Owned the UX: currency journeys, failure and retry screens, and drop-off logging.</dd></div>
+          <div><dt>Result</dt><dd>A live checkout with clear recovery paths, and data on where customers leave.</dd></div>
+        </dl>
+        <h3>The product</h3>
+        <p>Payflow is PayGlocal’s hosted checkout: the page a merchant’s international customer lands on to pay. The fields, payment methods and authentication change with the customer’s country, currency and the merchant’s setup. PayGlocal reports over $4B processed across 17.5M+ transactions (company figures).</p>
+        <h3>What I owned</h3>
+        <ul>
+          <li>Every screen change ran through me. The CTO brought the requirements; I designed the screens, took them through review and made the UX calls.</li>
+          <li><strong>Currency journeys:</strong> a preselected currency, forced-USD flows, and paths for when a customer’s card turns out to be domestic or prepaid.</li>
+          <li><strong>Failure and recovery:</strong> status screens that tell customers what happened and what to do, and the choice between full and partial retry after recoverable failures.</li>
+          <li><strong>Layout patterns:</strong> the top progress bar, drawers, and how much card detail to show at each step.</li>
+          <li><strong>Clickstream analytics:</strong> a React hook that logged interactions without personal data. It became one of the main ways teams found where customers dropped off.</li>
+        </ul>
+      </div>
+      <div class="case-art">
+        <figure class="shot-fig"><span class="stage stage--panels"><img src="shots/payflow.webp" alt="Payflow checkout in three merchant themes." width="1575" height="900" loading="lazy"></span><figcaption class="art-note">Payflow checkout in three merchant themes.</figcaption></figure>
+        <figure class="shot-fig"><span class="stage stage--panels"><img src="shots/payflow-methods.webp" alt="Choosing a payment method, then a bank, with a confirmation step before the redirect." width="1608" height="980" loading="lazy"></span><figcaption class="art-note">Choosing a payment method, then a bank, with a confirmation step before the redirect.</figcaption></figure>
+        <figure class="shot-fig"><span class="stage stage--panels stage--one"><img src="shots/payflow-error.webp" alt="A recoverable failure: the customer can re-enter the CVV or try a new card without starting over." width="563" height="980" loading="lazy"></span><figcaption class="art-note">A recoverable failure: the customer can re-enter the CVV or try a new card without starting over.</figcaption></figure>
+        <div class="case-stats"><div class="stat"><b>130+</b><span>currencies the checkout takes</span></div><div class="stat"><b>180+</b><span>countries customers pay from</span></div><div class="stat"><b>0</b><span>personal data in the click logs</span></div></div>
+      </div>
+    </article>
+
+    <article class="case" id="onboarding">
+      <div class="case-copy">
+        <span class="k-eyebrow">Engineering Manager · 2025</span>
+        <h2>Unified login and self-serve onboarding</h2>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>Signing up a merchant took about two weeks of forms and email.</dd></div>
+          <div><dt>I did</dt><dd>Designed one login, then a self-serve flow with a journey for each business type.</dd></div>
+          <div><dt>Result</dt><dd>Active accounts in as little as 15 minutes, and fewer support tickets.</dd></div>
+        </dl>
+        <h3>First, one login</h3>
+        <p>One entry point that adapts to where the visitor came from and whether they are new or returning. Password, email OTP and Google or Meta sign-in, with the edge cases designed out: locked accounts, expired passwords, more than one username. New visitors go into onboarding, merchants go to their dashboard.</p>
+        <h3>The problem</h3>
+        <p>Signing up a merchant took about two weeks. Sales and operations staff filled in forms on the merchant’s behalf and chased documents over email, and none of it was recorded in a way a regulator could audit.</p>
+        <h3>What I did</h3>
+        <ul>
+          <li>Rebuilt onboarding as a structured self-serve flow with a separate journey for each business type: <strong>freelancer, sole proprietor, private limited company and LLP</strong>. Sales-assisted onboarding ran inside the same flow, so assisted cases followed the same steps.</li>
+          <li>Made every UI and UX call. The compliance team set the requirements and the CTO approved the direction.</li>
+          <li>Launched in phases, starting with brand-new multi-currency account merchants, the lowest-risk group, before moving existing merchants over.</li>
+        </ul>
+        <h3>What changed</h3>
+        <p>Multi-currency account merchants could go from sign-up to an active account in <strong>as little as 15 minutes</strong>, because they could get access before video KYC. Support tickets and turnaround time dropped, and the multi-currency accounts business started growing again.</p>
+      </div>
+      <div class="case-art">
+        <figure class="shot-fig"><span class="stage"><img src="shots/login.jpg" alt="Unified login: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></span><figcaption class="art-note">Unified login: one entry point with password, OTP, Google or Meta.</figcaption></figure>
+        <figure class="shot-fig"><span class="stage"><img src="shots/onb.jpg" alt="Self-serve onboarding for multi-currency accounts, with progress across every step." width="1800" height="1000" loading="lazy"></span><figcaption class="art-note">Self-serve onboarding for multi-currency accounts, with progress across every step.</figcaption></figure>
+        <div class="case-stats"><div class="stat"><b>15 min</b><span>best-case sign-up, down from ~2 weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>ways to sign in</span></div></div>
+      </div>
+    </article>
+
+    <article class="case" id="dashboard">
+      <div class="case-copy">
+        <span class="k-eyebrow">Engineering Manager · 2025</span>
+        <h2>Merchant dashboard</h2>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>The merchant dashboard looked and worked like an internal tool.</dd></div>
+          <div><dt>I did</dt><dd>Led the redesign: navigation, payment timelines and feature gating.</dd></div>
+          <div><dt>Result</dt><dd>A dashboard that adapts to each merchant and tells them what to do next.</dd></div>
+        </dl>
+        <h3>The dashboard</h3>
+        <p>The old Control Center looked like an internal tool. I led the redesign into a merchant dashboard where navigation and content adapt to the merchant’s type, the products they have switched on, and where they are in onboarding.</p>
+        <ul>
+          <li>A payment timeline on every transaction, from funds received to settlement, with a plain answer to “what do I need to do?”</li>
+          <li>Modules gated by merchant type, so each merchant sees what they can use and what they could unlock.</li>
+          <li>Owned the UX and data requirements for a single-organization-ID model that ended duplicate onboarding across product lines.</li>
+        </ul>
+      </div>
+      <div class="case-art">
+        <figure class="shot-fig"><span class="stage"><img src="shots/dash.jpg" alt="The home view of the redesigned merchant dashboard." width="1800" height="1086" loading="lazy"></span><figcaption class="art-note">The home view of the redesigned merchant dashboard.</figcaption></figure>
+        <figure class="shot-fig"><span class="stage"><img src="shots/dash-txn.jpg" alt="Transaction details open in a side panel: customer, payment method, settlement and documents in one place." width="1800" height="1000" loading="lazy"></span><figcaption class="art-note">Transaction details open in a side panel: customer, payment method, settlement and documents in one place.</figcaption></figure>
+        <div class="case-stats"><div class="stat"><b>5</b><span>stages on every payment’s timeline</span></div><div class="stat"><b>2</b><span>merchant types the dashboard adapts to</span></div><div class="stat"><b>1</b><span>organization ID across product lines</span></div></div>
+      </div>
+    </article>
+
+    <article class="case" id="underwriting">
+      <div class="case-copy">
+        <span class="k-eyebrow">Engineering Manager · 2025</span>
+        <h2>AI-assisted risk underwriting</h2>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>After onboarding went self-serve, manual risk review was the slowest step.</dd></div>
+          <div><dt>I did</dt><dd>Wrote requirements and owned the UX for an AI-assisted underwriting platform.</dd></div>
+          <div><dt>Result</dt><dd>Live in production for automated onboarding.</dd></div>
+        </dl>
+        <p>Once onboarding was self-serve, the slowest step was a person reviewing each merchant’s risk by hand. To finish automating onboarding, that review had to be automated too.</p>
+        <ul>
+          <li>Worked on the requirements and owned the UX end to end. The backend lead owned the APIs and data; I managed the UI developer building it.</li>
+          <li>Designed a merchant risk score with configurable parameter weights, automated checks (website security, policy pages, social presence, line of business and merchant category), a case checklist, and approve or reject workflows with reasons.</li>
+        </ul>
+        <p>It went live and is used in production for automated onboarding.</p>
+      </div>
+      <div class="case-art">
+        <figure class="shot-fig"><span class="stage"><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></span><figcaption class="art-note">The risk review screen: an overall score, the sources found, and one card per automated check.</figcaption></figure>
+        <figure class="shot-fig"><span class="stage"><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></span><figcaption class="art-note">Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score.</figcaption></figure>
+        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>1</b><span>risk score with adjustable weights</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="band band--alt">
+    <div class="wrap">
+      <div class="section-head"><span class="k-eyebrow">Also at PayGlocal</span><h2>Smaller things I owned</h2></div>
+      <ul class="also">
+        <li><strong>PayGlocal Status</strong><span>A service-status product I took from requirements and competitor research to a full-stack build on my own.</span></li>
+        <li><strong>Chargeback 2.0</strong><span>Led the requirements, information architecture and UX. It cut manual work for the operations team.</span></li>
+        <li><strong>payglocal.in redesign</strong><span>Design and content for the company website, the top of the onboarding and sales funnel.</span></li>
+        <li><strong>Enterprise payment flows</strong><span>Saved-card, digital mandate and insurance split-payment flows, reviewed directly with large clients.</span></li>
+        <li><strong>UI team lead</strong><span>Led 5–6 UI engineers and a designer: roadmap, design reviews, hiring and UI quality.</span></li>
+        <li><strong>Clickstream analytics</strong><span>The drop-off logging behind Payflow’s UX changes, reused across teams.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ PROJECTS ═════════════ -->
+<section data-view="projects" hidden>
+  <div class="wrap page-head">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="k-eyebrow">Projects</span>
+      <h1>Things I build for myself</h1>
+      <p>Side projects where I get to be the PM, the designer and the user.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding-block:24px 64px">
+    <div class="k-card project">
+      <div class="stack">
+        <span class="k-eyebrow">Design system · v0.1</span>
+        <h2>Kite UI</h2>
+        <p>Tokens and components for fintech interfaces, built from scratch. It covers the pieces payment products keep needing: amounts with tabular figures, currency pickers, onboarding steppers, payment timelines and status pills. Plain CSS, light and dark themes, four accent colours. This site is built with it.</p>
+        <div class="cta-row"><a class="k-btn k-btn--primary" href="#kite">Browse the components <span class="k-arrow"></span></a></div>
+      </div>
+      <ul class="mini-list">
+        <li><span>Components</span><span class="k-badge k-badge--plain">13</span></li>
+        <li><span>Themes</span><span class="k-badge k-badge--plain">Light · Dark</span></li>
+        <li><span>Accents</span><span class="k-badge k-badge--plain">5</span></li>
+        <li><span>Dependencies</span><span class="k-badge k-badge--plain">None</span></li>
+        <li><span>Source</span><span><a href="https://github.com/SanjanaPalisetti/kite-ui" target="_blank" rel="noopener">GitHub</a></span></li>
+      </ul>
+    </div>
+    <div class="k-card project">
+      <div class="stack">
+        <span class="k-eyebrow">Workflow · Built with Claude</span>
+        <h2>A job search run like a product</h2>
+        <p>When I started looking for PM roles in the US, I treated the search as a product with one user. I set up a daily industry brief tuned to the companies I’m targeting, a quiz that drills how different businesses make money, and a dashboard that tracks applications, referrals and interview prep in one place.</p>
+      </div>
+      <ul class="mini-list">
+        <li><span>Daily industry brief</span><span class="k-badge k-badge--success">Running</span></li>
+        <li><span>“Who pays, who profits” quiz · <a href="https://sanjanapalisetti.github.io/quiz/" target="_blank" rel="noopener">try a 10-question round</a></span><span class="k-badge k-badge--success">Running</span></li>
+        <li><span>Search dashboard</span><span class="k-badge k-badge--success">Running</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ KITE UI DOCS ═════════════ -->
+<section data-view="kite" hidden>
+  <div class="hero kite-hero">
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="k-eyebrow">Kite UI · v0.1.0 · MIT</span>
+        <h1>Fintech UI you can <em>copy and paste.</em></h1>
+        <p class="lede">A small design system for payment products. One CSS file, no dependencies, light and dark themes. Every example below is live, and the code under it is the exact markup. Copy it and it works.</p>
+        <div class="cta-row">
+          <a class="k-btn k-btn--primary" href="#k-install">Installation <span class="k-arrow"></span></a>
+          <a class="k-btn k-btn--secondary" href="#k-button">Browse components</a>
+          <a class="k-btn k-btn--ghost" href="https://github.com/SanjanaPalisetti/kite-ui" target="_blank" rel="noopener">View on GitHub <span class="k-arrow"></span></a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-stage">
+          <div class="k-card k-card--float checkout">
+            <div class="k-card__head">
+              <div style="display:grid;gap:4px"><span class="k-eyebrow">Checkout</span><strong style="font-size:var(--k-text-sm)">Kora Studio</strong></div>
+              <span class="k-badge k-badge--success">Secure</span>
+            </div>
+            <div class="k-card__body">
+              <div class="k-progress" role="progressbar" aria-label="Checkout step 2 of 3" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100"><span style="--value:66%"></span></div>
+              <div><div class="k-hint">You pay</div><div class="k-amount" id="heroAmount">1,240.00<span class="k-amount__code">USD</span></div></div>
+              <div class="chip-row" role="group" aria-label="Currency to pay in" id="heroChips">
+                <button class="k-chip" type="button" aria-pressed="true" data-cur="USD"><span class="k-chip__code">USD</span>Dollar</button>
+                <button class="k-chip" type="button" aria-pressed="false" data-cur="EUR"><span class="k-chip__code">EUR</span>Euro</button>
+                <button class="k-chip" type="button" aria-pressed="false" data-cur="GBP"><span class="k-chip__code">GBP</span>Pound</button>
+                <button class="k-chip" type="button" aria-pressed="false" data-cur="INR"><span class="k-chip__code">INR</span>Rupee</button>
+              </div>
+              <div class="k-field">
+                <label class="k-label" for="heroCard">Card number</label>
+                <input class="k-input" id="heroCard" value="4111 1111 1111 1111" inputmode="numeric" autocomplete="off">
+              </div>
+              <button class="k-btn k-btn--primary k-btn--block" type="button" id="heroPay">Pay USD 1,240.00</button>
+            </div>
+          </div>
+          <div class="k-card k-card--float onboard-mini">
+            <div class="k-card__head"><strong style="font-size:var(--k-text-sm)">Merchant onboarding</strong><span class="k-badge k-badge--accent k-badge--plain">4 of 6</span></div>
+            <div class="k-card__body">
+              <ol class="k-stepper">
+                <li class="k-step k-step--done"><span class="k-step__mark">✓</span><div class="k-step__title">PAN verified</div></li>
+                <li class="k-step k-step--done"><span class="k-step__mark">✓</span><div class="k-step__title">Business verified</div></li>
+                <li class="k-step k-step--current"><span class="k-step__mark">4</span><div><div class="k-step__title">Bank account</div><div class="k-step__meta">About 2 minutes</div></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="stage-caption">These are live Kite components. Rates are illustrative.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap docs">
+    <nav class="docs-nav" aria-label="Kite UI sections">
+      <span class="group">Getting started</span>
+      <a href="#k-intro">Introduction</a><a href="#k-install">Installation</a><a href="#k-theming">Theming</a><a href="#k-guidelines">Guidelines</a>
+      <span class="group">Foundations</span>
+      <a href="#k-color">Color</a><a href="#k-type">Type</a><a href="#k-space">Space</a>
+      <span class="group">Components</span>
+      <a href="#k-button">Button</a><a href="#k-badge">Badge</a><a href="#k-field">Field</a><a href="#k-switch">Switch</a><a href="#k-tabs">Tabs</a><a href="#k-money">Amount</a><a href="#k-stepper">Stepper</a><a href="#k-timeline">Timeline</a><a href="#k-alert">Alert</a><a href="#k-table">Table</a>
+    </nav>
+    <div class="docs-body">
+      <section class="docs-section" id="k-intro">
+        <h2>Introduction</h2>
+        <p>Kite UI is a small set of design tokens and components for payment and fintech products. It covers the things those products keep rebuilding: amounts, currency pickers, onboarding steps, payment timelines and status labels.</p>
+        <ul class="doc-list">
+          <li><b>Plain CSS.</b> One file, about 18 KB. No JavaScript, no build step, no dependencies.</li>
+          <li><b>Works anywhere HTML does.</b> Static pages, React, Vue, Rails or Django templates.</li>
+          <li><b>Themed by tokens.</b> Every colour, size and radius is a CSS variable you can override.</li>
+          <li><b>Light and dark.</b> Follows the system setting, or set it yourself.</li>
+          <li><b>MIT licensed.</b> Copy it, change it, ship it.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="k-install">
+        <h2>Installation</h2>
+        <p>Four steps from nothing to a working button.</p>
+        <ol class="steps">
+          <li>
+            <h3>Add the stylesheet</h3>
+            <p>Link Kite from the CDN in your page’s <code>&lt;head&gt;</code>.</p>
+<pre class="k-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SanjanaPalisetti/kite-ui@main/kite.css"&gt;</pre>
+            <p>Prefer your own copy? Download <code>kite.css</code> from <a href="https://github.com/SanjanaPalisetti/kite-ui" target="_blank" rel="noopener">the GitHub repository</a> and link that file.</p>
+<pre class="k-code">&lt;link rel="stylesheet" href="/css/kite.css"&gt;</pre>
+            <p>Using a bundler (Vite, Next.js, webpack)? Import it once at the top of your app instead:</p>
+<pre class="k-code">import "./kite.css";</pre>
+          </li>
+          <li>
+            <h3>Load the fonts</h3>
+            <p>Kite uses Inter Tight, Inter and JetBrains Mono. Without them it falls back to the system font, which also looks fine.</p>
+<pre class="k-code">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"&gt;</pre>
+          </li>
+          <li>
+            <h3>Set the page background and text colour</h3>
+            <p>Kite styles its own components and leaves your page alone. Point your body at the tokens so everything matches in both themes.</p>
+<pre class="k-code">body {
+  background: var(--k-bg);
+  color: var(--k-ink);
+  font-family: var(--k-font-body);
+}</pre>
+          </li>
+          <li>
+            <h3>Use a component</h3>
+            <p>Every component is a class that starts with <code>k-</code>. Copy the markup from any example on this page.</p>
+<pre class="k-code">&lt;div class="k-card"&gt;
+  &lt;div class="k-card__body"&gt;
+    &lt;div class="k-amount"&gt;1,240.00&lt;span class="k-amount__code"&gt;USD&lt;/span&gt;&lt;/div&gt;
+    &lt;button class="k-btn k-btn--primary"&gt;Pay USD 1,240.00&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+          </li>
+        </ol>
+        <div class="k-alert"><span class="k-alert__icon" aria-hidden="true">i</span><div><span class="k-alert__title">In React or Vue</span>Use the same class names. In JSX, write <code>className</code> instead of <code>class</code>.</div></div>
+      </section>
+
+      <section class="docs-section" id="k-theming">
+        <h2>Theming</h2>
+        <p><b>Accent.</b> Kite ships five accents, each tuned for light and dark. The default, plum, is deliberately not a status colour. Pick one here to repaint this whole site, then set the same value on your <code>&lt;html&gt;</code> element.</p>
+        <div class="accent-picker" id="accentPicker" role="group" aria-label="Accent colour">
+          <button class="swatch-btn" type="button" data-accent="plum" aria-pressed="true"><i style="background:linear-gradient(135deg,#8a3ac2,#ff9a62)"></i>Plum</button>
+          <button class="swatch-btn" type="button" data-accent="persimmon" aria-pressed="false"><i style="background:linear-gradient(135deg,#ef4a1c,#ffb02e)"></i>Persimmon</button>
+          <button class="swatch-btn" type="button" data-accent="teal" aria-pressed="false"><i style="background:linear-gradient(135deg,#0b9484,#4fa3f7)"></i>Teal</button>
+          <button class="swatch-btn" type="button" data-accent="magenta" aria-pressed="false"><i style="background:linear-gradient(135deg,#d6246a,#8b5cf6)"></i>Magenta</button>
+          <button class="swatch-btn" type="button" data-accent="amber" aria-pressed="false"><i style="background:linear-gradient(135deg,#8a4a06,#d9a406)"></i>Amber</button>
+        </div>
+<pre class="k-code">&lt;html data-accent="teal"&gt;   &lt;!-- plum (default) · persimmon · teal · magenta · amber --&gt;</pre>
+        <p><b>Dark mode.</b> By default Kite follows the visitor’s system setting. To force a theme, set it on the root element.</p>
+<pre class="k-code">&lt;html data-theme="dark"&gt;    &lt;!-- or "light" --&gt;</pre>
+        <p><b>Your own brand colour.</b> Override the accent tokens after loading Kite. Set both a light and a dark value so text stays readable.</p>
+<pre class="k-code">:root {
+  --k-accent: #4f46e5;        /* buttons, highlights */
+  --k-accent-ink: #4338ca;    /* accent-coloured text */
+  --k-accent-soft: #eef2ff;   /* tinted backgrounds */
+  --k-on-accent: #ffffff;     /* text on the accent */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --k-accent: #818cf8;
+    --k-accent-ink: #a5b4fc;
+    --k-accent-soft: #1e1b4b;
+    --k-on-accent: #0b1020;
+  }
+}</pre>
+        <p><b>Everything else.</b> Type sizes, spacing, radii and shadows are tokens too. The full list is under Foundations.</p>
+      </section>
+
+      <section class="docs-section" id="k-guidelines">
+        <h2>Guidelines</h2>
+        <p>A few rules that keep money screens clear.</p>
+        <ul class="doc-list">
+          <li><b>One primary button per view.</b> If two things look most important, neither is.</li>
+          <li><b>Put the amount on the button.</b> “Pay USD 1,240.00” beats “Continue”.</li>
+          <li><b>Status colours mean one thing each.</b> Green is done, amber needs action, red failed, blue is in progress. The accent is never a status.</li>
+          <li><b>Never rely on colour alone.</b> Every badge has a word, every step has a mark.</li>
+          <li><b>Show the currency code.</b> A bare “$” is ambiguous across borders.</li>
+          <li><b>Errors say what happened and what to do next.</b> And whether money moved.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="k-color">
+        <h2>Color</h2>
+        <p>Neutrals lean toward navy so greys never look flat. Semantic colours are separate from the accent: green always means done, never “brand”.</p>
+        <div class="tokens" id="tokenGrid"></div>
+      </section>
+
+      <section class="docs-section" id="k-type">
+        <h2>Type</h2>
+        <p>Inter Tight for headings and amounts, Inter for text, JetBrains Mono for labels, codes and timestamps.</p>
+        <div>
+          <div class="type-row"><code>--k-text-3xl</code><div style="font:700 var(--k-text-3xl)/1.05 var(--k-font-display);letter-spacing:-.035em">Get paid in 130 currencies</div></div>
+          <div class="type-row"><code>--k-text-2xl</code><div style="font:700 var(--k-text-2xl)/1.1 var(--k-font-display);letter-spacing:-.02em">Settlement summary</div></div>
+          <div class="type-row"><code>--k-text-xl</code><div class="k-amount">1,04,160.00<span class="k-amount__code">INR</span></div></div>
+          <div class="type-row"><code>--k-text-lg</code><div style="font:600 var(--k-text-lg)/1.3 var(--k-font-display)">Compliance review in progress</div></div>
+          <div class="type-row"><code>--k-text-base</code><div>Upload a clearer copy of the invoice to keep your payout on schedule.</div></div>
+          <div class="type-row"><code>--k-text-xs</code><div style="font:500 var(--k-text-xs)/1.3 var(--k-font-mono);letter-spacing:.05em">UTR 4021 8843 1190 · 12 MAR 10:42</div></div>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-space">
+        <h2>Space and shape</h2>
+        <p>A 4px base. Radii stay small: 4, 6 and 10px, plus pills for status.</p>
+        <div class="stack" style="gap:8px">
+          <div class="space-row"><i style="width:4px"></i>space-1 · 4</div>
+          <div class="space-row"><i style="width:8px"></i>space-2 · 8</div>
+          <div class="space-row"><i style="width:12px"></i>space-3 · 12</div>
+          <div class="space-row"><i style="width:16px"></i>space-4 · 16</div>
+          <div class="space-row"><i style="width:24px"></i>space-5 · 24</div>
+          <div class="space-row"><i style="width:32px"></i>space-6 · 32</div>
+          <div class="space-row"><i style="width:48px"></i>space-7 · 48</div>
+          <div class="space-row"><i style="width:64px"></i>space-8 · 64</div>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-button">
+        <div class="demo">
+          <div class="demo-head"><h3>Button</h3><p>One primary action per view. Labels say exactly what happens, with the amount when money moves.</p></div>
+          <div class="demo-stage">
+<button class="k-btn k-btn--primary" type="button">Pay USD 1,240.00</button>
+<button class="k-btn k-btn--secondary" type="button">Download report</button>
+<button class="k-btn k-btn--ghost" type="button">Cancel</button>
+<button class="k-btn k-btn--primary k-btn--sm" type="button">Upload invoice</button>
+<button class="k-btn k-btn--primary" type="button" disabled>Processing…</button>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-badge">
+        <div class="demo">
+          <div class="demo-head"><h3>Badge</h3><p>Status at a glance. The dot carries the colour, the word carries the meaning.</p></div>
+          <div class="demo-stage">
+<span class="k-badge k-badge--success">Settled</span>
+<span class="k-badge k-badge--warning">Documents pending</span>
+<span class="k-badge k-badge--danger">Declined</span>
+<span class="k-badge k-badge--info">In review</span>
+<span class="k-badge">Draft</span>
+<span class="k-badge k-badge--accent k-badge--plain">New</span>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-field">
+        <div class="demo">
+          <div class="demo-head"><h3>Field</h3><p>Label above, hint below. Errors say what’s wrong and how to fix it.</p></div>
+          <div class="demo-stage col" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div class="k-field">
+  <label class="k-label" for="d-amount">Amount</label>
+  <div class="k-affix"><span class="k-affix__add">USD</span><input class="k-input" id="d-amount" value="1,240.00" inputmode="decimal"></div>
+  <span class="k-hint">Your customer sees this before they pay.</span>
+</div>
+<div class="k-field k-field--error">
+  <label class="k-label" for="d-pan">PAN</label>
+  <input class="k-input" id="d-pan" value="ABCDE1234" aria-invalid="true" aria-describedby="d-pan-hint">
+  <span class="k-hint" id="d-pan-hint">PAN has 10 characters. Check the last digit.</span>
+</div>
+<div class="k-field">
+  <label class="k-label" for="d-entity">Business type</label>
+  <select class="k-select" id="d-entity"><option>Freelancer</option><option>Sole proprietor</option><option>Private limited company</option><option>LLP</option></select>
+</div>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-switch">
+        <div class="demo">
+          <div class="demo-head"><h3>Switch</h3><p>For settings that take effect right away.</p></div>
+          <div class="demo-stage">
+<label class="k-switch"><input type="checkbox" id="d-sw1" checked> Email me when a payment settles</label>
+<label class="k-switch"><input type="checkbox" id="d-sw2"> Allow partial retries</label>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-tabs">
+        <div class="demo">
+          <div class="demo-head"><h3>Tabs</h3><p>Switch views of the same object. Scrolls sideways on small screens.</p></div>
+          <div class="demo-stage col">
+<div class="k-tabs" role="tablist" aria-label="Transaction">
+  <button class="k-tab" role="tab" type="button" aria-selected="true">Timeline</button>
+  <button class="k-tab" role="tab" type="button" aria-selected="false">Documents</button>
+  <button class="k-tab" role="tab" type="button" aria-selected="false">Fees and FX</button>
+  <button class="k-tab" role="tab" type="button" aria-selected="false">Activity</button>
+</div>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-money">
+        <div class="demo">
+          <div class="demo-head"><h3>Amount and currency chip</h3><p>Tabular figures so columns line up. INR uses Indian digit grouping (1,04,160.00).</p></div>
+          <div class="demo-stage">
+<div class="k-amount">1,240.00<span class="k-amount__code">USD</span></div>
+<div class="k-amount k-amount--sm">1,04,160.00<span class="k-amount__code">INR</span></div>
+<button class="k-chip" type="button" aria-pressed="true"><span class="k-chip__code">USD</span>Dollar</button>
+<button class="k-chip" type="button" aria-pressed="false"><span class="k-chip__code">EUR</span>Euro</button>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-stepper">
+        <div class="demo">
+          <div class="demo-head"><h3>Stepper and progress</h3><p>For multi-step flows like onboarding. Done, current and to-do each look different without relying on colour alone.</p></div>
+          <div class="demo-stage col" style="max-width:360px">
+<div class="k-progress" role="progressbar" aria-label="Onboarding" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><span style="--value:50%"></span></div>
+<ol class="k-stepper">
+  <li class="k-step k-step--done"><span class="k-step__mark">✓</span><div class="k-step__title">Identity</div></li>
+  <li class="k-step k-step--current"><span class="k-step__mark">2</span><div><div class="k-step__title">Bank account</div><div class="k-step__meta">About 2 minutes</div></div></li>
+  <li class="k-step k-step--todo"><span class="k-step__mark">3</span><div class="k-step__title">Video KYC</div></li>
+</ol>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-timeline">
+        <div class="demo">
+          <div class="demo-head"><h3>Timeline</h3><p>The life of a payment. The current step can carry a short instruction.</p></div>
+          <div class="demo-stage col" style="max-width:420px">
+<ol class="k-timeline">
+  <li class="k-event k-event--done"><span class="k-event__dot"></span><span class="k-event__title">Funds received</span><span class="k-event__time">10:42</span></li>
+  <li class="k-event k-event--current"><span class="k-event__dot"></span><span class="k-event__title">Compliance review</span><span class="k-event__time">Now</span><span class="k-event__detail">Upload the invoice to continue.</span></li>
+  <li class="k-event k-event--pending"><span class="k-event__dot"></span><span class="k-event__title">Settled</span><span class="k-event__time">—</span></li>
+</ol>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-alert">
+        <div class="demo">
+          <div class="demo-head"><h3>Alert</h3><p>Say what happened, then what to do next.</p></div>
+          <div class="demo-stage col">
+<div class="k-alert"><span class="k-alert__icon" aria-hidden="true">i</span><div><span class="k-alert__title">Settlement runs at 6 pm IST</span>Payments after that settle the next working day.</div></div>
+<div class="k-alert k-alert--warning"><span class="k-alert__icon" aria-hidden="true">!</span><div><span class="k-alert__title">Invoice needed</span>Upload it within 5 days to avoid a hold.</div></div>
+<div class="k-alert k-alert--danger"><span class="k-alert__icon" aria-hidden="true">!</span><div><span class="k-alert__title">Your bank declined this payment</span>No money was taken. Try again or use another card.</div></div>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="k-table">
+        <div class="demo">
+          <div class="demo-head"><h3>Table</h3><p>Right-aligned amounts, tabular figures, status as a badge. Scrolls inside its own frame on small screens.</p></div>
+          <div class="demo-stage col">
+<div class="k-table-wrap">
+  <table class="k-table">
+    <thead><tr><th>Customer</th><th>Status</th><th class="k-num">Amount</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td>Acme Ltd</td><td><span class="k-badge k-badge--success">Settled</span></td><td class="k-num">8,500.00 USD</td><td>12 Mar</td></tr>
+      <tr><td>Nordlicht GmbH</td><td><span class="k-badge k-badge--warning">Documents pending</span></td><td class="k-num">2,310.50 EUR</td><td>11 Mar</td></tr>
+      <tr><td>Harbour &amp; Co</td><td><span class="k-badge k-badge--info">In review</span></td><td class="k-num">640.00 GBP</td><td>11 Mar</td></tr>
+    </tbody>
+  </table>
+</div>
+          </div>
+          <pre class="k-code" data-code></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ WRITING ═════════════ -->
+<section data-view="writing" hidden>
+  <div class="wrap page-head">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="k-eyebrow">Writing</span>
+      <h1>Notes</h1>
+      <p>Short pieces on product work in payments. These go up as I finish them.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding-block:16px 64px">
+    <ul class="notes">
+      <li><h2>When the bottleneck moves</h2><span class="k-badge">In draft</span><p>We automated merchant onboarding, and the slowest step became a person reviewing risk by hand. What that taught me about following the queue.</p></li>
+      <li><h2>What a clickstream log taught me about checkout</h2><span class="k-badge">In draft</span><p>Logging clicks without personal data on a live payment page, and the drop-off points it exposed.</p></li>
+      <li><h2>From engineering manager to product manager</h2><span class="k-badge">In draft</span><p>Why I’m making the move, and what I’m bringing with me.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════════ RESUME ═════════════ -->
+<section data-view="resume" hidden>
+  <div class="wrap">
+    <article class="k-card resume">
+      <header>
+        <h1>Sanjana Palisetti</h1>
+        <div class="contact"><span>Danbury, Connecticut · open to relocating</span><span class="email-text">sanjana.palisetti.pm@gmail.com</span><a href="https://www.linkedin.com/in/sanjana-palisetti-968a87182/" target="_blank" rel="noopener">linkedin.com/in/sanjana-palisetti-968a87182</a></div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>Product-minded engineering leader from cross-border payments. At PayGlocal I went from frontend engineer to engineering manager and owned the product direction and UX of merchant-facing products, including a rebuild of merchant onboarding from a two-week, email-driven process into a self-serve flow merchants could finish in as little as 15 minutes. Moving into product management, where engineering fluency, UX judgment and payments knowledge meet.</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="role-line"><strong>PayGlocal · Bengaluru, India</strong><span>Mar 2022 – Sep 2025</span></div>
+        <div class="role-line"><span style="font-family:var(--k-font-body);font-size:var(--k-text-sm);color:var(--k-ink)">Engineering Manager, Product &amp; Frontend</span><span>May 2025 – Sep 2025</span></div>
+        <div class="role-line"><span style="font-family:var(--k-font-body);font-size:var(--k-text-sm);color:var(--k-ink)">Senior Software Developer</span><span>Mar 2022 – May 2025</span></div>
+
+        <h3>Merchant onboarding, underwriting and dashboard</h3>
+        <ul>
+          <li>Rebuilt merchant onboarding from a ~2-week, sales-mediated email process into structured self-service with a journey for each business type; multi-currency merchants could activate in <b>as little as 15 minutes</b>, support tickets fell, and the multi-currency accounts business grew again.</li>
+          <li>Took on the next bottleneck, manual risk review: wrote requirements and owned the UX for an AI-assisted merchant risk underwriting platform, now in production for automated onboarding.</li>
+          <li>Designed unified login: entry that adapts to referral source and new or returning users, three sign-in methods, and full edge-case flows.</li>
+          <li>Led the merchant dashboard redesign: role-based, merchant-type-aware and feature-gated, with a payment timeline that tells merchants what to do next.</li>
+          <li>Launched in phases, starting with the lowest-risk group (new multi-currency merchants) before moving existing merchants over.</li>
+        </ul>
+
+        <h3>Payflow, hosted international checkout</h3>
+        <ul>
+          <li>Owned UX decisions on PayGlocal’s live checkout: status and recovery screens, retry strategy, card-detail disclosure, and currency journeys (preselected currency, forced USD, domestic and prepaid card paths).</li>
+          <li>Built privacy-safe clickstream analytics as a React hook with no personal data; it became one of the main tools teams used to find customer drop-offs.</li>
+          <li>Designed client-specific payment flows reviewed directly with enterprise clients: saved cards, digital mandates, insurance split payments.</li>
+        </ul>
+
+        <h3>Also</h3>
+        <ul>
+          <li>PayGlocal Status, solo from requirements to full-stack build · Chargeback 2.0 requirements, IA and UX · payglocal.in redesign.</li>
+          <li>Led a UI team of 5–6 engineers and a designer: roadmap, design reviews, hiring and UI quality.</li>
+        </ul>
+
+        <div class="role-line" style="margin-top:10px"><strong>Publicis Sapient · Bengaluru, India</strong><span>Jul 2021 – Mar 2022</span></div>
+        <div class="role-line"><span style="font-family:var(--k-font-body);font-size:var(--k-text-sm);color:var(--k-ink)">Associate Software Development Engineer</span><span></span></div>
+        <ul><li>Built React features for U.S. Bank inside an enterprise engineering and code-review process.</li></ul>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul>
+          <li><b>Kite UI</b>: a design system for fintech interfaces, tokens and 13 components, light and dark themes. Powers this site.</li>
+          <li><b>Job-search workflow</b>: a daily industry brief, a business-model quiz and a tracking dashboard, built with Claude.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <p><b>Product:</b> PRDs, user segmentation, prioritization, phased rollouts, funnel and clickstream analysis, Figma.<br>
+        <b>Domain:</b> cross-border payments, checkout, merchant onboarding, KYC and risk, multi-currency accounts.<br>
+        <b>Technical:</b> React, TypeScript, JavaScript, frontend architecture, REST APIs, SQL.</p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="role-line"><strong>B.Tech, Computer Science &amp; Engineering · NIT Surathkal</strong><span>2017 – 2021</span></div>
+      </section>
+    </article>
+  </div>
+</section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Artwork"><button class="lightbox__close k-btn k-btn--secondary k-btn--sm" type="button">Close</button><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<footer class="site-footer">
+  <div class="talk-area" id="talkArea">
+    <div class="burst-wrap" aria-hidden="true"><canvas id="burst"></canvas></div>
+    <div class="wrap talk">
+      <span class="talk-line">Don’t be shy, let’s talk.</span>
+      <div class="cta-row" style="align-items:center;gap:16px">
+        <div class="galaxy-button">
+          <a id="galaxyBtn" href="mailto:sanjana.palisetti.pm@gmail.com" data-email="sanjana.palisetti.pm@gmail.com">
+            <span class="spark" aria-hidden="true"></span>
+            <span class="backdrop" aria-hidden="true"></span>
+            <span class="static" aria-hidden="true"></span>
+            <span class="galaxy__container" aria-hidden="true"><span class="galaxy"><span class="galaxy__ring"></span></span></span>
+            <span class="text">Reach out</span>
+          </a>
+        </div>
+        <a class="k-btn k-btn--secondary" href="https://www.linkedin.com/in/sanjana-palisetti-968a87182/" target="_blank" rel="noopener">LinkedIn <span class="k-arrow"></span></a>
+      </div>
+      <span class="burst-hint">Spend a moment hovering over the kites while you deliberate.</span>
+    </div>
+  </div>
+  <div class="wrap foot-meta">
+    <span>© 2026 Sanjana Palisetti</span>
+    <span>Built with <a href="#kite">Kite UI</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* Accent: per-viewer preference */
+  var ACCENTS = ['plum', 'persimmon', 'teal', 'magenta', 'amber'];
+  function setAccent(a) {
+    if (ACCENTS.indexOf(a) < 0) a = 'plum';
+    if (a === 'plum') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
+    document.querySelectorAll('#accentPicker [data-accent], #navAccents [data-accent]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.accent === a)); });
+    try { localStorage.setItem('kite-accent-v2', a); } catch (e) {}
+    renderTokens();
+    if (typeof readCols === 'function') { readCols(); kickGrounds(); }
+  }
+  ['accentPicker', 'navAccents'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      var b = e.target.closest('[data-accent]'); if (b) setAccent(b.dataset.accent);
+    });
+  });
+
+  /* Light or dark: follows the system until the visitor picks one */
+  function isDark() { var d = root.getAttribute('data-theme'); return d ? d === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+  function setTheme(m, keep) {
+    root.setAttribute('data-theme', m);
+    if (keep) { try { localStorage.setItem('kite-theme', m); } catch (e) {} }
+    if (typeof readCols === 'function') { readCols(); kickGrounds(); }
+  }
+  try { var th = localStorage.getItem('kite-theme'); if (th === 'dark' || th === 'light') root.setAttribute('data-theme', th); } catch (e) {}
+  document.getElementById('themeToggle').addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark', true); });
+
+  /* Token grid reads live values */
+  var TOKENS = [
+    ['--k-ink', 'Text, headings'], ['--k-muted', 'Body copy'], ['--k-subtle', 'Hints, meta'],
+    ['--k-bg', 'Page'], ['--k-surface', 'Bands, wells'], ['--k-line', 'Borders'],
+    ['--k-accent', 'Primary action'], ['--k-accent-ink', 'Accent text'], ['--k-accent-soft', 'Accent tint'],
+    ['--k-success', 'Done, settled'], ['--k-warning', 'Needs action'], ['--k-danger', 'Failed, declined'], ['--k-info', 'In progress']
+  ];
+  function renderTokens() {
+    var grid = document.getElementById('tokenGrid'); if (!grid) return;
+    var cs = getComputedStyle(root);
+    grid.innerHTML = TOKENS.map(function (t) {
+      var v = cs.getPropertyValue(t[0]).trim();
+      return '<div class="token"><i style="background:var(' + t[0] + ')"></i><div><code>' + t[0] + '</code><span>' + t[1] + ' · ' + v + '</span></div></div>';
+    }).join('');
+  }
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', renderTokens);
+  new MutationObserver(renderTokens).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  var saved = 'plum';
+  try { saved = localStorage.getItem('kite-accent-v2') || 'plum'; } catch (e) {}
+  setAccent(saved);
+
+  /* Demo code blocks show the exact live markup */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  document.querySelectorAll('.demo').forEach(function (d) {
+    var stage = d.querySelector('.demo-stage'), pre = d.querySelector('[data-code]');
+    if (!stage || !pre) return;
+    var lines = stage.innerHTML.replace(/^\n+|\s+$/g, '').split('\n');
+    pre.innerHTML = esc(lines.join('\n'));
+  });
+
+  /* Copy buttons on code blocks */
+  document.querySelectorAll('[data-view="kite"] .k-code').forEach(function (pre) {
+    var wrap = document.createElement('div'); wrap.className = 'code-wrap';
+    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'k-btn k-btn--secondary k-btn--sm copy-btn'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press Ctrl+C'; };
+      try { navigator.clipboard.writeText(pre.textContent).then(done, fallback); } catch (e) { fallback(); }
+    });
+    wrap.appendChild(b);
+  });
+
+
+  /* Animated arrow (chevron grows a tail on hover) */
+  document.querySelectorAll('span.k-arrow').forEach(function (s) {
+    s.outerHTML = '<svg class="k-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="k-arrow__line" d="M0 5h7"/><path class="k-arrow__tip" d="M1 1l4 4-4 4"/></svg>';
+  });
+
+  /* Copy-email buttons */
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var ok = function () { b.textContent = b.dataset.done || 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); };
+      var no = function () { b.textContent = b.dataset.copy; };
+      try { navigator.clipboard.writeText(b.dataset.copy).then(ok, no); } catch (e) { no(); }
+    });
+  });
+
+  document.querySelectorAll('[data-jump]').forEach(function (b) {
+    b.addEventListener('click', function () { var el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+
+  /* Case-study pages reuse the card screenshots */
+  document.querySelectorAll('img[data-shot]').forEach(function (im) {
+    var src = document.querySelector('img.shot[data-key="' + im.dataset.shot + '"]'); if (src) im.src = src.src;
+  });
+
+  /* Living gradient: a slow flowing colour field in the theme colours (WebGL), fading as you scroll */
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = 'precision mediump float;uniform float t;uniform vec2 r;uniform vec3 c0,c1,c2,c3;' +
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float fb(vec2 p){return .6*n(p)+.3*n(p*2.03+7.)+.1*n(p*4.01+13.);}' +
+    'void main(){vec2 u=gl_FragCoord.xy/r;vec2 q=vec2(u.x*1.6,u.y*1.1);' +
+    'float w=fb(q*1.2+vec2(t*.05,-t*.03));q+=.35*vec2(w,fb(q+3.1));' +
+    'float a=fb(q*1.3+vec2(-t*.06,t*.04));float b=fb(q*1.1+vec2(t*.04,t*.05)+5.);float d=fb(q*1.7+vec2(t*.03,-t*.06)+11.);' +
+    'vec3 c=mix(c0,c1,smoothstep(.25,.7,a));c=mix(c,c2,smoothstep(.35,.75,b));c=mix(c,c3,smoothstep(.55,.85,d)*.8);gl_FragColor=vec4(c,1.);}';
+  function hex3(v) { var m = /^#([0-9a-f]{6})$/i.exec(v); var n = m ? parseInt(m[1], 16) : 0xffffff; return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+  var grounds = [], still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, gRaf = 0, gCols = [];
+  document.querySelectorAll('.hero-ground').forEach(function (el) {
+    var cv = document.createElement('canvas'); cv.width = 320; cv.height = 200;
+    var gl = null; try { gl = cv.getContext('webgl', { antialias: false, alpha: false }); } catch (e) {}
+    if (!gl) return;
+    var mk = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(gl.getUniformLocation(pr, 'r'), cv.width, cv.height);
+    el.appendChild(cv); el.classList.add('is-live');
+    grounds.push({ el: el, gl: gl, pr: pr, pinned: !!el.closest('.hero-pin') });
+  });
+  function readCols() { var cs = getComputedStyle(root); gCols = ['--k-accent-soft', '--k-accent-2', '--k-accent', '--k-info'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); }); }
+  function drawGrounds(ms) {
+    gRaf = 0; var live = false;
+    grounds.forEach(function (o) {
+      if (o.el.closest('[hidden]') || o.el.style.opacity === '0') return;
+      var gl = o.gl; live = true;
+      gl.uniform1f(gl.getUniformLocation(o.pr, 't'), ms / 1000 * 5.5);
+      ['c0', 'c1', 'c2', 'c3'].forEach(function (nme, i) { gl.uniform3fv(gl.getUniformLocation(o.pr, nme), gCols[i]); });
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    });
+    if (live && !still && !document.hidden) gRaf = requestAnimationFrame(drawGrounds);
+  }
+  function kickGrounds() { if (!gRaf && grounds && grounds.length) gRaf = requestAnimationFrame(drawGrounds); }
+  function fadeGrounds() {
+    var o = Math.max(0, 1 - window.scrollY / 520);
+    grounds.forEach(function (g) { if (!g.pinned) g.el.style.opacity = o.toFixed(3); });
+    kickGrounds();
+  }
+  readCols(); fadeGrounds();
+  window.addEventListener('scroll', fadeGrounds, { passive: true });
+  document.addEventListener('visibilitychange', kickGrounds);
+
+
+
+  /* Galaxy button: random star values (as in the original pen), and copy the email on click */
+  (function () {
+    var g = document.getElementById('galaxyBtn'); if (!g) return;
+    var R = function (a, b) { return Math.floor(Math.random() * (b - a + 1) + a); };
+    var star = function (cls) { return '<span class="star' + cls + '" style="--angle:' + R(0, 360) + ';--duration:' + R(6, 20) + ';--delay:' + R(1, 10) + ';--alpha:' + R(40, 90) / 100 + ';--size:' + R(2, 6) + ';--distance:' + R(40, 200) + '"></span>'; };
+    var ring = '', stat = ''; for (var i = 0; i < 20; i++) ring += star(''); for (var j = 0; j < 4; j++) stat += star(' star--static');
+    g.querySelector('.galaxy__ring').innerHTML = ring; g.querySelector('.static').innerHTML = stat;
+    var lab = g.querySelector('.text'), text = lab.textContent, tm;
+    g.addEventListener('click', function () {
+      var done = function () { lab.textContent = 'Email copied'; clearTimeout(tm); tm = setTimeout(function () { lab.textContent = text; }, 1800); };
+      try { navigator.clipboard.writeText(g.dataset.email).then(done, function () { lab.textContent = g.dataset.email; }); } catch (e) { lab.textContent = g.dataset.email; }
+    });
+  })();
+
+  /* Footer kites: they fly on strings from the bottom edge and dodge the pointer */
+  (function () {
+    var cv = document.getElementById('burst'); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, kites = [], mx = -9999, my = -9999, raf = 0, onScreen = false, cols = [], line = '#999';
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pal = [];
+    function rgb3(v) { var m = /^#([0-9a-f]{6})$/i.exec(v), n = m ? parseInt(m[1], 16) : 0x888888; return [n >> 16, (n >> 8) & 255, n & 255]; }
+    function palette() { var cs = getComputedStyle(root); cols = ['--k-accent', '--k-accent-2', '--k-info', '--k-accent-ink'].map(function (v) { return cs.getPropertyValue(v).trim(); }); line = cs.getPropertyValue('--k-line-strong').trim();
+      pal = ['--k-accent', '--k-accent-2', '--k-danger', '--k-info', '--k-accent-2'].map(function (v) { return rgb3(cs.getPropertyValue(v).trim()); }); }
+    /* a colour that travels slowly round the palette */
+    function hueAt(t) { var n = pal.length, f = ((t % n) + n) % n, i = Math.floor(f), u = f - i; u = u * u * (3 - 2 * u); var a = pal[i], b = pal[(i + 1) % n];
+      return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * u) + ',' + Math.round(a[1] + (b[1] - a[1]) * u) + ',' + Math.round(a[2] + (b[2] - a[2]) * u) + ')'; }
+    function size() {
+      var r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(5, Math.min(12, Math.round(W / 108))); kites = [];
+      var env = function (fx) { return .12 + .12 * fx + .6 * Math.exp(-Math.pow((fx - .84) / .2, 2)); };   /* height: peaks near the right, dips at the far right */
+      for (var i = 0; i < n; i++) {
+        var u = (i + .2 + Math.random() * .6) / n, fx = Math.pow(u, .62), back = Math.random() < .25 ? 1 : 0;   /* evenly spread so few overlap; a few sit behind */
+        if (i === n - 3) { fx = .84; back = 0; }                                                 /* the tallest one */
+        var mid = i === Math.floor(n * .3); if (mid) { fx = .34; back = 0; }                    /* a tall one near the centre */
+        var tall = i === n - 3 ? .86 : mid ? .66 : env(fx) * (.7 + Math.random() * .35), ax = W * (W > 760 ? .34 + .64 * fx : .2 + .78 * fx);
+        var up = H * Math.min(.9, tall), lean = (Math.random() - .5) * (24 + 40 * fx);
+        kites.push({ ax: ax, hx: ax + lean, hy: H - up, x: ax + lean, y: H - up, vx: 0, vy: 0, back: back,
+          s: (back ? 10 : 12) + 15 * (.35 + .65 * fx) * (.7 + Math.random() * .4), wide: .7 + Math.random() * .22, tail: 2.1 + Math.random() * 1,
+          ph: Math.random() * 6.28, sp: .6 + Math.random() * .5, c: i % 3, tilt: 0 });
+      }
+      kites.sort(function (a, b) { return b.back - a.back || a.s - b.s; });
+    }
+    function kite(k, tt) {
+      var s = k.s, w = s * k.wide, ga = tt * .25 * k.sp + k.ph, gx0 = Math.cos(ga) * s, gy0 = Math.sin(ga) * s, g = ctx.createLinearGradient(-gx0, -gy0, gx0, gy0), ct = (calm ? 0 : tt * .09) + k.ph * .8;
+      g.addColorStop(0, hueAt(ct)); g.addColorStop(.55, hueAt(ct + .7)); g.addColorStop(1, hueAt(ct + 1.4));
+      ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(k.tilt); ctx.globalAlpha = k.back ? .62 : 1;
+      ctx.beginPath(); ctx.moveTo(0, -s * 1.15); ctx.lineTo(w, -s * .12); ctx.lineTo(0, s * 1.15); ctx.lineTo(-w, -s * .12); ctx.closePath();
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, -s * 1.15); ctx.lineTo(0, s * 1.15); ctx.moveTo(-w, -s * .12); ctx.lineTo(w, -s * .12); ctx.stroke();
+      ctx.strokeStyle = cols[3]; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, s * 1.15);
+      var wv = Math.sin(tt * 1.1 * k.sp + k.ph) * s * .28, L = k.tail;
+      ctx.bezierCurveTo(wv, s * (1.15 + L * .3), -wv, s * (1.15 + L * .6), wv * .6, s * (1.15 + L)); ctx.stroke();
+      { ctx.fillStyle = hueAt(ct + 2);
+        [[wv * .45, s * (1.15 + L * .42)], [-wv * .25, s * (1.15 + L * .76)]].forEach(function (b) { ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(b[0] - 3.5, b[1] - 2.6); ctx.lineTo(b[0] - 3.5, b[1] + 2.6); ctx.closePath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(b[0] + 3.5, b[1] - 2.6); ctx.lineTo(b[0] + 3.5, b[1] + 2.6); ctx.closePath(); ctx.fill(); }); }
+      ctx.restore();
+    }
+    function frame(ms) {
+      raf = 0; ctx.clearRect(0, 0, W, H); var tt = ms / 1000;
+      kites.forEach(function (k) {
+        var gx = k.hx + (calm ? 0 : Math.sin(tt * .55 * k.sp + k.ph) * 30 + Math.sin(tt * .23 + k.ph * 2) * 10), gy = k.hy + (calm ? 0 : Math.cos(tt * .6 * k.sp + k.ph) * 12);
+        var dx = k.x - mx, dy = k.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1, R = 190;
+        if (d < R) { var f = Math.pow(1 - d / R, 2) * (k.back ? .45 : .9); k.vx += dx / d * f; k.vy += dy / d * f; }   /* push away from the pointer */
+        k.vx = (k.vx + (gx - k.x) * .009) * .9; k.vy = (k.vy + (gy - k.y) * .009) * .9; k.x += k.vx; k.y += k.vy;
+        k.tilt += ((k.x - k.ax) * .003 + k.vx * .018 - k.tilt) * .05;
+        /* string: sags a little, from the bottom edge to the kite */
+        ctx.globalAlpha = k.back ? .65 : 1; ctx.strokeStyle = line; ctx.lineWidth = k.back ? .7 : 1; ctx.beginPath(); ctx.moveTo(k.ax, H + 6);
+        ctx.quadraticCurveTo(k.ax + (k.x - k.ax) * .2, H - (H - k.y) * .35, k.x, k.y + k.s * .3); ctx.stroke(); ctx.globalAlpha = 1;
+      });
+      kites.forEach(function (k) { kite(k, tt); });
+      if (onScreen && !calm && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    var wrap = document.getElementById('talkArea') || cv.parentNode;
+    function point(e) { var r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; mx = p.clientX - r.left; my = p.clientY - r.top; if (calm) kick(); }
+    wrap.addEventListener('pointermove', point); wrap.addEventListener('touchmove', point, { passive: true });
+    wrap.addEventListener('pointerleave', function () { mx = my = -9999; });
+    window.addEventListener('resize', function () { size(); kick(); });
+    new MutationObserver(function () { palette(); kick(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) kick(); }).observe(cv); else onScreen = true;
+    palette(); size(); kick();
+  })();
+
+
+  /* Sketchbook lightbox */
+  (function () {
+    var lb = document.getElementById('lightbox'); if (!lb) return;
+    var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), last = null;
+    function close() { lb.hidden = true; img.removeAttribute('src'); if (last) last.focus(); }
+    document.querySelectorAll('.art').forEach(function (b) {
+      b.addEventListener('click', function () { last = b; img.src = b.dataset.full; img.alt = b.querySelector('img').alt; cap.textContent = b.dataset.title; lb.hidden = false; lb.querySelector('.lightbox__close').focus(); });
+    });
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+  })();
+
+  /* Tabs: any k-tabs group */
+  document.querySelectorAll('.k-tabs').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var t = e.target.closest('.k-tab'); if (!t) return;
+      g.querySelectorAll('.k-tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+    });
+  });
+  /* Chips outside the hero toggle within their parent */
+  document.querySelectorAll('.demo-stage').forEach(function (s) {
+    s.addEventListener('click', function (e) {
+      var c = e.target.closest('.k-chip'); if (!c) return;
+      s.querySelectorAll('.k-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+    });
+  });
+
+  /* Hero checkout: illustrative conversion */
+  var RATES = { USD: 1, EUR: 0.92, GBP: 0.79, INR: 84 };
+  var BASE = 1240, cur = 'USD';
+  function fmt(v, c) { return new Intl.NumberFormat(c === 'INR' ? 'en-IN' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v); }
+  function paint() {
+    var v = fmt(BASE * RATES[cur], cur);
+    document.getElementById('heroAmount').innerHTML = v + '<span class="k-amount__code">' + cur + '</span>';
+    document.getElementById('heroPay').textContent = 'Pay ' + cur + ' ' + v;
+  }
+  document.getElementById('heroChips').addEventListener('click', function (e) {
+    var c = e.target.closest('.k-chip'); if (!c) return;
+    cur = c.dataset.cur;
+    this.querySelectorAll('.k-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+    paint();
+  });
+  var payTimer;
+  document.getElementById('heroPay').addEventListener('click', function () {
+    var b = this; clearTimeout(payTimer);
+    b.textContent = '✓ Demo only, nothing charged';
+    payTimer = setTimeout(paint, 1800);
+  });
+
+
+  /* Case-study fan: stacked at first, spreads as you scroll (desktop, motion allowed) */
+  var fan = document.getElementById('fan'), fanOK = false;
+  var fanSlot = document.getElementById('fanSlot'), fanLabel = document.getElementById('fanLabel');
+  var track = document.getElementById('heroTrack'), pin = document.getElementById('heroPin'), copy = document.getElementById('heroCopy');
+  var homeGround = pin.querySelector('.hero-ground'), hdr = document.querySelector('.site-header');
+  /* Stack before scroll: leftmost card on top, each next card tucked behind and to the right.
+     [x offset, y offset, rotation, scale] per column. */
+  var STACK = [[-56, 0, -5, 1.14], [-4, 10, 1, 1.08], [46, 20, 7, 1.02], [92, 30, 13, .96]];
+  var pT = 0, pS = 0, fanRaf = 0, rs = 1, t0 = performance.now(), fanDrawn = -1;
+  /* shuffle: slot of each card in the stack (0 = front). Every few seconds the front card slides out and goes to the back. */
+  var slotOf = [0, 1, 2, 3], slotFrom = [0, 1, 2, 3], shStart = -1e9, shLast = performance.now() + 2600, SH_MS = 1100, SH_EVERY = 3600;
+  function fanMode() {
+    fanOK = window.matchMedia('(min-width: 901px)').matches && window.innerHeight >= 560 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.style.setProperty('--hdr', hdr.offsetHeight + 'px');
+    track.classList.toggle('pin-on', fanOK);
+    var grid = pin.querySelector('.hero-grid'), row = pin.querySelector('.fan-row');
+    grid.style.transform = ''; row.style.setProperty('--rs', 1); rs = 1;
+    if (!fanOK) {
+      fan.querySelectorAll('.fan-card').forEach(function (c) { c.style.cssText = ''; });
+      fanLabel.style.opacity = ''; copy.style.opacity = ''; copy.style.transform = ''; homeGround.style.opacity = '';
+      return;
+    }
+    /* fit: if the viewport is short, scale the hero text and the card row down so nothing is cut off */
+    if (fan.closest('[hidden]') || !pin.clientHeight || !row.offsetHeight) return;   /* home page not on screen: nothing to measure; route() re-runs this on return */
+    var ph = pin.clientHeight - 32;
+    var gs = Math.min(1, ph / grid.scrollHeight);
+    if (gs < 1) { grid.style.transformOrigin = '50% 50%'; grid.style.transform = 'scale(' + gs.toFixed(3) + ')'; }
+    rs = Math.min(1, ph / row.offsetHeight); if (!isFinite(rs) || rs <= 0) rs = 1; row.style.setProperty('--rs', rs.toFixed(3));
+  }
+  function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function fanDraw(now) {
+    var cards = fan.querySelectorAll('.fan-card');
+    var e = pS < .5 ? 4 * pS * pS * pS : 1 - Math.pow(-2 * pS + 2, 3) / 2, k = 1 - e;
+    var s = fanSlot.getBoundingClientRect(), f = fan.getBoundingClientRect();
+    var cx = s.left + s.width / 2, cy = s.top + s.height / 2;
+    var w = cards[0].offsetWidth, gap = 16, fy = f.top + f.height / 2, tt = (now - t0) / 1000;
+    var su = Math.min(1, Math.max(0, (now - shStart) / SH_MS)); su = su < .5 ? 4 * su * su * su : 1 - Math.pow(-2 * su + 2, 3) / 2;
+    cards.forEach(function (c, i) {
+      var a = STACK[slotFrom[i]], b = STACK[slotOf[i]], col = slotOf[i];
+      var sx = a[0] + (b[0] - a[0]) * su, sy = a[1] + (b[1] - a[1]) * su, sr = a[2] + (b[2] - a[2]) * su, ss = a[3] + (b[3] - a[3]) * su;
+      var leaving = slotFrom[i] === 0 && slotOf[i] === 3;                       /* the front card swings out to the side on its way to the back */
+      if (leaving) { var arc = Math.sin(Math.PI * su); sx += arc * 230; sy -= arc * 14; sr += arc * 6; }
+      var nx = f.left + (col * (w + gap) + w / 2) * rs;
+      var bob = Math.sin(tt * .9 + i * 1.3) * 5 * k, sway = Math.sin(tt * .7 + i * 2.1) * .8 * k;   /* gentle idle float */
+      c.style.order = col;
+      c.style.setProperty('--tx', (((cx + sx - nx) / rs) * k).toFixed(1) + 'px');
+      c.style.setProperty('--ty', (((cy + sy - fy) / rs) * k + bob).toFixed(1) + 'px');
+      c.style.setProperty('--rot', (sr * k + sway).toFixed(2) + 'deg');
+      c.style.setProperty('--sc', (1 + (ss / rs - 1) * k).toFixed(3));
+      c.style.zIndex = 4 - (leaving ? (su < .5 ? 0 : 3) : slotOf[i]); c.style.position = 'relative';
+      c.style.boxShadow = k > .05 ? 'var(--k-shadow-md)' : '';
+    });
+    fanLabel.style.opacity = sstep(.75, 1, e).toFixed(2);
+    copy.style.opacity = (1 - sstep(.08, .5, e)).toFixed(3);
+    copy.style.transform = 'translateY(' + (-36 * e).toFixed(1) + 'px)';
+    copy.style.pointerEvents = e > .4 ? 'none' : '';
+    homeGround.style.opacity = (1 - .8 * e).toFixed(3);
+  }
+  /* momentum: the drawn position eases toward the scroll position; while stacked, the loop keeps the float alive */
+  function fanTick(now) {
+    fanRaf = 0;
+    if (!fanOK || fan.closest('[hidden]') || document.hidden) return;
+    var dist = Math.max(1, track.offsetHeight - pin.offsetHeight);
+    /* progress comes from where the hero actually is on screen, not from a scroll counter, so it can't drift out of step */
+    var gone = (parseFloat(getComputedStyle(pin).top) || 0) - track.getBoundingClientRect().top;
+    pT = Math.min(1, Math.max(0, gone / (dist * .82)));
+    pS += (pT - pS) * .075;
+    if (Math.abs(pT - pS) < .0006) pS = pT;
+    now = now || performance.now();
+    if (pT === 0 && pS < .001 && now - shLast > SH_EVERY && now - shStart > SH_MS && !fan.matches(':hover')) {
+      slotFrom = slotOf.slice(); slotOf = slotOf.map(function (s) { return s === 0 ? 3 : s - 1; }); shStart = now; shLast = now;
+    }
+    if (pT > 0) shLast = now;
+    if (pS === 1 && pT === 1 && fanDrawn === 1) { /* fully spread and unchanged: nothing to redraw */ } else { fanDraw(now); fanDrawn = pS; }
+    fanRaf = requestAnimationFrame(fanTick);   /* keep watching while the home page is open, so a missed scroll event can never leave the cards spread */
+  }
+  function fanPaint() { if (!fanRaf) fanRaf = requestAnimationFrame(fanTick); }
+  fanMode();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fanMode(); fanPaint(); });
+  window.addEventListener('scroll', fanPaint, { passive: true });
+  document.addEventListener('scroll', fanPaint, { passive: true, capture: true });
+  window.addEventListener('pageshow', fanPaint); window.addEventListener('focus', fanPaint);
+  window.addEventListener('resize', function () { fanMode(); fanDrawn = -1; fanPaint(); });
+  document.addEventListener('visibilitychange', fanPaint);
+
+  /* Rising text on hero and page headings */
+  var firstLoad = true;
+  function riseIn(view) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var base = firstLoad ? 1800 : 60; firstLoad = false;
+    view.querySelectorAll('.hero-copy, .page-head .section-head, .about-head').forEach(function (box) {
+      var i = 0;
+      Array.prototype.forEach.call(box.children, function (el) {
+        if (/^H1$/.test(el.tagName)) {
+          if (!el.dataset.split) {
+            el.dataset.split = '1';
+            Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+              if (n.nodeType === 3) {
+                var frag = document.createDocumentFragment();
+                n.textContent.split(/(\s+)/).forEach(function (w) {
+                  if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
+                  var sp = document.createElement('span'); sp.className = 'rise-w'; sp.textContent = w; frag.appendChild(sp);
+                });
+                el.replaceChild(frag, n);
+              } else if (n.nodeType === 1) { n.classList.add('rise-w'); }
+            });
+          }
+          el.querySelectorAll('.rise-w').forEach(function (sp) { sp.style.setProperty('--base', base + 'ms'); sp.style.setProperty('--i', i++); sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = ''; });
+        } else {
+          el.classList.add('rise-b'); el.style.setProperty('--base', (base + 120) + 'ms'); el.style.setProperty('--i', i++);
+          el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+        }
+      });
+    });
+  }
+
+  /* Reveal tiles and cards as they scroll in; anything already on screen stays put */
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.remove('pre'); io.unobserve(t); setTimeout(function () { t.classList.remove('reveal'); t.style.transitionDelay = ''; }, 1000); } });
+    }, { rootMargin: '0px' });
+    var armReveal = function () {
+      var seen = 0;
+      document.querySelectorAll('.section-head, .tile, .art, .principle, .case-copy > *, .case-art, .project, .demo, .stat, .also li, .notes li, .resume section, .resume header, .docs-section > h2, .docs-section > p, .grid-2 .work-card, .accent-picker, .tokens, .talk > *').forEach(function (el, n) {
+        if (el.dataset.armed || el.closest('[hidden]') || el.closest('.page-head') || el.closest('.hero')) return;
+        el.dataset.armed = '1';
+        el.classList.add('pre', 'reveal');
+        if (el.getBoundingClientRect().top > window.innerHeight) { el.style.transitionDelay = (n % 3) * 80 + 'ms'; io.observe(el); }
+        else {
+          el.style.transitionDelay = (260 + Math.min(seen++, 10) * 70) + 'ms';
+          requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('pre'); setTimeout(function () { el.classList.remove('reveal'); el.style.transitionDelay = ''; }, 1900); }); });
+        }
+      });
+    };
+  } else { var armReveal = function () {}; }
+
+  /* Routing on plain #names */
+  var VIEWS = ['home', 'about', 'work', 'projects', 'kite', 'resume'];
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1)), view = null, target = null;
+    if (VIEWS.indexOf(h) >= 0) view = h;
+    else if (h) {
+      var el = document.getElementById(h);
+      var host = el && el.closest('[data-view]');
+      if (host) { view = host.dataset.view; target = el; }
+    }
+    view = view || 'home';
+    document.querySelectorAll('[data-view]').forEach(function (s) { s.hidden = s.dataset.view !== view; });
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); });
+    else window.scrollTo(0, 0);
+    var shown = document.querySelector('[data-view="' + view + '"]');
+    if (shown && !target) riseIn(shown);
+    requestAnimationFrame(function () { if (view === 'home') { fanMode(); fanDrawn = -1; } fanPaint(); armReveal(); fadeGrounds(); });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+</body>
+</html>

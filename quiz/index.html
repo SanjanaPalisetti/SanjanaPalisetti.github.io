@@ -1,0 +1,513 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Who Pays, Who Profits · Sanjana Palisetti</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF3; --ink:#16202C; --muted:#5B6774; --line:#D6DCE4;
+  --accent:#1F4E8C; --accent-ink:#FFFFFF; --accent-tint:#E4ECF8;
+  --good:#1E7B5A; --good-tint:#DFF3EA; --bad:#B5443A; --bad-tint:#FBE5E2;
+  --flag:#9A5B05; --flag-tint:#FFF1D6; --flag-line:#F0C778;
+  --shadow:0 1px 2px rgba(22,32,44,.06), 0 8px 24px -12px rgba(22,32,44,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1317; --surface:#171D24; --surface-2:#1F2730; --ink:#E7ECF2; --muted:#98A4B3; --line:#2B343E;
+    --accent:#8AB6F2; --accent-ink:#0F1317; --accent-tint:#1C2C42;
+    --good:#4FC593; --good-tint:#153126; --bad:#F08A80; --bad-tint:#3A1D1B;
+    --flag:#F0B44C; --flag-tint:#33260F; --flag-line:#6B4E14;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1317; --surface:#171D24; --surface-2:#1F2730; --ink:#E7ECF2; --muted:#98A4B3; --line:#2B343E;
+  --accent:#8AB6F2; --accent-ink:#0F1317; --accent-tint:#1C2C42;
+  --good:#4FC593; --good-tint:#153126; --bad:#F08A80; --bad-tint:#3A1D1B;
+  --flag:#F0B44C; --flag-tint:#33260F; --flag-line:#6B4E14;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding-block:28px 64px;padding-inline:16px}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* header */
+header{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.masthead h1{font-size:clamp(28px,5vw,40px)}
+.masthead .sub{color:var(--muted);font-size:14px}
+.rules{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.rules b{color:var(--ink)}
+.progress{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.progress span{height:8px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line);transition:background .25s}
+.progress span.current{background:var(--accent);border-color:var(--accent)}
+.progress span.right{background:var(--good);border-color:var(--good)}
+.progress span.wrong{background:var(--bad);border-color:var(--bad)}
+.progress span.pending{opacity:.6}
+
+/* card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:clamp(18px,3.5vw,32px)}
+.qhead{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.qhead h2{font-size:clamp(24px,4vw,32px)}
+.question{font-size:17px;margin:0 0 18px;max-width:64ch}
+
+.options{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit;font-size:15px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .key{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--surface-2);font-weight:600;font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.selected{border-color:var(--accent);background:var(--accent-tint)}
+.opt.selected .key{background:var(--accent);color:var(--accent-ink)}
+.opt.correct{border-color:var(--good);background:var(--good-tint)}
+.opt.correct .key{background:var(--good);color:#fff}
+.opt.missed{border-color:var(--good);border-style:dashed;background:transparent}
+.opt.missed .key{background:transparent;border:1.5px solid var(--good);color:var(--good)}
+.opt.picked-wrong{border-color:var(--bad);background:var(--bad-tint)}
+.opt.picked-wrong .key{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.opt .tag{display:block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.opt.missed .tag{color:var(--good)}
+.opt.picked-wrong .tag{color:var(--bad)}
+
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:600;border-radius:9px;padding:10px 16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.hint{margin-top:12px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-tint);border-radius:0 8px 8px 0;font-size:15px}
+.hint b{color:var(--accent)}
+
+/* verdict */
+.verdict{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.chip.right{background:var(--good-tint);color:var(--good)}
+.chip.wrong{background:var(--bad-tint);color:var(--bad)}
+.verdict-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.why{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--muted)}
+.why b{color:var(--ink)}
+.explain{margin:0;max-width:66ch}
+.triad{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;background:var(--surface-2);border-radius:10px;padding:14px 16px;font-size:15px}
+.triad dt{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.triad dd{margin:0}
+.tricky{display:flex;gap:10px;align-items:flex-start;background:var(--flag-tint);border:1px solid var(--flag-line);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:15px}
+.tricky .fl{color:var(--flag);font-weight:700;flex:none}
+.tricky b{color:var(--flag)}
+
+/* summary */
+.score{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;margin-bottom:22px}
+.score .big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(44px,9vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.score .big small{font-size:.45em;color:var(--muted);font-weight:500}
+.score p{margin:0;color:var(--muted);max-width:52ch}
+.sumlist{display:flex;flex-direction:column;gap:14px}
+.sum{padding:clamp(16px,3vw,24px)}
+.sum .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.sum .top h3{font-size:20px}
+.sum .qtext{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.answers{display:grid;gap:4px;font-size:15px;margin-bottom:14px}
+.answers .lab{display:inline-block;min-width:74px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.answers .wrongpick{color:var(--bad)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.cols{grid-template-columns:1fr}.triad{grid-template-columns:1fr;gap:2px 0}.triad dt{padding-top:8px}}
+.col h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.col h4 i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.col.rev h4 i{background:var(--accent)}
+.col.prof h4 i{background:var(--good)}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.col li{padding-left:14px;position:relative;line-height:1.45}
+.col li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.col li.f{background:var(--flag-tint);border-radius:6px;padding:6px 8px 6px 28px;border:1px solid var(--flag-line)}
+.col li.f::before{content:"⚑";background:none;width:auto;height:auto;left:9px;top:5px;color:var(--flag);font-size:13px}
+.col li .note{display:block;color:var(--muted);font-size:13.5px}
+.legend{font-size:13px;color:var(--muted);margin:0 0 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legend .f{color:var(--flag);font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px;position:sticky;bottom:0;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+details.raw{margin-top:14px}
+details.raw summary{cursor:pointer;color:var(--muted);font-size:14px}
+textarea#rawsum{width:100%;min-height:220px;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;max-width:66ch}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<style>
+/* set picker — added for the hub build */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.setbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.setbar .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:2px}
+.setbar select{font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;max-width:100%;min-width:0;flex:1 1 220px;cursor:pointer}
+.setbar select:hover{border-color:var(--accent)}
+.setbar select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.setbar .nav{font:inherit;font-size:16px;line-height:1;font-weight:600;width:38px;height:38px;flex:none;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);cursor:pointer}
+.setbar .nav:hover:not(:disabled){border-color:var(--accent)}
+.setbar .nav:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.setbar .nav:disabled{opacity:.35;cursor:not-allowed}
+.setbar .latest{font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border:1.5px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+.setbar .latest:hover:not(:disabled){border-color:var(--accent)}
+.setbar .latest:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.setbar .latest:disabled{opacity:.35;cursor:not-allowed}
+.empty{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+/* glossary — every acronym and bit of jargon on the page is defined here */
+details.gloss{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+details.gloss summary{cursor:pointer;padding:10px 0;font-size:14px;color:var(--muted);list-style:none;display:flex;gap:8px;align-items:center}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"›";display:inline-block;font-weight:700;color:var(--accent);transition:transform .15s}
+details.gloss[open] summary::before{transform:rotate(90deg)}
+details.gloss summary b{color:var(--ink)}
+.glossbox{display:flex;flex-direction:column;gap:8px;padding:2px 0 12px}
+.glossbox input{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.glossbox input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+dl.glist{margin:0;display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:6px 14px;font-size:14px;max-height:360px;overflow:auto;padding-right:4px}
+dl.glist dt{font-weight:600;color:var(--ink);scroll-margin-top:8px}
+dl.glist dd{margin:0;color:var(--muted)}
+dl.glist dt.hit,dl.glist dd.hit{background:var(--flag-tint);border-radius:4px}
+@media (max-width:560px){dl.glist{grid-template-columns:1fr;gap:2px 0}dl.glist dd{margin-bottom:8px}}
+abbr.term{text-decoration:underline dotted var(--accent);text-underline-offset:3px;cursor:help}
+abbr.term:hover,abbr.term:focus-visible{background:var(--accent-tint);border-radius:3px;outline:none}
+</style>
+
+<div class="wrap">
+  <p style="margin:0 0 14px;font-size:13px"><a href="../" style="color:var(--accent)">← Sanjana Palisetti</a> · a business-model quiz I built to practise for product interviews</p>
+  <header>
+    <div class="masthead">
+      <div>
+        <div class="eyebrow" id="eyebrow">Business-model rep</div>
+        <h1>Who Pays, Who Profits</h1>
+      </div>
+      <div class="sub">10 companies · who pays, for what, and where the profit actually sits</div>
+    </div>
+    <div class="setbar" hidden>
+      <span class="lab">Day</span>
+      <button class="nav" id="olderSet" type="button" aria-label="Previous day">‹</button>
+      <label class="sr-only" for="setSelect">Choose a day</label>
+      <select id="setSelect"></select>
+      <button class="nav" id="newerSet" type="button" aria-label="Next day">›</button>
+      <button class="latest" id="latestSet" type="button">Next up</button>
+    </div>
+    <div class="rules"><span>☑</span><span><b>A few questions have more than one correct answer.</b> Which ones isn't marked — select every option you think applies on any question, then press <b>Check answer</b>. A question counts as right only when your selection matches exactly. Every acronym and piece of jargon on the page is defined under <b>Terms used in this set</b> — dotted-underlined words show the definition on hover or tap.</span></div>
+    <details class="gloss" id="gloss"><summary id="glossSum">Terms used in this set</summary><div class="glossbox"><input type="search" id="glossFind" placeholder="Find a term…" aria-label="Find a term"><dl class="glist" id="glossList"></dl></div></details>
+    <div class="progress" id="progress" aria-label="Progress"></div>
+  </header>
+
+  <main id="main"></main>
+
+  <footer id="foot">This set uses the latest annual report available when it was written — the fiscal year is named in each explanation — and all figures are rounded, because the point is the shape of each model, not the decimals. Numbers inside wrong options are deliberately plausible; don't trust an option because it has a figure in it. ⚑ marks items that are new or easy to get wrong in an interview. Your answers are kept in this browser only.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<!-- SETS:BEGIN -->
+<script src="sets/set1.js"></script>
+<!-- SETS:END -->
+<script>
+// Each set ships as its own file (sets/setN.js) and pushes itself onto WPWP_SETS.
+// Entry shape: { n, date:"YYYY-MM-DD", data:[ {company, sector, q, options[4], answers[], hint,
+//   why[4], who, what, where, explain, revenue[{l,f?}], profit[{l,f?}], tricky} ],
+//   glossary:{ term: definition, ... } }   // optional; every acronym/jargon term used in the set
+// Daily mode (added 2026-10-01): every published set is chunked into "days" of PER_DAY questions,
+// oldest set first, so the backlog is worked through five at a time. A 10-question set becomes two
+// days (Set 2a, Set 2b); a 5-question set is one day. Each day has its own answer storage keyed by
+// `<set>-<part>`, so adding new set files never shifts anything already answered.
+const PER_DAY = 10;
+const RAW = (window.WPWP_SETS || []).slice().sort((a, b) => a.n - b.n);
+const SETS = [];
+RAW.forEach(s => {
+  const parts = Math.max(1, Math.ceil(s.data.length / PER_DAY));
+  for (let p = 0; p < parts; p++){
+    SETS.push({ id: `${s.n}-${p+1}`, n: s.n, part: p+1, parts, date: s.date, glossary: s.glossary,
+                data: s.data.slice(p*PER_DAY, (p+1)*PER_DAY) });
+  }
+});
+SETS.forEach((d, i) => { d.day = i + 1; d.name = `Set ${d.n}${d.parts > 1 ? "abcd"[d.part-1] : ""}`; });
+const L = "ABCD";
+const main = document.getElementById("main");
+const prog = document.getElementById("progress");
+const eyebrow = document.getElementById("eyebrow");
+const sel = document.getElementById("setSelect");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Glossary: each set may ship glossary:{term: definition}. mark() escapes text and wraps the first
+// occurrence of each term in <abbr> with the definition; the header block lists every term.
+let GLOSS = {}, GLOSS_RE = null, GLOSS_LOOKUP = {};
+function buildGloss(){
+  GLOSS = (SET && SET.glossary) || {}; GLOSS_LOOKUP = {};
+  const toks = [];
+  Object.keys(GLOSS).forEach(key => {
+    key.split(" / ").forEach(alt => {
+      const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(alt);
+      const base = (m ? m[1] : alt).trim();
+      const cands = [base];
+      if (m && /^[A-Z][A-Z0-9&]+$/.test(m[2].trim())) cands.push(m[2].trim());
+      cands.forEach(t => { if (t.length >= 2 && !GLOSS_LOOKUP[esc(t)]) { GLOSS_LOOKUP[esc(t)] = key; toks.push(esc(t)); } });
+    });
+  });
+  toks.sort((a,b) => b.length - a.length);
+  const rx = toks.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (/^[A-Z0-9&;]+$/.test(t.replace(/&amp;/g,"&")) ? "s?" : ""));
+  GLOSS_RE = toks.length ? new RegExp("(?<![\\w-])(" + rx.join("|") + ")(?![\\w-])", "g") : null;
+}
+function mark(text){
+  const e = esc(text);
+  if (!GLOSS_RE) return e;
+  const seen = new Set();
+  return e.replace(GLOSS_RE, (m, tok) => {
+    let key = GLOSS_LOOKUP[tok] || GLOSS_LOOKUP[tok.replace(/s$/, "")];
+    if (!key) { const lc = tok.toLowerCase(); const k2 = Object.keys(GLOSS_LOOKUP).find(t => t.toLowerCase() === lc); key = k2 && GLOSS_LOOKUP[k2]; }
+    if (!key || seen.has(key)) return m;
+    seen.add(key);
+    return `<abbr class="term" tabindex="0" title="${esc(GLOSS[key])}" data-key="${esc(key)}">${m}</abbr>`;
+  });
+}
+function renderGloss(){
+  const det = document.getElementById("gloss"), list = document.getElementById("glossList"), sum = document.getElementById("glossSum");
+  const keys = Object.keys(GLOSS).sort((a,b) => a.localeCompare(b, undefined, {sensitivity:"base"}));
+  det.hidden = !keys.length;
+  sum.innerHTML = `<b>Terms used in this set</b> · ${keys.length} definitions — acronyms and jargon from every question`;
+  list.innerHTML = keys.map(k => `<dt id="g-${k.replace(/[^\w]+/g,"-")}">${esc(k)}</dt><dd>${esc(GLOSS[k])}</dd>`).join("");
+  const find = document.getElementById("glossFind"); find.value = "";
+  find.oninput = () => { const q = find.value.trim().toLowerCase(); list.querySelectorAll("dt").forEach(dt => { const dd = dt.nextElementSibling; const show = !q || dt.textContent.toLowerCase().includes(q) || dd.textContent.toLowerCase().includes(q); dt.hidden = dd.hidden = !show; }); };
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("abbr.term"); if (!a) return;
+  const t = document.getElementById("toast"); t.textContent = `${a.dataset.key}: ${a.title}`;
+  t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 6000);
+});
+const same = (a,b) => a && b && a.length===b.length && [...a].sort().every((v,i)=>v===[...b].sort()[i]);
+const letters = arr => arr.map(j=>L[j]).join(", ");
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? `${+m[3]} ${MONTHS[+m[2]-1]} ${m[1]}` : (iso || "");
+}
+
+const ACTIVE_KEY = "whopays-hub-active-day";
+const keyFor = id => "whopays-hub-day" + id;
+
+let SET = null, DATA = [], state = null;
+
+const freshFor = len => ({ i:0, picks:Array(len).fill(null), sel:Array(len).fill(null).map(()=>[]), hints:Array(len).fill(false), done:false });
+function loadState(id){
+  const set = SETS.find(s => s.id === id);
+  const st = freshFor(set.data.length);
+  try {
+    const s = JSON.parse(localStorage.getItem(keyFor(id)));
+    if (s && Array.isArray(s.picks) && s.picks.length === set.data.length && Array.isArray(s.sel)) return s;
+  } catch(e){}
+  return st;
+}
+function save(){ try{ localStorage.setItem(keyFor(activeN), JSON.stringify(state)); }catch(e){} }
+function rememberActive(){ try{ localStorage.setItem(ACTIVE_KEY, String(activeN)); }catch(e){} }
+
+const isRight = k => same(state.picks[k], DATA[k].answers);
+
+// score of any day, without making it active — used for the picker labels and "Next up"
+function scoreOf(set){
+  try {
+    const st = JSON.parse(localStorage.getItem(keyFor(set.id)));
+    if (!st || !Array.isArray(st.picks)) return null;
+    const answered = st.picks.filter(p => p !== null).length;
+    if (!answered) return null;
+    const right = st.picks.reduce((n, p, k) => n + (p && same(p, set.data[k].answers) ? 1 : 0), 0);
+    return { answered, right, total: set.data.length };
+  } catch(e){ return null; }
+}
+// first day that isn't fully answered (falls back to the last day)
+function nextUp(){
+  const d = SETS.find(s => { const sc = scoreOf(s); return !sc || sc.answered < sc.total; });
+  return d || SETS[SETS.length - 1];
+}
+
+let activeN = SETS.length ? nextUp().id : null;
+try { const v = localStorage.getItem(ACTIVE_KEY); if (SETS.some(s => s.id === v)) activeN = v; } catch(e){}
+
+function renderPicker(){
+  const nu = nextUp();
+  sel.innerHTML = SETS.map(s => {
+    const sc = scoreOf(s);
+    const tail = sc ? (sc.answered === sc.total ? ` · ${sc.right}/${sc.total}` : ` · ${sc.answered} of ${sc.total} done`) : (s.id === nu.id ? " · next up" : " · not started");
+    return `<option value="${s.id}"${s.id===activeN?" selected":""}>Day ${s.day} · ${s.name} · ${fmtDate(s.date)}${tail}</option>`;
+  }).join("");
+  const idx = SETS.findIndex(s => s.id === activeN);
+  document.getElementById("olderSet").disabled = idx <= 0;
+  document.getElementById("newerSet").disabled = idx >= SETS.length - 1;
+  document.getElementById("latestSet").disabled = nu.id === activeN;
+  eyebrow.textContent = `Business-model quiz · 10 questions · figures as of ${fmtDate(SET.date)}`;
+}
+
+function switchTo(id){
+  if (!SETS.some(s => s.id === id) || id === activeN) return;
+  activeN = id; rememberActive(); activate(); window.scrollTo({top:0});
+}
+function activate(){
+  SET = SETS.find(s => s.id === activeN);
+  DATA = SET.data;
+  state = loadState(activeN);
+  buildGloss(); renderGloss();
+  render();
+}
+
+function renderProgress(){
+  prog.style.gridTemplateColumns = `repeat(${DATA.length}, 1fr)`;
+  prog.innerHTML = DATA.map((_,k)=>{
+    let c = "pending";
+    if (state.picks[k]!==null) c = isRight(k) ? "right" : "wrong";
+    else if (k===state.i && !state.done) c = "current";
+    return `<span class="${c}" title="Q${k+1}"></span>`;
+  }).join("");
+}
+
+function renderQuestion(){
+  const k = state.i, d = DATA[k], pick = state.picks[k], answered = pick!==null, sel2 = state.sel[k];
+  const opts = d.options.map((o,j)=>{
+    let cls = "opt", tag = "";
+    if (answered){
+      const chosen = pick.includes(j), correct = d.answers.includes(j);
+      if (chosen && correct) cls += " correct";
+      else if (!chosen && correct) { cls += " missed"; tag = "Missed — also correct"; }
+      else if (chosen && !correct) { cls += " picked-wrong"; tag = "Not correct"; }
+      else cls += " dim";
+    } else if (sel2.includes(j)) cls += " selected";
+    return `<li><button class="${cls}" data-j="${j}" aria-pressed="${!answered && sel2.includes(j)}" ${answered?"disabled":""}><span class="key">${L[j]}</span><span>${mark(o)}${tag?`<span class="tag">${tag}</span>`:""}</span></button></li>`;
+  }).join("");
+  const hintBlock = state.hints[k] ? `<div class="hint"><b>Hint.</b> ${mark(d.hint)}</div>` : "";
+  let verdict = "";
+  if (answered){
+    const right = isRight(k);
+    const multi = d.answers.length>1;
+    const notes = [];
+    if (!right){
+      pick.filter(j=>!d.answers.includes(j)).forEach(j => notes.push(`<li><b>${L[j]} isn't right.</b> ${mark(d.why[j])}</li>`));
+      d.answers.filter(j=>!pick.includes(j)).forEach(j => notes.push(`<li><b>${L[j]} was also correct.</b> ${mark(d.why[j])}</li>`));
+    }
+    verdict = `<section class="verdict" aria-live="polite">
+      <div class="verdict-line"><span class="chip ${right?"right":"wrong"}">${right?"Right":"Wrong"}</span>
+        <span>${right ? `Answer: <b>${letters(d.answers)}</b>${multi?" — all of them.":"."}` : `You picked <b>${letters(pick)}</b>; the answer is <b>${letters(d.answers)}</b>${multi?" (more than one)":""}.`}</span></div>
+      ${notes.length ? `<ul class="why">${notes.join("")}</ul>` : ""}
+      <dl class="triad"><dt>Who pays</dt><dd>${mark(d.who)}</dd><dt>For what</dt><dd>${mark(d.what)}</dd><dt>Profit sits in</dt><dd>${mark(d.where)}</dd></dl>
+      <p class="explain">${mark(d.explain)}</p>
+      <div class="tricky"><span class="fl">⚑</span><span><b>Tricky.</b> ${mark(d.tricky)}</span></div>
+    </section>`;
+  }
+  main.innerHTML = `<article class="card">
+    <div class="qhead"><div class="eyebrow">Question ${k+1} of ${DATA.length} · ${esc(d.sector)}</div><h2>${esc(d.company)}</h2></div>
+    <p class="question">${mark(d.q)}</p>
+    <ul class="options" id="opts">${opts}</ul>
+    ${hintBlock}
+    ${verdict}
+    <div class="tools">
+      ${!answered ? `<button class="btn primary" id="checkBtn" ${sel2.length?"":"disabled"}>Check answer</button><button class="btn ghost" id="hintBtn">${state.hints[k]?"Hide hint":"Show hint"}</button>` : ""}
+      ${answered ? `<button class="btn primary" id="nextBtn">${k===DATA.length-1?"See summary":"Next question"}</button>` : ""}
+      ${k>0 ? `<button class="btn ghost" id="prevBtn">Back</button>` : ""}
+    </div>
+  </article>`;
+  main.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    if (state.picks[k]!==null) return;
+    const j = +b.dataset.j, s = state.sel[k];
+    state.sel[k] = s.includes(j) ? s.filter(x=>x!==j) : [...s, j].sort();
+    save(); render();
+  }));
+  const cb = document.getElementById("checkBtn"); if (cb) cb.onclick = () => {
+    if (!state.sel[k].length) return;
+    state.picks[k] = [...state.sel[k]]; save(); render();
+    setTimeout(()=>{ const v = main.querySelector(".verdict"); if (v) v.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 30);
+  };
+  const hb = document.getElementById("hintBtn"); if (hb) hb.onclick = () => { state.hints[k] = !state.hints[k]; save(); render(); };
+  const nb = document.getElementById("nextBtn"); if (nb) nb.onclick = () => { if (k===DATA.length-1) state.done = true; else state.i = k+1; save(); render(); window.scrollTo({top:0, behavior:"smooth"}); };
+  const pb = document.getElementById("prevBtn"); if (pb) pb.onclick = () => { state.i = k-1; save(); render(); };
+}
+
+function lines(arr){ return arr.map(x => `<li class="${x.f!==undefined?"f":""}">${mark(x.l)}${x.f?`<span class="note">${mark(x.f)}</span>`:""}</li>`).join(""); }
+const optList = (d, arr) => arr.map(j => `${L[j]} — ${mark(d.options[j])}`).join("<br>");
+
+function renderSummary(){
+  const score = DATA.reduce((n,_,k)=> n + (isRight(k)?1:0), 0);
+  const items = DATA.map((d,k)=>{
+    const pick = state.picks[k], right = isRight(k);
+    return `<article class="card sum">
+      <div class="top"><div><div class="eyebrow">Q${k+1} · ${esc(d.sector)}${d.answers.length>1?" · multiple answers":""}</div><h3>${esc(d.company)}</h3></div><span class="chip ${right?"right":"wrong"}">${right?"Right":"Wrong"}</span></div>
+      <p class="qtext">${mark(d.q)}</p>
+      <div class="answers">
+        ${right ? `<div><span class="lab">Answer</span> ${optList(d, d.answers)}</div>`
+                : `<div><span class="lab">You picked</span> <span class="wrongpick">${pick===null?"—":letters(pick)}</span></div>
+                   <div><span class="lab">Answer</span> ${optList(d, d.answers)}</div>`}
+      </div>
+      <div class="cols">
+        <div class="col rev"><h4><i></i>Revenue lines</h4><ul>${lines(d.revenue)}</ul></div>
+        <div class="col prof"><h4><i></i>Where the profit sits</h4><ul>${lines(d.profit)}</ul></div>
+      </div>
+      <div class="tricky" style="margin-top:14px"><span class="fl">⚑</span><span><b>Tricky.</b> ${mark(d.tricky)}</span></div>
+    </article>`;
+  }).join("");
+  const wrongs = DATA.map((d,k)=> !isRight(k) ? d.company : null).filter(Boolean);
+  const idx = SETS.findIndex(s => s.id === activeN);
+  const older = idx < SETS.length - 1 ? SETS[idx+1] : null;
+  main.innerHTML = `
+    <div class="score"><div class="big">${score}<small>/${DATA.length}</small></div>
+      <p>Day ${SET.day} · ${SET.name} · ${fmtDate(SET.date)}. ${score===DATA.length ? "Clean sweep. The flags below are still worth a second read — they're the bits interviewers use to separate 'read the news' from 'read the 10-K'." :
+        `Missed: ${wrongs.join(", ")}. Read those cards first, then skim the ⚑ flags on the rest.`}</p></div>
+    <p class="legend"><span class="f">⚑</span> = new or easy to get wrong in an interview. Every revenue and profit line is listed, not just the headline.</p>
+    <div class="sumlist">${items}</div>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">Copy concise summary</button>
+      <button class="btn" id="retakeBtn">Retake</button>
+      <button class="btn ghost" id="reviewBtn">Review questions</button>
+      ${older ? `<button class="btn ghost" id="olderBtn">Go to Day ${older.day}</button>` : ""}
+    </div>
+    <details class="raw"><summary>Show the text that gets copied</summary><textarea id="rawsum" readonly></textarea></details>`;
+  const text = buildSummary(score);
+  document.getElementById("rawsum").value = text;
+  document.getElementById("copyBtn").onclick = () => copyText(text);
+  document.getElementById("retakeBtn").onclick = () => { state = freshFor(DATA.length); save(); render(); window.scrollTo({top:0}); };
+  document.getElementById("reviewBtn").onclick = () => { state.done = false; state.i = 0; save(); render(); window.scrollTo({top:0}); };
+  const ob = document.getElementById("olderBtn"); if (ob) ob.onclick = () => switchTo(older.id);
+}
+
+function buildSummary(score){
+  const out = [`Who Pays, Who Profits — business-model quiz (Day ${SET.day}, ${SET.name}, ${fmtDate(SET.date)}). Score ${score}/${DATA.length}.`, ""];
+  DATA.forEach((d,k)=>{
+    const pick = state.picks[k], right = isRight(k);
+    out.push(`${k+1}. ${d.company} (${d.sector}) — ${right?"RIGHT":"WRONG"}${d.answers.length>1?" [multiple answers]":""}`);
+    out.push(`   Q: ${d.q}`);
+    const ans = d.answers.map(j=>`${L[j]}) ${d.options[j]}`).join(" | ");
+    if (right) out.push(`   Answer: ${ans}`);
+    else out.push(`   Picked: ${pick===null?"—":letters(pick)}  |  Answer: ${ans}`);
+    out.push(`   Revenue: ${d.revenue.map(x => (x.f!==undefined?"⚑ ":"") + x.l).join("; ")}`);
+    out.push(`   Profit: ${d.profit.map(x => (x.f!==undefined?"⚑ ":"") + x.l).join("; ")}`);
+    const flags = [...d.revenue, ...d.profit].filter(x => x.f).map(x => x.f);
+    if (flags.length) out.push(`   Flags: ${flags.join("; ")}`);
+    out.push(`   Tricky: ${d.tricky}`);
+    out.push("");
+  });
+  out.push("⚑ = new or tricky.");
+  return out.join("\n");
+}
+
+async function copyText(text){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch(e){}
+  if (!ok){
+    try { const ta = document.getElementById("rawsum"); ta.closest("details").open = true; ta.focus(); ta.select(); ok = document.execCommand("copy"); } catch(e){}
+  }
+  const t = document.getElementById("toast");
+  t.textContent = ok ? "Copied" : "Couldn't copy — select the text below";
+  t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+function render(){ renderPicker(); renderProgress(); if (state.done) renderSummary(); else renderQuestion(); }
+
+sel.onchange = () => switchTo(sel.value);
+document.getElementById("olderSet").onclick = () => { const i = SETS.findIndex(s=>s.id===activeN); if (i > 0) switchTo(SETS[i-1].id); };
+document.getElementById("newerSet").onclick = () => { const i = SETS.findIndex(s=>s.id===activeN); if (i < SETS.length-1) switchTo(SETS[i+1].id); };
+document.getElementById("latestSet").onclick = () => switchTo(nextUp().id);
+
+if (!SETS.length){
+  document.querySelector(".setbar").hidden = true;
+  prog.hidden = true;
+  main.innerHTML = `<div class="empty"><h2>No sets loaded</h2><p>The question files didn't load, so there's nothing to answer yet. Reload the page to try again.</p></div>`;
+} else {
+  activate();
+}
+</script>
+
+</body></html>
