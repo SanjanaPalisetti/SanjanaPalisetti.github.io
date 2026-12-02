@@ -684,30 +684,45 @@ p { margin: 0; }
 .il .il-badf { fill: var(--k-danger); } .il .il-warnf { fill: var(--k-warning); }
 .il .il-ring { fill: none; stroke: var(--il-l2); stroke-width: 9; } .il .il-ringv { fill: none; stroke: var(--k-danger); stroke-width: 9; stroke-linecap: round; }
 
-/* Map: a hub with the products around it, joined by dotted lines on a faint dot grid */
-.map { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 56px; align-items: center; justify-items: center; padding: 44px 28px; margin-bottom: 8px; border: 1px solid var(--k-line); border-radius: var(--k-radius-lg);
-  background: radial-gradient(circle, var(--k-line-strong) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--k-surface); }
-.map-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.map-lines path { fill: none; stroke: var(--k-accent); stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: map-flow 1.6s linear infinite; }
-@keyframes map-flow { to { stroke-dashoffset: -16; } }
-.map-node, .map-hub { position: relative; z-index: 1; display: grid; gap: 4px; text-align: left; font: inherit; color: inherit; background: var(--k-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-lg); box-shadow: var(--k-shadow-sm); }
-.map-node b, .map-hub b { font: 600 var(--k-text-base)/1.25 var(--k-font-display); color: var(--k-ink); }
-.map-node span:not(.k-eyebrow), .map-hub span:not(.kite-mark) { color: var(--k-muted); font-size: var(--k-text-sm); line-height: 1.4; }
-.map-node--main { width: 100%; max-width: 250px; padding: 16px 18px; cursor: pointer; transition: box-shadow .3s var(--k-smooth), border-color .3s; }
-.map-node--main:hover { box-shadow: var(--k-shadow-lg); border-color: var(--k-accent); }
-.map-node--main:focus-visible { outline: none; box-shadow: var(--k-focus); }
-.map-node--small { padding: 10px 14px; max-width: 210px; border-style: dashed; box-shadow: none; }
-.map-node--small b { font-size: var(--k-text-sm); }
-.map-hub { justify-items: center; text-align: center; padding: 22px 22px; max-width: 230px; border-color: var(--k-accent); box-shadow: 0 0 0 6px var(--k-accent-soft), var(--k-shadow-md); }
-.map-hub .kite-mark { width: 18px; height: 18px; margin-bottom: 6px; }
-@media (max-width: 820px) {
-  .map { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px; justify-items: stretch; }
-  .map-lines { display: none; }
-  .map-node--main, .map-node--small, .map-hub { max-width: none; }
-  .map-hub { order: -1; margin-bottom: 6px; }
-  .map-node--small { display: none; }
+/* Journey and flow: boxes on a faint dot grid, joined by dotted arrows that move in the direction of travel */
+.journey, .flow { border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); background: radial-gradient(circle, var(--k-line-strong) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--k-surface); }
+.journey { --gap: 38px; padding: 26px 28px 30px; margin-bottom: 8px; display: grid; gap: 22px; }
+.journey-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-ink); }
+.journey-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+.journey-step, .journey-side, .flow-node { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; font: inherit; color: inherit; background: var(--k-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-lg); box-shadow: var(--k-shadow-sm); }
+.journey-step { padding: 16px 16px 18px; }
+.journey-step b, .flow-node b { font: 600 var(--k-text-md)/1.2 var(--k-font-display); color: var(--k-ink); }
+.journey-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; background: var(--k-accent); color: var(--k-on-accent); font: 600 var(--k-text-xs)/1 var(--k-font-body); }
+.journey-what { font-weight: 600; font-size: var(--k-text-sm); color: var(--k-accent-ink); }
+.journey-line, .journey-side span, .flow-node span:not(.k-eyebrow) { color: var(--k-muted); font-size: var(--k-text-sm); line-height: 1.45; }
+.journey-step.is-link { cursor: pointer; transition: box-shadow .3s var(--k-smooth), border-color .3s; }
+.journey-step.is-link:hover { box-shadow: var(--k-shadow-lg); border-color: var(--k-accent); }
+.journey-step.is-link:focus-visible { outline: none; box-shadow: var(--k-focus); }
+/* the arrow lives in the gap after each step */
+.journey-step:not(:last-child)::after { content: ""; position: absolute; top: 28px; left: 100%; width: var(--gap); height: 2px; margin-left: 1px;
+  background: repeating-linear-gradient(90deg, var(--k-accent) 0 3px, transparent 3px 9px); background-size: 9px 2px; animation: flow-x 1s linear infinite; }
+.journey-step:not(:last-child)::before { content: ""; position: absolute; top: 24px; left: calc(100% + var(--gap) - 9px); z-index: 1; border: 5px solid transparent; border-left: 8px solid var(--k-accent); }
+.journey-row--side { margin-top: -4px; }
+.journey-side { padding: 10px 14px; border-style: dashed; box-shadow: none; }
+.journey-side b { font: 600 var(--k-text-sm)/1.3 var(--k-font-body); color: var(--k-ink); }
+.journey-side::before { content: ""; position: absolute; left: 28px; bottom: 100%; width: 2px; height: 20px; background: repeating-linear-gradient(180deg, var(--k-line-strong) 0 3px, transparent 3px 7px); }
+@keyframes flow-x { to { background-position: 9px 0; } }
+@keyframes flow-y { to { background-position: 0 9px; } }
+.flow { display: grid; justify-items: stretch; padding: 18px; margin-block: 6px 4px; }
+.flow-node { padding: 12px 14px; }
+.flow-node b { font-size: var(--k-text-base); }
+.flow-arrow { position: relative; justify-self: center; width: 2px; height: 30px; background: repeating-linear-gradient(180deg, var(--k-accent) 0 3px, transparent 3px 9px); background-size: 2px 9px; animation: flow-y 1s linear infinite; }
+.flow-arrow::after { content: ""; position: absolute; left: -4px; bottom: -6px; border: 5px solid transparent; border-top: 8px solid var(--k-accent); }
+.flow-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+@media (max-width: 900px) {
+  .journey { padding: 18px 16px 20px; }
+  .journey-row { grid-template-columns: 1fr; gap: 30px; }
+  .journey-step:not(:last-child)::after { top: 100%; left: 28px; width: 2px; height: 30px; margin: 0; background: repeating-linear-gradient(180deg, var(--k-accent) 0 3px, transparent 3px 9px); background-size: 2px 9px; animation-name: flow-y; }
+  .journey-step:not(:last-child)::before { top: calc(100% + 24px); left: 24px; border: 5px solid transparent; border-top: 8px solid var(--k-accent); }
+  .journey-row--side { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .map-lines path { animation: none; } }
+@media (max-width: 520px) { .flow-pair { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .journey-step::after, .flow-arrow { animation: none !important; } }
 
 /* Home: give the sections below the hero the same breathing room as the hero */
 section[data-view="home"] .band { padding-block: clamp(84px, 10vw, 136px); }
@@ -1203,19 +1218,19 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
   </div>
 
   <div class="wrap">
-    <div class="map" aria-label="How the products I owned connect">
-      <svg class="map-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M150 150L50 50M150 150L150 50M150 150L250 50M150 150L50 150M150 150L250 150M150 150L50 250M150 150L150 250M150 150L250 250"/>
-      </svg>
-      <button class="map-node map-node--main" type="button" data-jump="onboarding"><span class="k-eyebrow">Case study 2</span><b>Login and onboarding</b><span>A merchant signs up and proves who they are.</span></button>
-      <div class="map-node map-node--small"><b>payglocal.in</b><span>Where the journey starts.</span></div>
-      <button class="map-node map-node--main" type="button" data-jump="underwriting"><span class="k-eyebrow">Case study 4</span><b>Risk underwriting</b><span>PayGlocal decides whether to approve them.</span></button>
-      <div class="map-node map-node--small"><b>Clickstream analytics</b><span>Shows where customers drop off.</span></div>
-      <div class="map-hub"><span class="kite-mark" aria-hidden="true"></span><b>One merchant’s journey</b><span>Sign up, get approved, get paid, keep track</span></div>
-      <div class="map-node map-node--small"><b>PayGlocal Status</b><span>Tells merchants when something is down.</span></div>
-      <button class="map-node map-node--main" type="button" data-jump="dashboard"><span class="k-eyebrow">Case study 3</span><b>Merchant dashboard</b><span>They track payments and settlements.</span></button>
-      <div class="map-node map-node--small"><b>Chargeback 2.0</b><span>Handles disputed payments.</span></div>
-      <button class="map-node map-node--main" type="button" data-jump="payflow"><span class="k-eyebrow">Case study 1</span><b>International checkout</b><span>Their customers pay from abroad.</span></button>
+    <div class="journey" aria-label="A merchant’s journey through the products I owned">
+      <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>One merchant’s journey, left to right</p>
+      <div class="journey-row">
+        <div class="journey-step"><span class="journey-n">1</span><span class="k-eyebrow">Website</span><b>Finds PayGlocal</b><span class="journey-what">payglocal.in</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
+        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n">2</span><span class="k-eyebrow">Case study 2</span><b>Signs up</b><span class="journey-what">Login and onboarding</span><span class="journey-line">One login, then a self-serve flow for their business type.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n">3</span><span class="k-eyebrow">Case study 4</span><b>Gets approved</b><span class="journey-what">Risk underwriting</span><span class="journey-line">Automated checks score the business before it goes live.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n">4</span><span class="k-eyebrow">Case study 1</span><b>Gets paid</b><span class="journey-what">International checkout</span><span class="journey-line">Their customers abroad pay on the hosted checkout.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n">5</span><span class="k-eyebrow">Case study 3</span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span><span class="journey-line">They follow each payment through to settlement.</span></button>
+      </div>
+      <div class="journey-row journey-row--side">
+        <div class="journey-side" style="grid-column:4"><b>Clickstream analytics</b><span>Shows where their customers get stuck.</span></div>
+        <div class="journey-side" style="grid-column:5"><b>Chargeback 2.0</b><span>Handles payments that get disputed.</span></div>
+      </div>
     </div>
   </div>
 
@@ -1225,20 +1240,35 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
         <span class="k-eyebrow">Senior Software Developer · 2022–2025</span>
         <h2>International checkout</h2>
         <dl class="tldr">
-          <div><dt>Problem</dt><dd>A checkout that changes by country, currency and merchant is easy to get lost in.</dd></div>
-          <div><dt>I did</dt><dd>Owned the UX: currency journeys, failure and retry screens, and drop-off logging.</dd></div>
-          <div><dt>Result</dt><dd>A live checkout with clear recovery paths, and data on where customers leave.</dd></div>
+          <div><dt>Problem</dt><dd>The checkout grew with every new market, payment method and merchant request, and we could see when a page failed but not which field.</dd></div>
+          <div><dt>I did</dt><dd>Turned each requirement into screens a customer could follow, pitched the progress bar, and built field-level click logging.</dd></div>
+          <div><dt>Result</dt><dd>Calm recovery screens in the live checkout, and a field-by-field view that merchants and engineers used to find where customers got stuck.</dd></div>
         </dl>
         <h3>The product</h3>
         <p>Payflow is PayGlocal’s hosted checkout: the page a merchant’s international customer lands on to pay. The fields, payment methods and authentication change with the customer’s country, currency and the merchant’s setup. PayGlocal reports over $4B processed across 17.5M+ transactions (company figures).</p>
-        <h3>What I owned</h3>
-        <ul>
-          <li>Every screen change ran through me. The CTO brought the requirements; I designed the screens, took them through review and made the UX calls.</li>
-          <li><strong>Currency journeys:</strong> a preselected currency, forced-USD flows, and paths for when a customer’s card turns out to be domestic or prepaid.</li>
-          <li><strong>Failure and recovery:</strong> status screens that tell customers what happened and what to do, and the choice between full and partial retry after recoverable failures.</li>
-          <li><strong>Layout patterns:</strong> the top progress bar, drawers, and how much card detail to show at each step.</li>
-          <li><strong>Clickstream analytics:</strong> a React hook that logged interactions without personal data. It became one of the main ways teams found where customers dropped off.</li>
-        </ul>
+        <h3>How the work came in</h3>
+        <p>Payflow never stopped growing, and most of that growth was driven by the business: a new payment method cleared, a currency worth promoting, a large merchant asking for its own flow. Management set the what. My job was the how: where a screen sits, what it says, and what the customer can do next.</p>
+        <h3>Screens nobody expects to see</h3>
+        <p>Retrying a failed payment was a requirement from day one. The hard part was the screen itself. It shows up rarely and never when the customer expects it, so it has to explain what went wrong without causing panic: the right icon, one plain sentence, and the next action exactly where the thumb already is. The checkout had many in-between screens like this, and each one got the same care.</p>
+        <h3>Showing before building</h3>
+        <p>Large merchants in insurance, travel and banking asked for custom themes and custom flows. I mocked up each request before any code was written, so we could accept it, reshape it or push back with something concrete to point at. The same went for new payment methods and for currency screens, where the business wanted to steer customers toward a particular currency and the screen still had to feel fair.</p>
+        <h3>A pitch that taught me more than it won</h3>
+        <p>Early in my UX work I pitched a set of structural changes to the checkout, including a progress bar that fills as the customer completes each field. Our Chief Design Officer sat down with me, showed me the direction he already had in mind, and walked me through the principles behind it. The progress bar shipped at the top of the checkout. The conversation shaped how I have designed since.</p>
+        <h3>Seeing inside the page</h3>
+        <p>We knew when a page failed. We did not know what was happening on it, and customers sometimes dropped off for no visible reason. So I built click logging that records the state of every field: in focus, being typed in, verified, in error or untouched, along with hovers, clicks and whether the tab is still in view. It records how many characters were typed, never the characters, and everything is masked before it leaves the customer’s browser.</p>
+        <div class="flow" aria-label="How a click becomes help for the customer">
+          <div class="flow-node"><span class="k-eyebrow">1 · Customer’s browser</span><b>Every field reports its state</b><span>Focused, typing, verified, error, untouched.</span></div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="flow-node"><span class="k-eyebrow">2 · Before it leaves</span><b>Values are masked</b><span>Character counts and states only. No personal data.</span></div>
+          <span class="flow-arrow flow-arrow--split" aria-hidden="true"></span>
+          <div class="flow-pair">
+            <div class="flow-node"><span class="k-eyebrow">3a · Dashboard</span><b>Merchants guide their customer</b><span>Fields as dots, a timeline of what was touched, and the steps left.</span></div>
+            <div class="flow-node"><span class="k-eyebrow">3b · System logs</span><b>Engineers find the drop-off</b><span>Labelled events, filtered to the exact step.</span></div>
+          </div>
+        </div>
+        <p>On the dashboard, for our own team and for merchants who had it switched on, each payment showed its fields as dots, a timeline of what was touched, filled and verified, and the steps still left. A merchant on a call with a customer could see exactly where they were stuck. In our logs the same events were labelled, so we could filter to the step where customers left. It became a standard part of debugging.</p>
+        <h3>What I’d do differently</h3>
+        <p>The logging depended on the merchant to help the customer. Today I would close that loop inside the checkout and use AI to guide the customer at the moment they stall. It is a shorter path, and it works even when nobody is on the phone.</p>
       </div>
       <div class="case-art">
         <figure class="shot-fig"><span class="stage stage--panels"><img src="shots/payflow.webp" alt="Payflow checkout in three merchant themes." width="1575" height="900" loading="lazy"></span><figcaption class="art-note">Payflow checkout in three merchant themes.</figcaption></figure>
