@@ -493,20 +493,21 @@ p { margin: 0; }
 .case-copy { display: grid; gap: 18px; align-content: start; }
 .case-copy h2 { font-size: var(--k-text-2xl); line-height: 1.12; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; }
-.case-copy h3 { font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-subtle); margin-top: 6px; }
+.case-copy h3 { font: 600 var(--k-text-lg)/1.25 var(--k-font-display); letter-spacing: -.015em; color: var(--k-ink); margin-top: 14px; margin-bottom: -8px; }
 .case-copy p, .case-copy li { color: var(--k-muted); line-height: 1.65; max-width: 62ch; }
 .case-copy ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 .case-copy strong { color: var(--k-ink); font-weight: 600; }
 .case-art { position: sticky; top: 92px; align-self: start; display: grid; gap: 14px; }
-.shots { display: grid; gap: 10px; }
-.shots .stage { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 5% 6%; }
-.shots .stage img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-.shot-thumbs { display: flex; gap: 8px; }
-.shot-thumbs button { flex: 0 0 64px; height: 44px; padding: 4px; border-radius: var(--k-radius); border: 1px solid var(--k-line); background: linear-gradient(135deg, var(--k-accent-soft), var(--k-info-soft)); cursor: pointer; opacity: .7; transition: opacity .2s, border-color .2s; }
-.shot-thumbs button img { width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 3px; box-shadow: none; display: block; }
-.shot-thumbs button:hover { opacity: 1; }
-.shot-thumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--k-accent); box-shadow: 0 0 0 1px var(--k-accent); }
-.shot-thumbs button:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.shot-grid { display: grid; gap: 10px; }
+.shot-grid--3 { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.shot-grid--3 .shot-cell--tall { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; }
+.shot-cell { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 5% 6%; min-width: 0; min-height: 0; border-radius: var(--k-radius-lg); border: 1px solid var(--k-line); background: linear-gradient(135deg, var(--k-accent-soft), var(--k-info-soft)); cursor: zoom-in; overflow: hidden; transition: border-color .25s; }
+.shot-cell:hover { border-color: var(--k-accent); }
+.shot-cell:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.shot-cell img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 5px; box-shadow: 0 12px 26px -14px rgba(22, 33, 58, .42), 0 1px 4px rgba(22, 33, 58, .08); }
+.shot-cell.is-panels { padding: 4% 4%; }
+.shot-cell.is-panels img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 8px 12px rgba(22, 33, 58, .2)); }
+.shot-grid--2 .shot-cell { aspect-ratio: 16 / 8.6; padding: 4% 6%; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .shot-fig .stage { display: block; padding: 7% 7.5%; border-radius: var(--k-radius-lg); border: 1px solid var(--k-line); background: linear-gradient(135deg, var(--k-accent-soft), var(--k-info-soft)); overflow: hidden; }
 .shot-fig .stage img { border: 0; border-radius: 8px; box-shadow: 0 18px 36px -16px rgba(22, 33, 58, .42), 0 2px 6px rgba(22, 33, 58, .08); }
@@ -1250,16 +1251,17 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
         <h2>International checkout</h2>
         <dl class="tldr">
           <div><dt>Problem</dt><dd>A checkout fails quietly. The customer leaves, and all anyone sees is an abandoned page.</dd></div>
-          <div><dt>Bet</dt><dd>Treat every unexpected moment as a design problem, and make the page explain itself to the people supporting it.</dd></div>
+          <div><dt>I did</dt><dd>Designed the screens customers see when a payment goes wrong, and built logging that shows where they get stuck.</dd></div>
           <div><dt>Result</dt><dd>Failures a customer can recover from, and drop-offs a team can finally see.</dd></div>
         </dl>
-        <h3>Two customers, one page</h3>
-        <p>The person paying is abroad, on a page they have never seen, typing card details for a business they may not know. The merchant is in India, waiting on a payment they cannot see into. The checkout has to earn trust from the first and give sight to the second. That tension is where I spent three years.</p>
-        <h3>Payments rarely fail loudly</h3>
-        <p>The moments that decide a payment are the ones nobody plans for: a wrong CVV, a declined card, a bank that times out. These screens appear rarely and never when the customer expects them. Get one wrong and a payment that could have been saved is lost.</p>
-        <p>So each of them got the same brief. Say what happened in one plain sentence. Pick an icon that informs without alarming. Put the way forward where the thumb already is. No panic, and no dead ends.</p>
-        <h3>The bet: make the page explain itself</h3>
-        <p>We could tell when a page failed. We could not tell what the customer was doing on it, so drop-offs stayed a mystery. I built click logging that reports the state of every field, counts characters without ever reading them, and masks everything before it leaves the browser.</p>
+        <h3>Who uses it</h3>
+        <p><strong>Two people depend on this page, and neither can see the other.</strong> The payer is abroad, entering card details on a page they have never seen. The merchant is in India, waiting on a payment they cannot see into.</p>
+        <h3>The insight</h3>
+        <p><strong>Payments are won or lost on the screens nobody plans for.</strong> A wrong CVV, a declined card, a bank that times out. These moments are rare and always a surprise, and a confusing one turns a recoverable payment into a lost one.</p>
+        <h3>What I designed: recovery screens</h3>
+        <p><strong>I owned the UX of every failure and in-between screen.</strong> Each followed one brief: say what happened in a plain sentence, use an icon that informs without alarming, and put the next step where the thumb already is.</p>
+        <h3>What I built: click logging</h3>
+        <p><strong>I built logging that shows what a customer is doing on the page without reading what they type.</strong> It reports each field’s state, counts characters, and masks everything before it leaves the browser.</p>
         <div class="flow" aria-label="How a click becomes help for the customer">
           <div class="flow-node"><span class="k-eyebrow">1 · Customer’s browser</span><b>Every field reports its state</b><span>Focused, typing, verified, error, untouched.</span></div>
           <span class="flow-arrow" aria-hidden="true"></span>
@@ -1270,20 +1272,17 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
             <div class="flow-node"><span class="k-eyebrow">3b · System logs</span><b>Engineers find the drop-off</b><span>Labelled events, filtered to the exact step.</span></div>
           </div>
         </div>
-        <p>A merchant on a call could now see exactly where their customer was stuck. Our own team could filter to the step where people left, and it became a routine part of debugging.</p>
-        <h3>When the business wants the screen to do a job</h3>
-        <p>A currency to promote, a large merchant’s branding, a newly cleared payment method: each arrived as a requirement. I mocked every one up before a line of code, so the debate was about a real screen and not an opinion. Some shipped as asked, some changed shape, and some we talked merchants out of.</p>
+        <p>Merchants could see where a customer was stuck and guide them. Our team could filter to the step where people left, and it became a routine part of debugging.</p>
+        <h3>How I handled business requests</h3>
+        <p><strong>I mocked up every request before any code was written.</strong> New payment methods, currencies to promote, large merchants’ custom flows: a real screen on the table let us ship some, reshape some and say no to others.</p>
         <h3>What I’d do next</h3>
-        <p>The logging still relied on a merchant to step in and help. I would close that loop inside the checkout, with AI guiding the customer at the moment they stall. Shorter, and it works when nobody is on the phone.</p>
+        <p><strong>Let the checkout help the customer itself.</strong> The logging still needed a merchant to step in. I would use AI to guide the customer at the moment they stall.</p>
       </div>
       <div class="case-art">
-        <div class="shots">
-          <figure class="shot-fig"><span class="stage stage--panels"><img src="shots/payflow.webp" alt="Payflow checkout in three merchant themes." width="1575" height="900"></span><figcaption class="art-note">Payflow checkout in three merchant themes.</figcaption></figure>
-          <div class="shot-thumbs" role="group" aria-label="Choose a screenshot">
-            <button type="button" aria-pressed="true" data-src="shots/payflow.webp" data-w="1575" data-h="900" data-stage="stage stage--panels" data-cap="Payflow checkout in three merchant themes."><img src="shots/payflow.webp" alt="" width="1575" height="900" loading="lazy"><span class="sr">Payflow checkout in three merchant themes.</span></button>
-            <button type="button" aria-pressed="false" data-src="shots/payflow-methods.webp" data-w="1608" data-h="980" data-stage="stage stage--panels" data-cap="Choosing a payment method, then a bank, with a confirmation step before the redirect."><img src="shots/payflow-methods.webp" alt="" width="1608" height="980" loading="lazy"><span class="sr">Choosing a payment method, then a bank, with a confirmation step before the redirect.</span></button>
-            <button type="button" aria-pressed="false" data-src="shots/payflow-error.webp" data-w="563" data-h="980" data-stage="stage stage--panels stage--one" data-cap="A recoverable failure: the customer can re-enter the CVV or try a new card without starting over."><img src="shots/payflow-error.webp" alt="" width="563" height="980" loading="lazy"><span class="sr">A recoverable failure: the customer can re-enter the CVV or try a new card without starting over.</span></button>
-          </div>
+        <div class="shot-grid shot-grid--3">
+          <button class="shot-cell is-panels" type="button" data-full="shots/payflow.webp" data-title="Payflow checkout in three merchant themes."><img src="shots/payflow.webp" alt="Payflow checkout in three merchant themes." width="1575" height="900" loading="lazy"></button>
+          <button class="shot-cell is-panels" type="button" data-full="shots/payflow-methods.webp" data-title="Choosing a payment method, then a bank, with a confirmation step before the redirect."><img src="shots/payflow-methods.webp" alt="Choosing a payment method, then a bank, with a confirmation step before the redirect." width="1608" height="980" loading="lazy"></button>
+          <button class="shot-cell is-panels shot-cell--tall" type="button" data-full="shots/payflow-error.webp" data-title="A recoverable failure: the customer can re-enter the CVV or try a new card without starting over."><img src="shots/payflow-error.webp" alt="A recoverable failure: the customer can re-enter the CVV or try a new card without starting over." width="563" height="980" loading="lazy"></button>
         </div>
         <div class="case-stats"><div class="stat"><b>130+</b><span>currencies the checkout takes</span></div><div class="stat"><b>180+</b><span>countries customers pay from</span></div><div class="stat"><b>0</b><span>personal data in the click logs</span></div></div>
       </div>
@@ -1312,12 +1311,9 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
         <p>Multi-currency account merchants could go from sign-up to an active account in <strong>as little as 15 minutes</strong>, because they could get access before video KYC. Support tickets and turnaround time dropped, and the multi-currency accounts business started growing again.</p>
       </div>
       <div class="case-art">
-        <div class="shots">
-          <figure class="shot-fig"><span class="stage"><img src="shots/login.jpg" alt="Unified login: one entry point with password, OTP, Google or Meta." width="1800" height="1000"></span><figcaption class="art-note">Unified login: one entry point with password, OTP, Google or Meta.</figcaption></figure>
-          <div class="shot-thumbs" role="group" aria-label="Choose a screenshot">
-            <button type="button" aria-pressed="true" data-src="shots/login.jpg" data-w="1800" data-h="1000" data-stage="stage" data-cap="Unified login: one entry point with password, OTP, Google or Meta."><img src="shots/login.jpg" alt="" width="1800" height="1000" loading="lazy"><span class="sr">Unified login: one entry point with password, OTP, Google or Meta.</span></button>
-            <button type="button" aria-pressed="false" data-src="shots/onb.jpg" data-w="1800" data-h="1000" data-stage="stage" data-cap="Self-serve onboarding for multi-currency accounts, with progress across every step."><img src="shots/onb.jpg" alt="" width="1800" height="1000" loading="lazy"><span class="sr">Self-serve onboarding for multi-currency accounts, with progress across every step.</span></button>
-          </div>
+        <div class="shot-grid shot-grid--2">
+          <button class="shot-cell" type="button" data-full="shots/login.jpg" data-title="Unified login: one entry point with password, OTP, Google or Meta."><img src="shots/login.jpg" alt="Unified login: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/onb.jpg" data-title="Self-serve onboarding for multi-currency accounts, with progress across every step."><img src="shots/onb.jpg" alt="Self-serve onboarding for multi-currency accounts, with progress across every step." width="1800" height="1000" loading="lazy"></button>
         </div>
         <div class="case-stats"><div class="stat"><b>15 min</b><span>best-case sign-up, down from ~2 weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>ways to sign in</span></div></div>
       </div>
@@ -1341,12 +1337,9 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
         </ul>
       </div>
       <div class="case-art">
-        <div class="shots">
-          <figure class="shot-fig"><span class="stage"><img src="shots/dash.jpg" alt="The home view of the redesigned merchant dashboard." width="1800" height="1086"></span><figcaption class="art-note">The home view of the redesigned merchant dashboard.</figcaption></figure>
-          <div class="shot-thumbs" role="group" aria-label="Choose a screenshot">
-            <button type="button" aria-pressed="true" data-src="shots/dash.jpg" data-w="1800" data-h="1086" data-stage="stage" data-cap="The home view of the redesigned merchant dashboard."><img src="shots/dash.jpg" alt="" width="1800" height="1086" loading="lazy"><span class="sr">The home view of the redesigned merchant dashboard.</span></button>
-            <button type="button" aria-pressed="false" data-src="shots/dash-txn.jpg" data-w="1800" data-h="1000" data-stage="stage" data-cap="Transaction details open in a side panel: customer, payment method, settlement and documents in one place."><img src="shots/dash-txn.jpg" alt="" width="1800" height="1000" loading="lazy"><span class="sr">Transaction details open in a side panel: customer, payment method, settlement and documents in one place.</span></button>
-          </div>
+        <div class="shot-grid shot-grid--2">
+          <button class="shot-cell" type="button" data-full="shots/dash.jpg" data-title="The home view of the redesigned merchant dashboard."><img src="shots/dash.jpg" alt="The home view of the redesigned merchant dashboard." width="1800" height="1086" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/dash-txn.jpg" data-title="Transaction details open in a side panel: customer, payment method, settlement and documents in one place."><img src="shots/dash-txn.jpg" alt="Transaction details open in a side panel: customer, payment method, settlement and documents in one place." width="1800" height="1000" loading="lazy"></button>
         </div>
         <div class="case-stats"><div class="stat"><b>5</b><span>stages on every payment’s timeline</span></div><div class="stat"><b>2</b><span>merchant types the dashboard adapts to</span></div><div class="stat"><b>1</b><span>organization ID across product lines</span></div></div>
       </div>
@@ -1369,12 +1362,9 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
         <p>It went live and is used in production for automated onboarding.</p>
       </div>
       <div class="case-art">
-        <div class="shots">
-          <figure class="shot-fig"><span class="stage"><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863"></span><figcaption class="art-note">The risk review screen: an overall score, the sources found, and one card per automated check.</figcaption></figure>
-          <div class="shot-thumbs" role="group" aria-label="Choose a screenshot">
-            <button type="button" aria-pressed="true" data-src="shots/risk.jpg" data-w="1800" data-h="863" data-stage="stage" data-cap="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="" width="1800" height="863" loading="lazy"><span class="sr">The risk review screen: an overall score, the sources found, and one card per automated check.</span></button>
-            <button type="button" aria-pressed="false" data-src="shots/risk-reject.jpg" data-w="1800" data-h="855" data-stage="stage" data-cap="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="" width="1800" height="855" loading="lazy"><span class="sr">Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score.</span></button>
-          </div>
+        <div class="shot-grid shot-grid--2">
+          <button class="shot-cell" type="button" data-full="shots/risk.jpg" data-title="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/risk-reject.jpg" data-title="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></button>
         </div>
         <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>1</b><span>risk score with adjustable weights</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
       </div>
@@ -2113,15 +2103,6 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
     });
   });
 
-  document.querySelectorAll('.shots').forEach(function (g) {
-    var img = g.querySelector('.shot-fig img'), stage = g.querySelector('.stage'), cap = g.querySelector('figcaption');
-    g.addEventListener('click', function (e) {
-      var b = e.target.closest('.shot-thumbs button'); if (!b) return;
-      img.src = b.dataset.src; img.width = b.dataset.w; img.height = b.dataset.h; img.alt = b.dataset.cap;
-      stage.className = b.dataset.stage; cap.textContent = b.dataset.cap;
-      g.querySelectorAll('.shot-thumbs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    });
-  });
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function () { var el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   });
@@ -2270,7 +2251,7 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
     var lb = document.getElementById('lightbox'); if (!lb) return;
     var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), last = null;
     function close() { lb.hidden = true; img.removeAttribute('src'); if (last) last.focus(); }
-    document.querySelectorAll('.art').forEach(function (b) {
+    document.querySelectorAll('.art, .shot-cell').forEach(function (b) {
       b.addEventListener('click', function () { last = b; img.src = b.dataset.full; img.alt = b.querySelector('img').alt; cap.textContent = b.dataset.title; lb.hidden = false; lb.querySelector('.lightbox__close').focus(); });
     });
     lb.addEventListener('click', close);
