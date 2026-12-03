@@ -738,6 +738,32 @@ p { margin: 0; }
 section[data-view="home"] .band { padding-block: clamp(84px, 10vw, 136px); }
 section[data-view="home"] .section-head { margin-bottom: 48px; }
 
+/* Nine reasons: a wheel of big numbers, one reason at a time */
+.reasons { display: grid; gap: 28px; }
+.reasons-head h2 { margin-top: 8px; }
+.reasons-body { display: grid; grid-template-columns: minmax(170px, 240px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.reasons-wheel { --row: 84px; position: relative; height: calc(var(--row) * 3); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+.reasons-track { display: grid; transition: transform .6s var(--k-smooth); }
+.reasons-track button { height: var(--row); display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; cursor: pointer; font: 700 3.25rem/1 var(--k-font-display); letter-spacing: -.03em; color: var(--k-line-strong); font-variant-numeric: tabular-nums; transition: color .4s, transform .5s var(--k-smooth); transform: scale(.72); }
+.reasons-track button small { font: 600 var(--k-text-xs)/1 var(--k-font-body); letter-spacing: 0; align-self: flex-start; margin-top: 20px; }
+.reasons-track button[aria-selected="true"] { color: var(--k-ink); transform: scale(1); }
+.reasons-track button:focus-visible { outline: none; color: var(--k-accent); }
+.reasons-ring { position: absolute; left: 50%; top: 50%; width: 190px; height: 114px; transform: translate(-50%, -50%) rotate(-8deg); pointer-events: none; overflow: visible; }
+.reasons-ring path { fill: none; stroke: var(--k-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 0; }
+.reasons-ring.draw path { animation: ring-draw .7s var(--k-smooth); }
+@keyframes ring-draw { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
+.reasons-card { display: grid; gap: 12px; align-content: center; min-height: 190px; }
+.reasons-card h3 { font: 700 clamp(1.6rem, 1.1rem + 2vw, 2.5rem)/1.1 var(--k-font-display); letter-spacing: -.025em; color: var(--k-ink); max-width: 20ch; }
+.reasons-card p { color: var(--k-muted); font-size: var(--k-text-md); line-height: 1.6; max-width: 52ch; margin: 0; }
+.reasons-link { justify-self: start; font: 600 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-accent-ink); text-decoration: none; border-bottom: 1px dotted currentColor; padding-bottom: 3px; }
+.reasons-link:empty { display: none; }
+.reasons-card.swap > * { animation: reason-in .5s var(--k-smooth) both; }
+.reasons-card.swap > *:nth-child(2) { animation-delay: .06s; } .reasons-card.swap > *:nth-child(3) { animation-delay: .12s; }
+@keyframes reason-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.reasons-ctl { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 720px) { .reasons-body { grid-template-columns: 1fr; gap: 12px; } .reasons-wheel { --row: 64px; } .reasons-track button { font-size: 2.5rem; } .reasons-ring { width: 150px; height: 90px; } .reasons-card { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .reasons-track, .reasons-track button { transition: none; } .reasons-ring.draw path, .reasons-card.swap > * { animation: none; } }
+
 /* Sticky numbers: the left column scrolls, the stats stay put until the section ends */
 .pinned { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: start; }
 .pinned-main { display: grid; gap: 16px; }
@@ -1007,15 +1033,6 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
     <div class="wrap fan-row">
       <span class="k-eyebrow" id="fanLabel">Selected work</span>
       <div class="fan" id="fan">
-        <a class="k-card work-card fan-card" href="#payflow">
-          <svg class="shot il" data-key="payflow" viewBox="0 0 400 300" role="img" aria-label="Illustration of a checkout form with a pay button" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg1)"/><rect class="il-sh" x="36" y="120" width="54" height="26" rx="13"/><rect class="il-panel" x="34" y="112" width="58" height="26" rx="13"/><text class="il-t" x="63" y="129" font-size="11" font-weight="600" text-anchor="middle">USD</text><rect class="il-sh" x="28" y="164" width="54" height="26" rx="13"/><rect class="il-panel" x="26" y="156" width="58" height="26" rx="13"/><text class="il-t" x="55" y="173" font-size="11" font-weight="600" text-anchor="middle">EUR</text><rect class="il-sh" x="310" y="100" width="54" height="26" rx="13"/><rect class="il-panel" x="308" y="92" width="58" height="26" rx="13"/><text class="il-t" x="337" y="109" font-size="11" font-weight="600" text-anchor="middle">GBP</text><rect class="il-sh" x="304" y="194" width="68" height="26" rx="13"/><rect class="il-panel" x="302" y="186" width="72" height="26" rx="13"/><circle class="il-ok" cx="317" cy="199" r="4"/><text class="il-t" x="327" y="203" font-size="11" font-weight="600">Paid</text><rect class="il-sh" x="112" y="38" width="176" height="240" rx="14"/><rect class="il-panel" x="110" y="30" width="180" height="240" rx="14"/><rect class="il-soft" x="126" y="46" width="22" height="22" rx="6"/><rect class="il-line" x="156" y="50" width="70" height="6" rx="3.0"/><rect class="il-line2" x="156" y="61" width="44" height="5" rx="2.5"/><rect class="il-line" x="110" y="80" width="180" height="3"/><rect class="il-acc" x="110" y="80" width="112" height="3"/><rect class="il-line" x="126" y="98" width="56" height="6" rx="3.0"/><rect class="il-field" x="126" y="112" width="148" height="34" rx="8"/><text class="il-t" x="137" y="133" font-size="11" letter-spacing=".5">•••• •••• 4242</text><rect class="il-info" x="246" y="123" width="20" height="13" rx="3"/><rect class="il-field" x="126" y="154" width="70" height="30" rx="8"/><rect class="il-line2" x="136" y="166" width="34" height="5" rx="2.5"/><rect class="il-field il-focus" x="204" y="154" width="70" height="30" rx="8"/><text class="il-t" x="214" y="174" font-size="12">•••</text><circle class="il-line" cx="131" cy="202" r="4.5"/><rect class="il-line2" x="142" y="199" width="104" height="5" rx="2.5"/><rect class="il-acc" x="126" y="218" width="148" height="36" rx="9"/><text class="il-on" x="200" y="241" font-size="13" font-weight="600" text-anchor="middle">Pay $189.00</text></svg>
-          <div class="body">
-            <div class="tags"><span class="k-badge k-badge--plain">Checkout</span><span class="k-badge k-badge--plain">UX</span><span class="k-badge k-badge--plain">Analytics</span></div>
-            <h3>International checkout</h3>
-            <p>I owned the UX of the page where international customers actually pay.</p>
-            <span class="more">Read the case study <span class="k-arrow"></span></span>
-          </div>
-        </a>
         <a class="k-card work-card fan-card" href="#onboarding">
           <svg class="shot il" data-key="onb" viewBox="0 0 400 300" role="img" aria-label="Illustration of one login leading into a step-by-step account setup" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg2)"/><rect class="il-sh" x="58" y="74" width="284" height="196" rx="14"/><rect class="il-panel" x="56" y="66" width="288" height="196" rx="14"/><rect class="il-line" x="76" y="86" width="120" height="8" rx="4.0"/><text class="il-t" x="76" y="134" font-size="24" font-weight="700">45%</text><rect class="il-line2" x="76" y="143" width="48" height="5" rx="2.5"/><rect class="il-ok" x="150" y="127" width="25" height="6" rx="3.0"/><circle class="il-ok" cx="162" cy="111" r="7"/><path class="il-tick" d="M158 111l2.4 2.4 4.2-4.6"/><rect class="il-ok" x="180" y="127" width="25" height="6" rx="3.0"/><circle class="il-ok" cx="192" cy="111" r="7"/><path class="il-tick" d="M188 111l2.4 2.4 4.2-4.6"/><rect class="il-line" x="210" y="127" width="25" height="6" rx="3.0"/><rect class="il-acc" x="210" y="127" width="14" height="6" rx="3.0"/><circle class="il-acc" cx="222" cy="111" r="7"/><circle class="il-panel" cx="222" cy="111" r="2.6"/><rect class="il-line" x="240" y="127" width="25" height="6" rx="3.0"/><circle class="il-line" cx="252" cy="111" r="7"/><rect class="il-line" x="270" y="127" width="25" height="6" rx="3.0"/><circle class="il-line" cx="282" cy="111" r="7"/><rect class="il-line" x="300" y="127" width="25" height="6" rx="3.0"/><circle class="il-line" cx="312" cy="111" r="7"/><rect class="il-line" x="76" y="164" width="90" height="6" rx="3.0"/><rect class="il-field il-focus" x="76" y="178" width="248" height="34" rx="8"/><rect class="il-acc" x="88" y="187" width="1.6" height="16"/><rect class="il-field" x="76" y="222" width="62" height="28" rx="8"/><text class="il-t" x="107" y="240" font-size="11" font-weight="600" text-anchor="middle">Back</text><rect class="il-acc" x="262" y="222" width="62" height="28" rx="8"/><text class="il-on" x="293" y="240" font-size="11" font-weight="600" text-anchor="middle">Next</text><rect class="il-sh" x="30" y="34" width="166" height="44" rx="12"/><rect class="il-panel" x="28" y="26" width="170" height="44" rx="12"/><circle class="il-soft" cx="52" cy="48" r="12"/><circle class="il-acc" cx="52" cy="45" r="4"/><path class="il-acc" d="M44.500 55a7.500 6 0 0 1 15 0z"/><rect class="il-line" x="72" y="40" width="70" height="6" rx="3.0"/><rect class="il-line2" x="72" y="51" width="44" height="5" rx="2.5"/><circle class="il-ok" cx="176" cy="48" r="8"/><path class="il-tick" d="M172.300 48l2.600 2.600 4.600-5"/></svg>
           <div class="body">
@@ -1025,21 +1042,30 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
             <span class="more">Read the case study <span class="k-arrow"></span></span>
           </div>
         </a>
-        <a class="k-card work-card fan-card" href="#dashboard">
-          <svg class="shot il" data-key="dash" viewBox="0 0 400 300" role="img" aria-label="Illustration of a merchant dashboard listing payments with their status" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg3)"/><rect class="il-sh" x="42" y="48" width="316" height="220" rx="14"/><rect class="il-panel" x="40" y="40" width="320" height="220" rx="14"/><path class="il-side" d="M54 40H100V260H54a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z"/><rect class="il-acc" x="50" y="62" width="40" height="12" rx="4"/><rect class="il-sideline" x="52" y="84" width="34" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="100" width="28" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="116" width="36" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="132" width="24" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="148" width="30" height="5" rx="2.500"/><rect class="il-line" x="116" y="58" width="96" height="8" rx="4.0"/><rect class="il-line2" x="116" y="72" width="60" height="5" rx="2.5"/><rect class="il-line2" x="116" y="88" width="228" height="1"/><text class="il-t" x="116" y="110" font-size="11" font-weight="600">GBP</text><rect class="il-line" x="146" y="102" width="46" height="6" rx="3.0"/><rect class="il-oks" x="272.8" y="96" width="57.2" height="20" rx="10"/><text class="il-ok il-tx" x="301.4" y="109" font-size="9.500" font-weight="600" text-anchor="middle">Settled</text><rect class="il-line2" x="116" y="126" width="228" height="1"/><text class="il-t" x="116" y="148" font-size="11" font-weight="600">USD</text><rect class="il-line" x="146" y="140" width="46" height="6" rx="3.0"/><rect class="il-warns" x="239.2" y="134" width="90.8" height="20" rx="10"/><text class="il-warn il-tx" x="284.6" y="147" font-size="9.500" font-weight="600" text-anchor="middle">Action needed</text><rect class="il-line2" x="116" y="164" width="228" height="1"/><text class="il-t" x="116" y="186" font-size="11" font-weight="600">EUR</text><rect class="il-line" x="146" y="178" width="46" height="6" rx="3.0"/><rect class="il-oks" x="272.8" y="172" width="57.2" height="20" rx="10"/><text class="il-ok il-tx" x="301.4" y="185" font-size="9.500" font-weight="600" text-anchor="middle">Settled</text><rect class="il-line2" x="116" y="202" width="228" height="1"/><text class="il-t" x="116" y="224" font-size="11" font-weight="600">USD</text><rect class="il-line" x="146" y="216" width="46" height="6" rx="3.0"/><rect class="il-infs" x="261.6" y="210" width="68.4" height="20" rx="10"/><text class="il-inf il-tx" x="295.8" y="223" font-size="9.500" font-weight="600" text-anchor="middle">In review</text></svg>
-          <div class="body">
-            <div class="tags"><span class="k-badge k-badge--plain">Dashboard</span><span class="k-badge k-badge--plain">Design</span></div>
-            <h3>Merchant dashboard</h3>
-            <p>An internal-looking tool became a dashboard that adapts to each merchant.</p>
-            <span class="more">Read the case study <span class="k-arrow"></span></span>
-          </div>
-        </a>
         <a class="k-card work-card fan-card" href="#underwriting">
           <svg class="shot il" data-key="risk" viewBox="0 0 400 300" role="img" aria-label="Illustration of a merchant risk score with automated checks" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg4)"/><rect class="il-sh" x="42" y="48" width="316" height="220" rx="14"/><rect class="il-panel" x="40" y="40" width="320" height="220" rx="14"/><circle class="il-ring" cx="112" cy="124" r="38"/><circle class="il-ringv" cx="112" cy="124" r="38" stroke-dasharray="198 239" transform="rotate(-90 112 124)"/><text class="il-t" x="112" y="131" font-size="24" font-weight="700" text-anchor="middle">83</text><text class="il-m" x="112" y="144" font-size="6.500" font-weight="600" letter-spacing="1.2" text-anchor="middle">SCORE</text><rect class="il-bads" x="76" y="180" width="72" height="22" rx="11"/><text class="il-bad il-tx" x="112" y="195" font-size="10" font-weight="600" text-anchor="middle">High risk</text><rect class="il-line" x="184" y="70" width="96" height="6" rx="3.0"/><rect class="il-line2" x="184" y="86" width="126" height="6" rx="3.0"/><rect class="il-badf" x="184" y="86" width="122.22" height="6" rx="3.0"/><text class="il-bad il-tx" x="340" y="93" font-size="12" font-weight="700" text-anchor="end">97</text><rect class="il-line" x="184" y="116" width="70" height="6" rx="3.0"/><rect class="il-line2" x="184" y="132" width="126" height="6" rx="3.0"/><rect class="il-warnf" x="184" y="132" width="91.98" height="6" rx="3.0"/><text class="il-warn il-tx" x="340" y="139" font-size="12" font-weight="700" text-anchor="end">73</text><rect class="il-line" x="184" y="162" width="84" height="6" rx="3.0"/><rect class="il-line2" x="184" y="178" width="126" height="6" rx="3.0"/><rect class="il-ok" x="184" y="178" width="15.12" height="6" rx="3.0"/><text class="il-okt il-tx" x="340" y="185" font-size="12" font-weight="700" text-anchor="end">12</text><rect class="il-field" x="222" y="218" width="54" height="26" rx="8"/><text class="il-bad il-tx" x="249" y="235" font-size="10" font-weight="600" text-anchor="middle">Reject</text><rect class="il-field" x="282" y="218" width="58" height="26" rx="8"/><text class="il-okt il-tx" x="311" y="235" font-size="10" font-weight="600" text-anchor="middle">Approve</text></svg>
           <div class="body">
             <div class="tags"><span class="k-badge k-badge--plain">Risk</span><span class="k-badge k-badge--plain">AI</span><span class="k-badge k-badge--plain">Automation</span></div>
             <h3>AI-assisted risk underwriting</h3>
             <p>The manual risk check became an assisted review that is live in production.</p>
+            <span class="more">Read the case study <span class="k-arrow"></span></span>
+          </div>
+        </a>
+        <a class="k-card work-card fan-card" href="#payflow">
+          <svg class="shot il" data-key="payflow" viewBox="0 0 400 300" role="img" aria-label="Illustration of a checkout form with a pay button" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg1)"/><rect class="il-sh" x="36" y="120" width="54" height="26" rx="13"/><rect class="il-panel" x="34" y="112" width="58" height="26" rx="13"/><text class="il-t" x="63" y="129" font-size="11" font-weight="600" text-anchor="middle">USD</text><rect class="il-sh" x="28" y="164" width="54" height="26" rx="13"/><rect class="il-panel" x="26" y="156" width="58" height="26" rx="13"/><text class="il-t" x="55" y="173" font-size="11" font-weight="600" text-anchor="middle">EUR</text><rect class="il-sh" x="310" y="100" width="54" height="26" rx="13"/><rect class="il-panel" x="308" y="92" width="58" height="26" rx="13"/><text class="il-t" x="337" y="109" font-size="11" font-weight="600" text-anchor="middle">GBP</text><rect class="il-sh" x="304" y="194" width="68" height="26" rx="13"/><rect class="il-panel" x="302" y="186" width="72" height="26" rx="13"/><circle class="il-ok" cx="317" cy="199" r="4"/><text class="il-t" x="327" y="203" font-size="11" font-weight="600">Paid</text><rect class="il-sh" x="112" y="38" width="176" height="240" rx="14"/><rect class="il-panel" x="110" y="30" width="180" height="240" rx="14"/><rect class="il-soft" x="126" y="46" width="22" height="22" rx="6"/><rect class="il-line" x="156" y="50" width="70" height="6" rx="3.0"/><rect class="il-line2" x="156" y="61" width="44" height="5" rx="2.5"/><rect class="il-line" x="110" y="80" width="180" height="3"/><rect class="il-acc" x="110" y="80" width="112" height="3"/><rect class="il-line" x="126" y="98" width="56" height="6" rx="3.0"/><rect class="il-field" x="126" y="112" width="148" height="34" rx="8"/><text class="il-t" x="137" y="133" font-size="11" letter-spacing=".5">•••• •••• 4242</text><rect class="il-info" x="246" y="123" width="20" height="13" rx="3"/><rect class="il-field" x="126" y="154" width="70" height="30" rx="8"/><rect class="il-line2" x="136" y="166" width="34" height="5" rx="2.5"/><rect class="il-field il-focus" x="204" y="154" width="70" height="30" rx="8"/><text class="il-t" x="214" y="174" font-size="12">•••</text><circle class="il-line" cx="131" cy="202" r="4.5"/><rect class="il-line2" x="142" y="199" width="104" height="5" rx="2.5"/><rect class="il-acc" x="126" y="218" width="148" height="36" rx="9"/><text class="il-on" x="200" y="241" font-size="13" font-weight="600" text-anchor="middle">Pay $189.00</text></svg>
+          <div class="body">
+            <div class="tags"><span class="k-badge k-badge--plain">Checkout</span><span class="k-badge k-badge--plain">UX</span><span class="k-badge k-badge--plain">Analytics</span></div>
+            <h3>International checkout</h3>
+            <p>I owned the UX of the page where international customers actually pay.</p>
+            <span class="more">Read the case study <span class="k-arrow"></span></span>
+          </div>
+        </a>
+        <a class="k-card work-card fan-card" href="#dashboard">
+          <svg class="shot il" data-key="dash" viewBox="0 0 400 300" role="img" aria-label="Illustration of a merchant dashboard listing payments with their status" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ilg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent-soft)"/><stop offset="1" style="stop-color:var(--k-info-soft)"/></linearGradient></defs><rect class="il-ground" width="400" height="300" fill="url(#ilg3)"/><rect class="il-sh" x="42" y="48" width="316" height="220" rx="14"/><rect class="il-panel" x="40" y="40" width="320" height="220" rx="14"/><path class="il-side" d="M54 40H100V260H54a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z"/><rect class="il-acc" x="50" y="62" width="40" height="12" rx="4"/><rect class="il-sideline" x="52" y="84" width="34" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="100" width="28" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="116" width="36" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="132" width="24" height="5" rx="2.500"/><rect class="il-sideline" x="52" y="148" width="30" height="5" rx="2.500"/><rect class="il-line" x="116" y="58" width="96" height="8" rx="4.0"/><rect class="il-line2" x="116" y="72" width="60" height="5" rx="2.5"/><rect class="il-line2" x="116" y="88" width="228" height="1"/><text class="il-t" x="116" y="110" font-size="11" font-weight="600">GBP</text><rect class="il-line" x="146" y="102" width="46" height="6" rx="3.0"/><rect class="il-oks" x="272.8" y="96" width="57.2" height="20" rx="10"/><text class="il-ok il-tx" x="301.4" y="109" font-size="9.500" font-weight="600" text-anchor="middle">Settled</text><rect class="il-line2" x="116" y="126" width="228" height="1"/><text class="il-t" x="116" y="148" font-size="11" font-weight="600">USD</text><rect class="il-line" x="146" y="140" width="46" height="6" rx="3.0"/><rect class="il-warns" x="239.2" y="134" width="90.8" height="20" rx="10"/><text class="il-warn il-tx" x="284.6" y="147" font-size="9.500" font-weight="600" text-anchor="middle">Action needed</text><rect class="il-line2" x="116" y="164" width="228" height="1"/><text class="il-t" x="116" y="186" font-size="11" font-weight="600">EUR</text><rect class="il-line" x="146" y="178" width="46" height="6" rx="3.0"/><rect class="il-oks" x="272.8" y="172" width="57.2" height="20" rx="10"/><text class="il-ok il-tx" x="301.4" y="185" font-size="9.500" font-weight="600" text-anchor="middle">Settled</text><rect class="il-line2" x="116" y="202" width="228" height="1"/><text class="il-t" x="116" y="224" font-size="11" font-weight="600">USD</text><rect class="il-line" x="146" y="216" width="46" height="6" rx="3.0"/><rect class="il-infs" x="261.6" y="210" width="68.4" height="20" rx="10"/><text class="il-inf il-tx" x="295.8" y="223" font-size="9.500" font-weight="600" text-anchor="middle">In review</text></svg>
+          <div class="body">
+            <div class="tags"><span class="k-badge k-badge--plain">Dashboard</span><span class="k-badge k-badge--plain">Design</span></div>
+            <h3>Merchant dashboard</h3>
+            <p>An internal-looking tool became a dashboard that adapts to each merchant.</p>
             <span class="more">Read the case study <span class="k-arrow"></span></span>
           </div>
         </a>
@@ -1094,6 +1120,32 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
           <p>A daily industry brief, a quiz that drills how companies make money, and a dashboard that tracks it all. Built with Claude.</p>
           <span class="more">See how it works <span class="k-arrow"></span></span>
         </a>
+      </div>
+    </div>
+  </div>
+  <div class="band reasons-band">
+    <div class="wrap">
+      <div class="reasons" id="reasons">
+        <div class="reasons-head">
+          <span class="k-eyebrow">Still deciding?</span>
+          <h2>Need more reasons? Here are nine.</h2>
+        </div>
+        <div class="reasons-body">
+          <div class="reasons-wheel">
+            <svg class="reasons-ring" viewBox="0 0 200 120" aria-hidden="true"><path d="M100 10C150 6 192 30 190 62c-2 34-48 52-96 50C48 110 8 92 10 58 12 28 52 12 108 12"/></svg>
+            <div class="reasons-track" role="tablist" aria-label="Reasons"></div>
+          </div>
+          <div class="reasons-card" aria-live="polite">
+            <h3></h3>
+            <p></p>
+            <a class="reasons-link" href="#"></a>
+          </div>
+        </div>
+        <div class="reasons-ctl">
+          <button class="k-btn k-btn--secondary k-btn--sm" type="button" data-reason="prev" aria-label="Previous reason">←</button>
+          <button class="k-btn k-btn--secondary k-btn--sm" type="button" data-reason="next" aria-label="Next reason">→</button>
+          <button class="k-btn k-btn--ghost k-btn--sm" type="button" data-reason="shuffle">Shuffle</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1232,10 +1284,10 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
       <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>One merchant’s journey, left to right</p>
       <div class="journey-row">
         <div class="journey-step"><span class="journey-n">1</span><span class="k-eyebrow">Website</span><b>Finds PayGlocal</b><span class="journey-what">payglocal.in</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
-        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n">2</span><span class="k-eyebrow">Case study 2</span><b>Signs up</b><span class="journey-what">Login and onboarding</span><span class="journey-line">One login, then a self-serve flow for their business type.</span></button>
-        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n">3</span><span class="k-eyebrow">Case study 4</span><b>Gets approved</b><span class="journey-what">Risk underwriting</span><span class="journey-line">Automated checks score the business before it goes live.</span></button>
-        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n">4</span><span class="k-eyebrow">Case study 1</span><b>Gets paid</b><span class="journey-what">International checkout</span><span class="journey-line">Their customers abroad pay on the hosted checkout.</span></button>
-        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n">5</span><span class="k-eyebrow">Case study 3</span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span><span class="journey-line">They follow each payment through to settlement.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n">2</span><span class="k-eyebrow">Case study 1</span><b>Signs up</b><span class="journey-what">Login and onboarding</span><span class="journey-line">One login, then a self-serve flow for their business type.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n">3</span><span class="k-eyebrow">Case study 2</span><b>Gets approved</b><span class="journey-what">Risk underwriting</span><span class="journey-line">Automated checks score the business before it goes live.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n">4</span><span class="k-eyebrow">Case study 3</span><b>Gets paid</b><span class="journey-what">International checkout</span><span class="journey-line">Their customers abroad pay on the hosted checkout.</span></button>
+        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n">5</span><span class="k-eyebrow">Case study 4</span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span><span class="journey-line">They follow each payment through to settlement.</span></button>
       </div>
       <div class="journey-row journey-row--side">
         <div class="journey-side" style="grid-column:4"><b>Clickstream analytics</b><span>Shows where their customers get stuck.</span></div>
@@ -1245,6 +1297,62 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
   </div>
 
   <div class="wrap">
+    <article class="case" id="onboarding">
+      <div class="case-copy">
+        <span class="k-eyebrow">Engineering Manager · 2025</span>
+        <h2>Unified login and self-serve onboarding</h2>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>Signing up a merchant took about two weeks of forms and email.</dd></div>
+          <div><dt>I did</dt><dd>Designed one login, then a self-serve flow with a journey for each business type.</dd></div>
+          <div><dt>Result</dt><dd>Active accounts in as little as 15 minutes, and fewer support tickets.</dd></div>
+        </dl>
+        <h3>First, one login</h3>
+        <p>One entry point that adapts to where the visitor came from and whether they are new or returning. Password, email OTP and Google or Meta sign-in, with the edge cases designed out: locked accounts, expired passwords, more than one username. New visitors go into onboarding, merchants go to their dashboard.</p>
+        <h3>The problem</h3>
+        <p>Signing up a merchant took about two weeks. Sales and operations staff filled in forms on the merchant’s behalf and chased documents over email, and none of it was recorded in a way a regulator could audit.</p>
+        <h3>What I did</h3>
+        <ul>
+          <li>Rebuilt onboarding as a structured self-serve flow with a separate journey for each business type: <strong>freelancer, sole proprietor, private limited company and LLP</strong>. Sales-assisted onboarding ran inside the same flow, so assisted cases followed the same steps.</li>
+          <li>Made every UI and UX call. The compliance team set the requirements and the CTO approved the direction.</li>
+          <li>Launched in phases, starting with brand-new multi-currency account merchants, the lowest-risk group, before moving existing merchants over.</li>
+        </ul>
+        <h3>What changed</h3>
+        <p>Multi-currency account merchants could go from sign-up to an active account in <strong>as little as 15 minutes</strong>, because they could get access before video KYC. Support tickets and turnaround time dropped, and the multi-currency accounts business started growing again.</p>
+      </div>
+      <div class="case-art">
+        <div class="shot-grid shot-grid--2">
+          <button class="shot-cell" type="button" data-full="shots/login.jpg" data-title="Unified login: one entry point with password, OTP, Google or Meta."><img src="shots/login.jpg" alt="Unified login: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/onb.jpg" data-title="Self-serve onboarding for multi-currency accounts, with progress across every step."><img src="shots/onb.jpg" alt="Self-serve onboarding for multi-currency accounts, with progress across every step." width="1800" height="1000" loading="lazy"></button>
+        </div>
+        <div class="case-stats"><div class="stat"><b>15 min</b><span>best-case sign-up, down from ~2 weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>ways to sign in</span></div></div>
+      </div>
+    </article>
+
+    <article class="case" id="underwriting">
+      <div class="case-copy">
+        <span class="k-eyebrow">Engineering Manager · 2025</span>
+        <h2>AI-assisted risk underwriting</h2>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>After onboarding went self-serve, manual risk review was the slowest step.</dd></div>
+          <div><dt>I did</dt><dd>Wrote requirements and owned the UX for an AI-assisted underwriting platform.</dd></div>
+          <div><dt>Result</dt><dd>Live in production for automated onboarding.</dd></div>
+        </dl>
+        <p>Once onboarding was self-serve, the slowest step was a person reviewing each merchant’s risk by hand. To finish automating onboarding, that review had to be automated too.</p>
+        <ul>
+          <li>Worked on the requirements and owned the UX end to end. The backend lead owned the APIs and data; I managed the UI developer building it.</li>
+          <li>Designed a merchant risk score with configurable parameter weights, automated checks (website security, policy pages, social presence, line of business and merchant category), a case checklist, and approve or reject workflows with reasons.</li>
+        </ul>
+        <p>It went live and is used in production for automated onboarding.</p>
+      </div>
+      <div class="case-art">
+        <div class="shot-grid shot-grid--2">
+          <button class="shot-cell" type="button" data-full="shots/risk.jpg" data-title="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/risk-reject.jpg" data-title="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></button>
+        </div>
+        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>1</b><span>risk score with adjustable weights</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
+      </div>
+    </article>
+
     <article class="case" id="payflow">
       <div class="case-copy">
         <span class="k-eyebrow">Senior Software Developer · 2022–2025</span>
@@ -1288,37 +1396,6 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
       </div>
     </article>
 
-    <article class="case" id="onboarding">
-      <div class="case-copy">
-        <span class="k-eyebrow">Engineering Manager · 2025</span>
-        <h2>Unified login and self-serve onboarding</h2>
-        <dl class="tldr">
-          <div><dt>Problem</dt><dd>Signing up a merchant took about two weeks of forms and email.</dd></div>
-          <div><dt>I did</dt><dd>Designed one login, then a self-serve flow with a journey for each business type.</dd></div>
-          <div><dt>Result</dt><dd>Active accounts in as little as 15 minutes, and fewer support tickets.</dd></div>
-        </dl>
-        <h3>First, one login</h3>
-        <p>One entry point that adapts to where the visitor came from and whether they are new or returning. Password, email OTP and Google or Meta sign-in, with the edge cases designed out: locked accounts, expired passwords, more than one username. New visitors go into onboarding, merchants go to their dashboard.</p>
-        <h3>The problem</h3>
-        <p>Signing up a merchant took about two weeks. Sales and operations staff filled in forms on the merchant’s behalf and chased documents over email, and none of it was recorded in a way a regulator could audit.</p>
-        <h3>What I did</h3>
-        <ul>
-          <li>Rebuilt onboarding as a structured self-serve flow with a separate journey for each business type: <strong>freelancer, sole proprietor, private limited company and LLP</strong>. Sales-assisted onboarding ran inside the same flow, so assisted cases followed the same steps.</li>
-          <li>Made every UI and UX call. The compliance team set the requirements and the CTO approved the direction.</li>
-          <li>Launched in phases, starting with brand-new multi-currency account merchants, the lowest-risk group, before moving existing merchants over.</li>
-        </ul>
-        <h3>What changed</h3>
-        <p>Multi-currency account merchants could go from sign-up to an active account in <strong>as little as 15 minutes</strong>, because they could get access before video KYC. Support tickets and turnaround time dropped, and the multi-currency accounts business started growing again.</p>
-      </div>
-      <div class="case-art">
-        <div class="shot-grid shot-grid--2">
-          <button class="shot-cell" type="button" data-full="shots/login.jpg" data-title="Unified login: one entry point with password, OTP, Google or Meta."><img src="shots/login.jpg" alt="Unified login: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></button>
-          <button class="shot-cell" type="button" data-full="shots/onb.jpg" data-title="Self-serve onboarding for multi-currency accounts, with progress across every step."><img src="shots/onb.jpg" alt="Self-serve onboarding for multi-currency accounts, with progress across every step." width="1800" height="1000" loading="lazy"></button>
-        </div>
-        <div class="case-stats"><div class="stat"><b>15 min</b><span>best-case sign-up, down from ~2 weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>ways to sign in</span></div></div>
-      </div>
-    </article>
-
     <article class="case" id="dashboard">
       <div class="case-copy">
         <span class="k-eyebrow">Engineering Manager · 2025</span>
@@ -1342,31 +1419,6 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
           <button class="shot-cell" type="button" data-full="shots/dash-txn.jpg" data-title="Transaction details open in a side panel: customer, payment method, settlement and documents in one place."><img src="shots/dash-txn.jpg" alt="Transaction details open in a side panel: customer, payment method, settlement and documents in one place." width="1800" height="1000" loading="lazy"></button>
         </div>
         <div class="case-stats"><div class="stat"><b>5</b><span>stages on every payment’s timeline</span></div><div class="stat"><b>2</b><span>merchant types the dashboard adapts to</span></div><div class="stat"><b>1</b><span>organization ID across product lines</span></div></div>
-      </div>
-    </article>
-
-    <article class="case" id="underwriting">
-      <div class="case-copy">
-        <span class="k-eyebrow">Engineering Manager · 2025</span>
-        <h2>AI-assisted risk underwriting</h2>
-        <dl class="tldr">
-          <div><dt>Problem</dt><dd>After onboarding went self-serve, manual risk review was the slowest step.</dd></div>
-          <div><dt>I did</dt><dd>Wrote requirements and owned the UX for an AI-assisted underwriting platform.</dd></div>
-          <div><dt>Result</dt><dd>Live in production for automated onboarding.</dd></div>
-        </dl>
-        <p>Once onboarding was self-serve, the slowest step was a person reviewing each merchant’s risk by hand. To finish automating onboarding, that review had to be automated too.</p>
-        <ul>
-          <li>Worked on the requirements and owned the UX end to end. The backend lead owned the APIs and data; I managed the UI developer building it.</li>
-          <li>Designed a merchant risk score with configurable parameter weights, automated checks (website security, policy pages, social presence, line of business and merchant category), a case checklist, and approve or reject workflows with reasons.</li>
-        </ul>
-        <p>It went live and is used in production for automated onboarding.</p>
-      </div>
-      <div class="case-art">
-        <div class="shot-grid shot-grid--2">
-          <button class="shot-cell" type="button" data-full="shots/risk.jpg" data-title="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></button>
-          <button class="shot-cell" type="button" data-full="shots/risk-reject.jpg" data-title="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></button>
-        </div>
-        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>1</b><span>risk score with adjustable weights</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
       </div>
     </article>
   </div>
@@ -2103,6 +2155,52 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
     });
   });
 
+  /* Nine reasons */
+  (function () {
+    var root = document.getElementById('reasons'); if (!root) return;
+    var R = [
+      ['Two weeks became fifteen minutes.', 'I rebuilt merchant onboarding into a self-serve flow. Best case, an account is live in a quarter of an hour.', 'Read the case study', '#work'],
+      ['I follow the bottleneck.', 'When onboarding got fast, manual risk review became the slow step. So that became the next product, and I wrote its requirements.', 'See risk underwriting', '#work'],
+      ['I notice the field you skipped.', 'I built click logging that shows where a customer gets stuck, without reading a single character they type.', 'See the checkout work', '#work'],
+      ['I can read the code.', 'Four years as an engineer before this. Estimates don’t scare me, and neither does the pull request.', 'See my resume', '#resume'],
+      ['I speak compliance.', 'Every onboarding screen I designed had a regulator’s rule behind it. I can explain the rule and still keep the screen simple.', '', ''],
+      ['I show before I build.', 'Every request got a mock-up before a line of code, so the argument was about a real screen and not an opinion.', '', ''],
+      ['I make my own tools.', 'Kite UI, the design system this site runs on, is mine: 22 components, light and dark, on GitHub.', 'Open Kite UI', '#kite'],
+      ['I know who actually pays.', 'I built a quiz on how companies make money, to practise for interviews. It is harder than it looks.', 'Try the quiz', 'https://sanjanapalisetti.github.io/quiz/'],
+      ['I sweat the small stuff. Literally.', 'I sculpt clay charms the size of a fingernail. Attention to detail is a habit, not a phase.', 'See the charms', '#about']
+    ];
+    var track = root.querySelector('.reasons-track'), wheel = root.querySelector('.reasons-wheel'), ring = root.querySelector('.reasons-ring'), card = root.querySelector('.reasons-card');
+    var h = card.querySelector('h3'), para = card.querySelector('p'), link = card.querySelector('a'), cur = -1;
+    R.forEach(function (r, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+      b.innerHTML = '<small>No.</small>' + (i < 9 ? '0' : '') + (i + 1); b.setAttribute('aria-label', 'Reason ' + (i + 1));
+      b.addEventListener('click', function () { show(i); }); track.appendChild(b);
+    });
+    var btns = track.querySelectorAll('button');
+    function show(i) {
+      i = (i + R.length) % R.length; if (i === cur) return; cur = i;
+      var row = btns[0].offsetHeight || 84;
+      track.style.transform = 'translateY(' + (wheel.clientHeight / 2 - row / 2 - i * row) + 'px)';
+      btns.forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      h.textContent = R[i][0]; para.textContent = R[i][1]; link.textContent = R[i][2];
+      if (R[i][3]) { link.href = R[i][3]; if (R[i][3].charAt(0) === '#') { link.removeAttribute('target'); } else { link.target = '_blank'; link.rel = 'noopener'; } }
+      card.classList.remove('swap'); ring.classList.remove('draw'); void card.offsetWidth; card.classList.add('swap'); ring.classList.add('draw');
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-reason]'); if (!b) return;
+      if (b.dataset.reason === 'prev') show(cur - 1);
+      else if (b.dataset.reason === 'next') show(cur + 1);
+      else { var n; do { n = Math.floor(Math.random() * R.length); } while (n === cur); show(n); }
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); btns[cur].focus(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); btns[cur].focus(); }
+    });
+    window.addEventListener('resize', function () { var i = cur; cur = -1; show(i); });
+    show(0);
+    window.__reasonsRelayout = function () { var i = cur; cur = -1; show(i); };
+  })();
+
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function () { var el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   });
@@ -2454,7 +2552,7 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
     else window.scrollTo(0, 0);
     var shown = document.querySelector('[data-view="' + view + '"]');
     if (shown && !target) riseIn(shown);
-    requestAnimationFrame(function () { if (view === 'home') { fanMode(); fanDrawn = -1; } fanPaint(); armReveal(); fadeGrounds(); });
+    requestAnimationFrame(function () { if (view === 'home') { fanMode(); fanDrawn = -1; if (window.__reasonsRelayout) window.__reasonsRelayout(); } fanPaint(); armReveal(); fadeGrounds(); });
   }
   window.addEventListener('hashchange', route);
   route();
