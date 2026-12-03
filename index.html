@@ -1359,17 +1359,17 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
         <h2>International checkout</h2>
         <dl class="tldr">
           <div><dt>Problem</dt><dd>A checkout fails quietly. The customer leaves, and all anyone sees is an abandoned page.</dd></div>
-          <div><dt>I did</dt><dd>Designed the screens customers see when a payment goes wrong, and built logging that shows where they get stuck.</dd></div>
+          <div><dt>I did</dt><dd>Designed the screens customers see when a payment goes wrong, and owned the logging that shows where they get stuck.</dd></div>
           <div><dt>Result</dt><dd>Failures a customer can recover from, and drop-offs a team can finally see.</dd></div>
         </dl>
-        <h3>Who uses it</h3>
+        <h3>Who’s on this page?</h3>
         <p><strong>Two people depend on this page, and neither can see the other.</strong> The payer is abroad, entering card details on a page they have never seen. The merchant is in India, waiting on a payment they cannot see into.</p>
-        <h3>The insight</h3>
+        <h3>The insight: payments fail quietly</h3>
         <p><strong>Payments are won or lost on the screens nobody plans for.</strong> A wrong CVV, a declined card, a bank that times out. These moments are rare and always a surprise, and a confusing one turns a recoverable payment into a lost one.</p>
-        <h3>What I designed: recovery screens</h3>
+        <h3>What I designed: screens for when things go wrong</h3>
         <p><strong>I owned the UX of every failure and in-between screen.</strong> Each followed one brief: say what happened in a plain sentence, use an icon that informs without alarming, and put the next step where the thumb already is.</p>
-        <h3>What I built: click logging</h3>
-        <p><strong>I built logging that shows what a customer is doing on the page without reading what they type.</strong> It reports each field’s state, counts characters, and masks everything before it leaves the browser.</p>
+        <h3>What I owned: Synapse, our click logging</h3>
+        <p><strong>I owned Synapse, which shows what a customer is doing on the page without reading what they type.</strong> I designed it and built the browser side; a backend engineer handled the APIs and storage. It reports each field’s state, counts characters, and masks everything before it leaves the browser. I wrote about it in <a href="https://payglocal.in/blog/click-click-goose" target="_blank" rel="noopener">Click, Click, Goose!</a></p>
         <div class="flow" aria-label="How a click becomes help for the customer">
           <div class="flow-node"><span class="k-eyebrow">1 · Customer’s browser</span><b>Every field reports its state</b><span>Focused, typing, verified, error, untouched.</span></div>
           <span class="flow-arrow" aria-hidden="true"></span>
@@ -1381,7 +1381,7 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
           </div>
         </div>
         <p>Merchants could see where a customer was stuck and guide them. Our team could filter to the step where people left, and it became a routine part of debugging.</p>
-        <h3>How I handled business requests</h3>
+        <h3>How I handled “can the screen also do this?”</h3>
         <p><strong>I mocked up every request before any code was written.</strong> New payment methods, currencies to promote, large merchants’ custom flows: a real screen on the table let us ship some, reshape some and say no to others.</p>
         <h3>What I’d do next</h3>
         <p><strong>Let the checkout help the customer itself.</strong> The logging still needed a merchant to step in. I would use AI to guide the customer at the moment they stall.</p>
@@ -2161,7 +2161,7 @@ section[data-view="home"] .section-head { margin-bottom: 48px; }
     var R = [
       ['Two weeks became fifteen minutes.', 'I rebuilt merchant onboarding into a self-serve flow. Best case, an account is live in a quarter of an hour.', 'Read the case study', '#work'],
       ['I follow the bottleneck.', 'When onboarding got fast, manual risk review became the slow step. So that became the next product, and I wrote its requirements.', 'See risk underwriting', '#work'],
-      ['I notice the field you skipped.', 'I built click logging that shows where a customer gets stuck, without reading a single character they type.', 'See the checkout work', '#work'],
+      ['I notice the field you skipped.', 'I owned the click logging that shows where a customer gets stuck, without reading a single character they type.', 'See the checkout work', '#work'],
       ['I can read the code.', 'Four years as an engineer before this. Estimates don’t scare me, and neither does the pull request.', 'See my resume', '#resume'],
       ['I speak compliance.', 'Every onboarding screen I designed had a regulator’s rule behind it. I can explain the rule and still keep the screen simple.', '', ''],
       ['I show before I build.', 'Every request got a mock-up before a line of code, so the argument was about a real screen and not an opinion.', '', ''],
