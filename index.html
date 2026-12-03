@@ -822,6 +822,14 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
 /* Habit icons */
 .p-icon { width: 40px; height: 40px; display: block; margin-bottom: 4px; }
+/* How I work: doodle icons in the sketchbook's hand, drawn as the row scrolls in and again on hover */
+.p-doodle { width: 60px; height: 60px; display: block; overflow: visible; margin-bottom: 6px; filter: url(#skWobble); }
+.p-doodle path { fill: none; stroke: var(--k-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--k-smooth); transition-delay: calc(.35s + var(--i) * .22s); }
+.principle.pre .p-doodle path { stroke-dashoffset: 1; transition: none; }
+.principle:hover .p-doodle path { animation: sk-draw .6s var(--k-smooth) both; animation-delay: calc(var(--i) * .18s); }
+.principle:nth-child(2):hover .p-doodle { transform: translate(6px, -6px) rotate(-4deg); }
+.p-doodle { transition: transform .4s var(--k-smooth); }
+@media (prefers-reduced-motion: reduce) { .p-doodle path { transition: none; } .principle:hover .p-doodle path { animation: none; } .principle:nth-child(2):hover .p-doodle { transform: none; } }
 
 /* Docs prose */
 .doc-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--k-muted); max-width: 64ch; }
@@ -1044,7 +1052,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       <div class="hero-copy" id="heroCopy">
         <p class="hero-name"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti <span>Product · Payments · UX</span></p>
         <h1>I do the thinking so your customers <em>don’t have to.</em></h1>
-        <p class="lede">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. I notice the small details customers feel but never mention. That’s how you build products people love, and keep.</p>
+        <p class="lede">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. I notice the small details customers feel but never mention. Help me help you build products that are loved &amp; last.</p>
         <div class="cta-row">
           <a class="k-btn k-btn--primary" href="#work">See my work <span class="k-arrow"></span></a>
           <a class="k-btn k-btn--secondary" href="mailto:sanjana.palisetti.pm@gmail.com" data-copy="sanjana.palisetti.pm@gmail.com" data-done="Email copied">Reach out</a>
@@ -1101,23 +1109,23 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="wrap">
       <div class="section-head">
         <span class="k-eyebrow">How I work</span>
-        <h2>Habits I picked up shipping payments.</h2>
+        <h2>Three habits I can’t switch off.</h2>
       </div>
       <div class="principles">
         <div class="principle">
-          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent)"/><stop offset="1" style="stop-color:var(--k-accent-2)"/></linearGradient></defs><path fill="url(#pg1)" fill-rule="evenodd" d="M2 20C8 9.5 14.5 6 20 6s12 3.5 18 14c-6 10.5-12.500 14-18 14S8 30.500 2 20Zm18 8a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><circle fill="url(#pg1)" cx="20" cy="20" r="4.2"/></svg>
-          <h3><em>Find</em> the step where people give up.</h3>
-          <p>I start with where users stall, not with the feature list. On the checkout, that meant building a clickstream log that showed the exact screen customers abandoned.</p>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M50 16a34 34 0 1 0 .1 0"/><path pathLength="1" style="--i:1" d="M75 76l30 30"/><path pathLength="1" style="--i:2" d="M34 44c4-8 12-12 20-12"/></svg>
+          <h3><em>Find</em> where people give up.</h3>
+          <p>I start with the step where people stall, not the feature list. On the checkout, I owned the click logging that showed which screen customers left on.</p>
         </div>
         <div class="principle">
-          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent)"/><stop offset="1" style="stop-color:var(--k-accent-2)"/></linearGradient></defs><path fill="url(#pg2)" d="M36.500 4.300a1.500 1.500 0 0 0-1.900-.800L4.100 16.200a1.500 1.500 0 0 0-.100 2.700l10.300 5 3 10.600a1.500 1.500 0 0 0 2.600.600l5.300-6 7 3.400a1.500 1.500 0 0 0 2.100-1L36.600 5.200a1.500 1.500 0 0 0-.100-.900ZM16.600 23.200l12.900-11.500-9.700 13.600-.900 5.100-2.300-7.200Z"/></svg>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M10 56l100-42-36 92-18-36z"/><path pathLength="1" style="--i:1" d="M56 70l54-56"/><path pathLength="1" style="--i:2" d="M56 70v28l13-15"/></svg>
           <h3><em>Ship</em> to the safest group first.</h3>
-          <p>The new onboarding went to brand-new multi-currency merchants before anyone with an existing account. Less to break, faster to learn.</p>
+          <p>New onboarding went to brand-new merchants before anyone with an existing account. Less to break, more to learn.</p>
         </div>
         <div class="principle">
-          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k-accent)"/><stop offset="1" style="stop-color:var(--k-accent-2)"/></linearGradient></defs><g fill="url(#pg3)"><path opacity=".35" d="M3 8h7l8 12-8 12H3l8-12L3 8Z"/><path opacity=".65" d="M13 8h7l8 12-8 12h-7l8-12-8-12Z"/><path d="M23 8h7l8 12-8 12h-7l8-12-8-12Z"/></g></svg>
-          <h3><em>Follow</em> the bottleneck when it moves.</h3>
-          <p>Once onboarding was self-serve, manual risk review became the slowest step. So that became the next product.</p>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M16 20h88v58H58L36 100V78H16z"/><path pathLength="1" style="--i:1" d="M48 42c2-13 27-11 25 4-1 8-13 8-13 18"/><path pathLength="1" style="--i:2" d="M60 72h.1"/></svg>
+          <h3><em>Ask</em> what the rule protects.</h3>
+          <p>Compliance sets the rule. I find out what it’s guarding, then design the simplest screen that still respects it.</p>
         </div>
       </div>
     </div>
@@ -2182,16 +2190,16 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   (function () {
     var root = document.getElementById('reasons'); if (!root) return;
     var R = [
-      ['I build products people love, and keep.', 'I notice the small things customers feel but never mention, and fix them before they turn into reasons to leave.', 'See my work', '#work',
-        ['M60 100C30 78 14 60 14 42c0-14 10-24 23-24 10 0 18 6 23 15 5-9 13-15 23-15 13 0 23 10 23 24 0 18-16 36-46 58z', 'M40 50c2-6 8-9 13-8']],
-      ['I sweat the small stuff. Literally.', 'From clay charms the size of a fingernail to the error screen nobody else opens. Attention to detail is a hobby, not a task.', 'See the charms', '#clay',
-        ['M60 18a6 6 0 1 0 .1 0', 'M60 30v8M46 34l14 6 14-6', 'M60 40c22-10 38 8 30 28-6 17-20 30-30 36-10-6-24-19-30-36-8-20 8-38 30-28z', 'M48 62h.1M72 62h.1M60 74h.1M52 86h.1M68 86h.1']],
+      ['I’m new to the title, not to the work.', 'Zero years with “product manager” on my badge. Three years of doing it anyway: requirements, UX, client calls and delivery.', 'See my work', '#work',
+        ['M18 32h84v60H18z', 'M18 50h84', 'M34 68h52M34 80h30', 'M50 32v-10h20v10', 'M92 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z']],
       ['I find the balance.', 'I can empathise with a user and push for their experience while still holding to what the business needs. On AI risk underwriting I championed the UX and the feature requirements.', 'See risk underwriting', '#underwriting',
         ['M60 18v78', 'M38 98h44', 'M22 34c24-8 52-8 76 0', 'M22 34L10 64h24z', 'M98 34L86 64h24z']],
-      ['I notice the field you skipped.', 'I owned the click logging that shows where a customer gets stuck, without reading a single character they type.', 'See the checkout work', '#payflow',
-        ['M16 26h88v18H16z', 'M26 35h.1M36 35h.1M46 35h.1M56 35h.1', 'M16 54h60v18H16z', 'M84 80a13 13 0 1 0 .1 0', 'M94 100l12 12']],
+      ['I sweat the small stuff. Literally.', 'From clay charms the size of a fingernail to the odd 2.5 second delay on an important page. Attention to detail is a hobby, not a task.', 'See the charms', '#clay',
+        ['M60 18a6 6 0 1 0 .1 0', 'M60 30v8M46 34l14 6 14-6', 'M60 40c22-10 38 8 30 28-6 17-20 30-30 36-10-6-24-19-30-36-8-20 8-38 30-28z', 'M48 62h.1M72 62h.1M60 74h.1M52 86h.1M68 86h.1']],
       ['I show before I build.', 'Every request got a mock-up before a line of code, so the argument was about a real screen and not an opinion.', '', '',
         ['M14 22h78v62H14z', 'M14 38h78', 'M26 52h32M26 64h46M26 74h20', 'M84 92l22 16M106 108l-8 2 2-8']],
+      ['I notice the field you skipped.', 'I owned the click logging that shows where a customer gets stuck, without reading a single character they type.', 'See the checkout work', '#payflow',
+        ['M16 26h88v18H16z', 'M26 35h.1M36 35h.1M46 35h.1M56 35h.1', 'M16 54h60v18H16z', 'M84 80a13 13 0 1 0 .1 0', 'M94 100l12 12']],
       ['I turned an email chain into a product.', 'Merchant sign-up was staff filling in forms and chasing documents over email. I rebuilt it as a self-serve flow, with a journey for each business type.', 'Read the case study', '#onboarding',
         ['M6 42h44v32H6z', 'M6 42l22 18 22-18', 'M58 58h14M67 52l6 6-6 6', 'M80 32h32v52H80z', 'M88 46h16M88 56h16', 'M88 70l5 5 10-11']],
       ['I speak engineer.', 'I can envision like a product manager and execute like an engineer. I spent four years writing the code first.', 'See my resume', '#resume',
