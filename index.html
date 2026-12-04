@@ -2695,12 +2695,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       setTimeout(function () { el.classList.remove('is-in'); setTimeout(function () { el.remove(); }, 700); }, 6200);
       /* an old game-console jingle: square waves, kept low and quiet, a short climb that eases in, one held note with a wobble */
       try { var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), t0 = ac.currentTime + .06; if (ac.state === 'suspended') ac.resume();
-        var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300; lp.connect(ac.destination);
+        var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1000; lp.connect(ac.destination);
         var note = function (f, at, len, vol, type, wob) { var o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t0 + at);
           if (wob) { var l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = 7; lg.gain.value = f * .012; l.connect(lg); lg.connect(o.frequency); l.start(t0 + at + .12); l.stop(t0 + at + len); }
           g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + .018); g.gain.setValueAtTime(vol, t0 + at + len * .6); g.gain.linearRampToValueAtTime(0, t0 + at + len); o.connect(g); g.connect(lp); o.start(t0 + at); o.stop(t0 + at + len + .02); };
-        [196, 261.63, 329.63, 392].forEach(function (f, i) { note(f, i * .095, .09, .016 + i * .003); });   /* starts quietly and grows, so it never jumps out */
-        note(523.25, .38, .6, .026, 'square', true); note(261.63, .38, .6, .022, 'triangle'); note(130.81, .38, .35, .03, 'triangle');
+        [196, 261.63, 329.63, 392].forEach(function (f, i) { note(f, i * .095, .09, .007 + i * .0015); });   /* starts quietly and grows, so it never jumps out */
+        note(523.25, .38, .6, .011, 'square', true); note(261.63, .38, .6, .012, 'triangle'); note(130.81, .38, .35, .014, 'triangle');
         setTimeout(function () { ac.close(); }, 2200); } catch (e) {}
     }
     /* for testing: typing the word "kites" anywhere on the page forgets the award, so it can be earned again */
