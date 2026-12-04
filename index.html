@@ -390,8 +390,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a { color: var(--k-accent-ink); }
 :root {
   /* bright companions to the accent, the same ones the hero is painted with */
-  --v-violet: var(--k-accent); --v-coral: var(--k-accent-2); --v-sky: var(--k-info); --v-lilac: var(--k-accent-soft);
-  --v-violet: hsl(from var(--k-accent) h 88% 60%); --v-coral: hsl(from var(--k-accent-2) h 96% 62%); --v-sky: hsl(from var(--k-info) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
+  --g-third: var(--k-info);
+  --v-violet: var(--k-accent); --v-coral: var(--k-accent-2); --v-sky: var(--g-third); --v-lilac: var(--k-accent-soft);
+  --v-violet: hsl(from var(--k-accent) h 88% 60%); --v-coral: hsl(from var(--k-accent-2) h 96% 62%); --v-sky: hsl(from var(--g-third) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
+/* teal and its blue partner are both cool, so its third colour is a warm yellow */
+:root[data-accent="teal"] { --g-third: #ffc24d; }
 body { letter-spacing: .004em; }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
@@ -2366,7 +2369,7 @@ section[data-view="home"] .principle h3 em { background: none; -webkit-backgroun
   function readCols() {
     var cs = getComputedStyle(root), th = root.getAttribute('data-theme');
     var dark = th ? th === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    gCols = ['--k-accent-soft', '--k-accent-2', '--k-accent', '--k-info'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); });
+    gCols = ['--k-accent-soft', '--k-accent-2', '--k-accent', '--g-third'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); });
     if (!dark) gCols = [vivid(gCols[2], .80, .95), vivid(gCols[1], .68, 1), vivid(gCols[2], .62, .92), vivid(gCols[3], .74, 1)];
   }
   function drawGrounds(ms) {
