@@ -12,7 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap">
 <style>
 /*
  * Kite UI v0.1.0
@@ -387,14 +387,12 @@ body {
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--k-bg); }
 a { color: var(--k-accent-ink); }
-:root { --k-font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --k-font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+:root {
   /* bright companions to the accent, the same ones the hero is painted with */
   --v-violet: var(--k-accent); --v-coral: var(--k-accent-2); --v-sky: var(--k-info); --v-lilac: var(--k-accent-soft);
   --v-violet: hsl(from var(--k-accent) h 88% 60%); --v-coral: hsl(from var(--k-accent-2) h 96% 62%); --v-sky: hsl(from var(--k-info) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
-body { letter-spacing: .012em; }
-/* the Kite UI page shows Kite as it ships, in its own typefaces */
-section[data-view="kite"] { --k-font-display: "Inter Tight", "Inter", system-ui, sans-serif; --k-font-body: "Inter", system-ui, sans-serif; font-family: var(--k-font-body); letter-spacing: 0; }
-h1, h2, h3 { font-family: var(--k-font-display); letter-spacing: -.012em; text-wrap: balance; margin: 0; color: var(--k-ink); }
+body { letter-spacing: .004em; }
+h1, h2, h3 { font-family: var(--k-font-display); letter-spacing: -.018em; text-wrap: balance; margin: 0; color: var(--k-ink); }
 p { margin: 0; }
 [id] { scroll-margin-top: 96px; }
 
@@ -440,10 +438,10 @@ p { margin: 0; }
   position: absolute; top: -140px; right: -12%; width: 68%; height: 640px; z-index: 0;
   transform: skewY(-9deg); transform-origin: 100% 0;
   background:
-    radial-gradient(40% 55% at 22% 38%, var(--k-accent) 0%, transparent 70%),
-    radial-gradient(45% 60% at 72% 30%, var(--k-accent-2) 0%, transparent 72%),
-    radial-gradient(50% 55% at 55% 85%, var(--k-info) 0%, transparent 72%),
-    var(--k-accent-soft);
+    radial-gradient(40% 55% at 22% 38%, var(--v-violet) 0%, transparent 70%),
+    radial-gradient(45% 60% at 72% 30%, var(--v-coral) 0%, transparent 72%),
+    radial-gradient(50% 55% at 55% 85%, var(--v-sky) 0%, transparent 72%),
+    var(--v-lilac);
   background-size: 140% 140%;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
           mask-image: linear-gradient(to right, transparent 0%, #000 32%);
@@ -453,7 +451,7 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .hero-ground { animation: none; } }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .hero-copy { display: grid; gap: 20px; }
-.hero h1 { font-size: var(--k-text-3xl); line-height: 1.08; letter-spacing: -.02em; max-width: 17ch; }
+.hero h1 { font-size: var(--k-text-3xl); line-height: 1.04; letter-spacing: -.03em; max-width: 16ch; }
 .hero h1 em { font-style: normal; padding-bottom: .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: var(--k-text-md); line-height: 1.6; color: var(--k-muted); max-width: 52ch; }
 .hero .lede { color: color-mix(in srgb, var(--k-ink) 86%, transparent); }
@@ -476,7 +474,7 @@ p { margin: 0; }
 .section-head h2 { font-size: var(--k-text-2xl); line-height: 1.12; }
 .section-head p { color: var(--k-muted); font-size: var(--k-text-md); }
 .page-head { padding-block: 56px 8px; }
-.page-head h1 { font-size: var(--k-text-3xl); line-height: 1.08; letter-spacing: -.02em; }
+.page-head h1 { font-size: var(--k-text-3xl); line-height: 1.05; letter-spacing: -.03em; }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
