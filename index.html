@@ -409,12 +409,12 @@ a { color: var(--k-accent-ink); }
   --v-violet: hsl(from var(--g-first) h 88% 60%); --v-coral: hsl(from var(--g-second) h 96% 62%); --v-sky: hsl(from var(--g-third) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
 /* teal and its blue partner are both cool, so its third colour is a warm yellow */
 :root[data-accent="teal"] { --g-third: #ffc24d; }
-/* persimmon and amber are neighbours on the colour wheel, so each gets its own company: persimmon is a sunset (coral, rose, a little violet), amber is honey (gold, yellow, a little green) */
-:root[data-accent="persimmon"] { --g-second: #ff4f8b; --g-third: #8b6bff; }
+/* persimmon and amber are neighbours on the colour wheel, so each gets its own company: persimmon is warm sand (terracotta, apricot, cream), magenta is dusk (lavender, blue, a streak of berry), amber is honey (gold, yellow, a little green) */
+:root[data-accent="persimmon"] { --g-second: #f2a65a; --g-third: #e8c590; }
+:root[data-accent="magenta"] { --g-second: #7a6cf0; --g-third: #5b9bf0; }
 :root[data-accent="amber"] { --g-first: #c08a00; --g-second: #dba900; --g-third: #4dbd8c; --btn-bright: #b47a00 !important; }
-:root[data-theme="dark"][data-accent="persimmon"] { --g-second: #ff7aa8; }
 :root[data-theme="dark"][data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="persimmon"] { --g-second: #ff7aa8; } :root:not([data-theme="light"])[data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; } }
 section:not([data-view="kite"]) .hero h1 em { background-image: linear-gradient(90deg, var(--g-first), var(--g-second)); }
 body { letter-spacing: .004em; }
 /* One rule for colour: the solid bright accent belongs to primary buttons only. Everything else that used it steps back to ink or a soft tint */
@@ -439,26 +439,25 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
 .journey-step { padding: 14px 14px 15px !important; }
 .galaxy-button a { --k-on-accent: #ffffff; }
 /* Work index: a slim bar that slides in under the header once you are inside the case studies, and marks the one you are reading. Named tabs on desktop, a swipeable chip row on phone */
-.work-index { position: fixed; left: 0; right: 0; top: var(--hdr, 64px); z-index: 19; background: color-mix(in srgb, var(--k-bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--k-line); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
-.work-index.is-on { opacity: 1; visibility: visible; }
-.work-index-in { display: flex; align-items: stretch; min-height: 42px; }
+.work-index { position: fixed; left: 0; right: 0; top: var(--hdr, 64px); z-index: 19; background: color-mix(in srgb, var(--k-bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--k-line); opacity: 0; visibility: hidden; transform: translateY(-100%); transition: transform .45s cubic-bezier(.22, .8, .24, 1), opacity .3s ease, visibility .45s; }
+.work-index.is-on { opacity: 1; visibility: visible; transform: none; }
+.work-index-in { display: flex; align-items: center; min-height: 46px; }
 .work-index-label, .wi i { display: none; }
-.work-index-list { display: flex; gap: 28px; min-width: 0; }
-.wi { position: relative; padding: 0; border: 0; background: transparent; color: var(--k-muted); font: 500 var(--k-text-sm)/1 var(--k-font-body); white-space: nowrap; cursor: pointer; transition: color .2s; }
-.wi::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--k-ink); opacity: 0; transition: opacity .2s; }
+.work-index-list { position: relative; display: flex; gap: 4px; min-width: 0; margin-left: -14px; }
+.wi-ink { position: absolute; left: 0; top: 50%; height: 32px; margin-top: -16px; width: 0; border-radius: 999px; background: var(--k-accent-soft); transition: transform .45s cubic-bezier(.22, .8, .24, 1), width .45s cubic-bezier(.22, .8, .24, 1); pointer-events: none; }
+.wi { position: relative; z-index: 1; padding: 9px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--k-muted); font: 500 var(--k-text-sm)/1 var(--k-font-body); white-space: nowrap; cursor: pointer; transition: color .3s; }
 .wi:hover { color: var(--k-ink); }
-.wi:focus-visible { outline: none; box-shadow: var(--k-focus); border-radius: 4px; }
-.wi.is-active { color: var(--k-ink); font-weight: 600; }
-.wi.is-active::after { opacity: 1; }
+.wi:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.wi.is-active { color: var(--k-ink); }
 .case[id] { scroll-margin-top: 136px; }
 .case-art { top: 126px !important; }
+@media (prefers-reduced-motion: reduce) { .work-index, .wi-ink { transition: none; } }
 @media (max-width: 640px) {
   .work-index-in { min-height: 44px; padding-inline: 0 !important; }
   .work-index-list { gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 7px 16px; width: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   .work-index-list::-webkit-scrollbar { display: none; }
-  .wi { padding: 8px 14px; border-radius: 999px; background: var(--k-surface); scroll-snap-align: center; }
-  .wi::after { display: none; }
-  .wi.is-active { background: var(--k-accent-soft); }
+  .wi { scroll-snap-align: center; }
+  .work-index-list { margin-left: 0; }
   .case[id] { scroll-margin-top: 124px; }
 }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
@@ -1520,6 +1519,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       <div class="wrap work-index-in">
         <span class="work-index-label">Selected work</span>
         <div class="work-index-list">
+          <span class="wi-ink" aria-hidden="true"></span>
           <button class="wi" type="button" data-jump="onboarding"><i>1</i>Onboarding</button>
           <button class="wi" type="button" data-jump="underwriting"><i>2</i>Risk underwriting</button>
           <button class="wi" type="button" data-jump="payflow"><i>3</i>Checkout</button>
@@ -2489,7 +2489,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var bar = document.getElementById('workIndex'); if (!bar) return;
     var hdr = document.querySelector('.site-header'), list = bar.querySelector('.work-index-list');
     var items = [].slice.call(bar.querySelectorAll('.wi')), cases = items.map(function (b) { return document.getElementById(b.dataset.jump); });
-    var cur = -1, raf = 0;
+    var cur = -1, raf = 0, ink = bar.querySelector('.wi-ink');
     function paint() {
       raf = 0; if (bar.closest('[hidden]')) return;
       var h = hdr ? hdr.getBoundingClientRect().bottom : 64; root.style.setProperty('--hdr', Math.round(h) + 'px');
@@ -2497,10 +2497,10 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       bar.classList.toggle('is-on', first.top < line && last.bottom > line + 60);
       var at = 0; cases.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) at = i; });
       if (at !== cur) { cur = at; items.forEach(function (b, i) { b.classList.toggle('is-active', i === at); if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-        var b = items[at]; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
+        var b = items[at]; ink.style.width = b.offsetWidth + 'px'; ink.style.transform = 'translateX(' + b.offsetLeft + 'px)'; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
     }
     function ask() { if (!raf) raf = requestAnimationFrame(paint); }
-    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('hashchange', function () { setTimeout(ask, 60); });
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', function () { cur = -1; ask(); }); window.addEventListener('hashchange', function () { setTimeout(ask, 60); });
     document.addEventListener('click', function () { setTimeout(ask, 80); }); ask();
   })();
 
@@ -2554,7 +2554,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var dark = th ? th === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     gCols = ['--k-accent-soft', '--g-second', '--g-first', '--g-third'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); });
     fxMode = { teal: 1, persimmon: 2, magenta: 3, amber: 4 }[root.getAttribute('data-accent')] || 0;
-    if (!dark) gCols = [vivid(gCols[2], .80, .95), vivid(gCols[1], .68, 1), vivid(gCols[2], .62, .92), vivid(gCols[3], .74, 1)];
+    /* plum keeps the original mix. The others are calmer: softer, lighter, and led by their quieter companion colours */
+    var ac = root.getAttribute('data-accent'), F = gCols[2], S = gCols[1], T = gCols[3];
+    if (ac === 'magenta') gCols = dark ? [gCols[0], vivid(T, .42, .5), vivid(S, .46, .5), vivid(F, .5, .5)] : [vivid(S, .88, .7), vivid(T, .78, .7), vivid(S, .74, .65), vivid(F, .74, .6)];
+    else if (ac === 'persimmon') gCols = dark ? [gCols[0], vivid(S, .5, .55), vivid(F, .46, .55), vivid(T, .56, .45)] : [vivid(S, .9, .8), vivid(T, .84, .75), vivid(F, .72, .7), vivid(S, .78, .8)];
+    else if (ac === 'teal') gCols = dark ? gCols : [vivid(F, .86, .7), vivid(S, .76, .75), vivid(F, .68, .7), vivid(T, .82, .75)];
+    else if (!dark) gCols = [vivid(gCols[2], .80, .95), vivid(gCols[1], .68, 1), vivid(gCols[2], .62, .92), vivid(gCols[3], .74, 1)];
   }
   function drawGrounds(ms) {
     gRaf = 0; var live = false;
