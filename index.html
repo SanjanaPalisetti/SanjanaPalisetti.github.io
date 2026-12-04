@@ -705,8 +705,6 @@ p { margin: 0; }
 .journey-step b { order: 0; }
 .journey-go { margin-top: 8px; font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--k-subtle); }
 .journey-step.is-link:hover .journey-go { color: var(--k-accent-ink); }
-.journey-step:first-child .journey-n { box-shadow: 0 0 0 4px var(--k-accent-soft); }
-.journey-step:first-child .journey-n::after { content: "Start here"; position: absolute; left: 52px; top: 20px; font: 600 var(--k-text-xs)/1 var(--k-font-body); color: var(--k-accent-ink); white-space: nowrap; }
 .journey-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
 .journey-step, .journey-side, .flow-node { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; font: inherit; color: inherit; background: var(--k-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-lg); box-shadow: var(--k-shadow-sm); }
 .journey-step { padding: 16px 16px 18px; }
@@ -1115,7 +1113,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <div class="body">
             <div class="tags"><span class="k-badge k-badge--plain">Dashboard</span><span class="k-badge k-badge--plain">Design</span></div>
             <h3>Merchant dashboard</h3>
-            <p>An internal-looking tool became a dashboard that adapts to each merchant.</p>
+            <p>A dated, crowded dashboard became one that adapts to each merchant.</p>
             <span class="more">Read the case study <span class="k-arrow"></span></span>
           </div>
         </a>
@@ -1335,7 +1333,6 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="journey" aria-label="A merchant’s journey through the products I owned">
       <div class="journey-head">
         <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>Follow one merchant, left to right</p>
-        <p class="journey-sub">Each step is something a merchant does, and the product I worked on behind it. Start at 1.</p>
       </div>
       <div class="journey-row">
         <div class="journey-step"><span class="journey-n">1</span><b>Finds PayGlocal</b><span class="journey-what">The website</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
@@ -1410,7 +1407,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <button class="shot-cell" type="button" data-full="shots/risk.jpg" data-title="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/risk-reject.jpg" data-title="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>100%</b><span>of merchants still get a human decision</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
+        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
       </div>
     </article>
 
@@ -1443,7 +1440,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <button class="shot-cell is-panels" type="button" data-full="shots/payflow-methods.webp" data-title="Choosing a payment method, then a bank, with a confirmation step before the redirect."><img src="shots/payflow-methods.webp" alt="Choosing a payment method, then a bank, with a confirmation step before the redirect." width="1608" height="980" loading="lazy"></button>
           <button class="shot-cell is-panels shot-cell--tall" type="button" data-full="shots/payflow-error.webp" data-title="A recoverable failure: the customer can re-enter the CVV or try a new card without starting over."><img src="shots/payflow-error.webp" alt="A recoverable failure: the customer can re-enter the CVV or try a new card without starting over." width="563" height="980" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>130+</b><span>currencies the checkout takes</span></div><div class="stat"><b>180+</b><span>countries customers pay from</span></div><div class="stat"><b>0</b><span>personal data in the click logs</span></div></div>
+        <div class="case-stats"><div class="stat"><b>0</b><span>personal data in the click logs</span></div></div>
       </div>
     </article>
 
@@ -1452,12 +1449,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <span class="k-eyebrow">Engineering Manager · 2025</span>
         <h2>Merchant dashboard</h2>
         <dl class="tldr">
-          <div><dt>Problem</dt><dd>The dashboard was built for our own team first. Merchants got the same screens, and found them overwhelming.</dd></div>
+          <div><dt>Problem</dt><dd>The dashboard’s branding was dated, and merchants found it overwhelming.</dd></div>
           <div><dt>I did</dt><dd>Redesigned the dashboard around who is signed in: what they sell, what they have switched on, and what they need to do next.</dd></div>
           <div><dt>Result</dt><dd>Shipped in full for merchants. Each one sees only what applies to them.</dd></div>
         </dl>
-        <h3>The problem: an internal tool in a merchant’s hands</h3>
-        <p><strong>The old dashboard was made for our own team, then handed to merchants.</strong> Every merchant saw the same screens whatever they had signed up for, with every detail we stored laid out at once. They told us it was too much.</p>
+        <h3>The problem: dated, and too much at once</h3>
+        <p><strong>The old dashboard was outdated in its branding and overwhelming to use.</strong> One interface served everyone, so merchants saw screens and details that had nothing to do with them.</p>
         <h3>What I designed: a dashboard that knows who is signed in</h3>
         <p><strong>The landing and the features change with the merchant.</strong> A multi-currency account merchant and a payment gateway merchant get different homes and different menus. What they have switched on, and how far their onboarding has got, decide the rest. It is the decision I am proudest of.</p>
         <h3>Less on screen, more on request</h3>
@@ -1471,10 +1468,10 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
-          <button class="shot-cell" type="button" data-full="shots/dash-ba.jpg" data-title="Transactions, before and after: from an internal control centre to a merchant dashboard."><img src="shots/dash-ba.jpg" alt="Transactions, before and after: from an internal control centre to a merchant dashboard." width="1800" height="1000" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/dash-ba.jpg" data-title="Transactions, before and after the redesign."><img src="shots/dash-ba.jpg" alt="Transactions, before and after the redesign." width="1800" height="1000" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/dash-txn.jpg" data-title="Transaction details open in a side panel: customer, payment method, settlement and documents in one place."><img src="shots/dash-txn.jpg" alt="Transaction details open in a side panel: customer, payment method, settlement and documents in one place." width="1800" height="1000" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>1,640+</b><span>merchant IDs on the platform, up from 2</span></div><div class="stat"><b>32+</b><span>roles supported, up from 3</span></div><div class="stat"><b>2,000+</b><span>APIs behind it, up from 30</span></div></div>
+        <div class="case-stats"><div class="stat"><b>2</b><span>merchant types, each with its own home and menu</span></div></div>
       </div>
     </article>
   </div>
