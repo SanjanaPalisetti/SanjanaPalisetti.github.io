@@ -1064,7 +1064,9 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
 /* Footer layout: text and buttons on the left, kites behind and to the right */
 .talk-area { position: relative; }
-.talk-area .burst-wrap { position: absolute; inset: 0; height: auto; margin: 0; }
+.talk-area .burst-wrap { position: absolute; inset: 0 0 -4px 0; height: auto; margin: 0; }
+/* the dotted line sits in front of the kite layer, so every string rises from behind it */
+.site-footer .foot-meta { position: relative; z-index: 2; }
 .site-footer .talk-area .wrap.talk { position: relative; z-index: 1; display: grid; justify-content: start; justify-items: start; gap: 24px; padding-block: 0 112px; pointer-events: none; }
 .talk-area .wrap.talk a { pointer-events: auto; }
 .talk-area .burst-hint { position: static; transform: none; white-space: normal; max-width: 34ch; line-height: 1.5; }
@@ -2678,16 +2680,22 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = Math.max(5, Math.min(12, Math.round(W / 108))); kites = [];
       var env = function (fx) { return .12 + .12 * fx + .6 * Math.exp(-Math.pow((fx - .84) / .2, 2)); };   /* height: peaks near the right, dips at the far right */
+      /* every string is tied along the dotted line, so anchors stay inside its width */
+      var fm = document.querySelector('.foot-meta'), fr = fm ? fm.getBoundingClientRect() : null, L = fr ? fr.left - r.left + 12 : 16, R = fr ? fr.right - r.left - 12 : W - 16;
+      var add = function (fx, tall, back, c) {
+        var ax = L + (R - L) * (W > 760 ? .36 + .63 * fx : .12 + .86 * fx), up = H * Math.min(.9, tall), lean = (Math.random() - .5) * (24 + 40 * fx);
+        var hx = Math.max(L + 14, Math.min(R - 14, ax + lean));
+        kites.push({ ax: ax, hx: hx, hy: H - up, x: hx, y: H - up, vx: 0, vy: 0, back: back,
+          s: (back ? 10 : 12) + 15 * (.35 + .65 * fx) * (.7 + Math.random() * .4), wide: .7 + Math.random() * .22, tail: 2.1 + Math.random() * 1,
+          ph: Math.random() * 6.28, sp: .6 + Math.random() * .5, c: c, tilt: 0 });
+      };
       for (var i = 0; i < n; i++) {
         var u = (i + .2 + Math.random() * .6) / n, fx = Math.pow(u, .62), back = Math.random() < .25 ? 1 : 0;   /* evenly spread so few overlap; a few sit behind */
         if (i === n - 3) { fx = .84; back = 0; }                                                 /* the tallest one */
         var mid = i === Math.floor(n * .3); if (mid) { fx = .34; back = 0; }                    /* a tall one near the centre */
-        var tall = i === n - 3 ? .86 : mid ? .66 : env(fx) * (.7 + Math.random() * .35), ax = W * (W > 760 ? .34 + .64 * fx : .2 + .78 * fx);
-        var up = H * Math.min(.9, tall), lean = (Math.random() - .5) * (24 + 40 * fx);
-        kites.push({ ax: ax, hx: ax + lean, hy: H - up, x: ax + lean, y: H - up, vx: 0, vy: 0, back: back,
-          s: (back ? 10 : 12) + 15 * (.35 + .65 * fx) * (.7 + Math.random() * .4), wide: .7 + Math.random() * .22, tail: 2.1 + Math.random() * 1,
-          ph: Math.random() * 6.28, sp: .6 + Math.random() * .5, c: i % 3, tilt: 0 });
+        add(fx, i === n - 3 ? .86 : mid ? .66 : env(fx) * (.7 + Math.random() * .35), back, i % 3);
       }
+      if (W > 760) { add(.56, .52, 0, 1); add(.12, .4, 0, 2); } else add(.5, .5, 0, 1);   /* placed by hand: one fills the gap left of the tall group, one leads the row in from the left */
       kites.forEach(function (k) { var top = k.s * 1.25 + 34; if (k.hy < top) { k.hy = top; k.y = top; } });
       kites.sort(function (a, b) { return b.back - a.back || a.s - b.s; });
     }
