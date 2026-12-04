@@ -396,6 +396,13 @@ a { color: var(--k-accent-ink); }
 /* teal and its blue partner are both cool, so its third colour is a warm yellow */
 :root[data-accent="teal"] { --g-third: #ffc24d; }
 body { letter-spacing: .004em; }
+/* Light mode: primary buttons use a brighter, more saturated take on the accent (not on the Kite UI page, which shows Kite as it ships) */
+:root { --btn-bright: var(--k-accent); --btn-bright: oklch(from var(--k-accent) calc(l + .045) calc(c * 1.35) h); }
+section:not([data-view="kite"]) .k-btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bright) 88%, #ffffff), var(--btn-bright)); box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 6px 16px -6px color-mix(in srgb, var(--btn-bright) 70%, transparent); }
+.galaxy-button a { --k-accent: var(--btn-bright); }
+:root[data-theme="dark"] section:not([data-view="kite"]) .k-btn--primary { background: var(--k-accent); box-shadow: var(--k-shadow-sm); }
+:root[data-theme="dark"] { --btn-bright: var(--k-accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --btn-bright: var(--k-accent); } :root:not([data-theme="light"]) section:not([data-view="kite"]) .k-btn--primary { background: var(--k-accent); box-shadow: var(--k-shadow-sm); } }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
 :root[data-theme="light"] { color-scheme: only light; }
