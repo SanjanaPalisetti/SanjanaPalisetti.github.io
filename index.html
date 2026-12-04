@@ -853,6 +853,9 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 .case-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .case-art .case-stats { margin-top: 10px; }
 .case-art .case-tags { margin-top: 14px; gap: 8px; }
+.case-more { display: none; align-items: center; gap: 6px; justify-self: start; margin-top: 4px; padding: 9px 14px; border-radius: var(--k-radius-md, 8px); border: 1px solid var(--k-line-strong); background: var(--k-raised); color: var(--k-ink); font: 600 var(--k-text-sm)/1 var(--k-font-body); cursor: pointer; }
+.case-more::after { content: "+"; font-weight: 500; color: var(--k-accent-ink); }
+.case.is-open .case-more::after { content: "–"; }
 .case-stats .stat { border-left: 2px dotted var(--k-line-strong); padding-left: 14px; }
 .case-stats .stat b { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); }
 .case-stats .stat span { font-size: var(--k-text-xs); line-height: 1.45; }
@@ -1061,6 +1064,33 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   .notes .k-badge { grid-column: 1; grid-row: auto; justify-self: start; }
   .type-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .band { padding-block: 48px; }
+}
+/* Phones: a calmer page. Short header, smaller intro text, and the four work cards side by side to swipe through */
+@media (max-width: 640px) {
+  .site-header .nav-accents { display: none; }
+  .nav { padding-block: 8px; gap: 2px 12px; }
+  .nav-links a { font-size: var(--k-text-sm); padding: 6px 8px; }
+  .hero .lede { font-size: var(--k-text-base); line-height: 1.55; }
+  .hero h1 { font-size: clamp(2rem, 8.6vw, 2.5rem); }
+  section[data-view="home"] .fan { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px 14px; scroll-padding-inline: 16px; }
+  section[data-view="home"] .fan::-webkit-scrollbar { display: none; }
+  section[data-view="home"] .fan .fan-card { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; transform: none !important; }
+  /* Selected work: the journey becomes a short list, and each story shows its summary first with the rest behind a button */
+  .journey-dir { display: none; }
+  .journey { padding: 18px 16px 20px; gap: 14px; }
+  .journey-row { gap: 8px !important; }
+  .journey-step { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: center; padding: 10px 12px; }
+  .journey-step .journey-n { grid-row: 1 / span 2; margin: 0; }
+  .journey-step b { font-size: var(--k-text-base); }
+  .journey-step .journey-line, .journey-step .journey-go { display: none; }
+  .journey-step:not(:last-child)::after, .journey-step:not(:last-child)::before { display: none; }
+  .case-copy > h3, .case-copy > p, .case-copy > ul, .case-copy > .flow { display: none; }
+  .case.is-open .case-copy > h3, .case.is-open .case-copy > p, .case.is-open .case-copy > ul { display: block; }
+  .case-more { display: inline-flex !important; }
+  section[data-view="home"] .band { padding-block: 52px; }
+  section[data-view="home"] .section-head { margin-bottom: 28px; }
+  section[data-view="home"] .principle { padding-block: 18px; }
+  .principle h3 em { font-size: var(--k-text-xl); }
 }
 </style>
 
@@ -1365,7 +1395,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   <div class="wrap">
     <div class="journey" aria-label="A merchant’s journey through the products I owned">
       <div class="journey-head">
-        <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>Follow one merchant, left to right</p>
+        <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>Follow one merchant<span class="journey-dir">, left to right</span></p>
       </div>
       <div class="journey-row">
         <div class="journey-step"><span class="journey-n">1</span><b>Finds PayGlocal</b><span class="journey-what">The website</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
@@ -2323,6 +2353,14 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     }, { threshold: .85 });
     io.observe(card);
   })();
+
+  /* On phones each story opens on its summary; this button shows or hides the rest */
+  document.querySelectorAll('.case').forEach(function (c) {
+    var tl = c.querySelector('.tldr'); if (!tl) return;
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'case-more'; btn.textContent = 'Read the full story'; btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function () { var open = c.classList.toggle('is-open'); btn.textContent = open ? 'Show less' : 'Read the full story'; btn.setAttribute('aria-expanded', String(open)); });
+    tl.insertAdjacentElement('afterend', btn);
+  });
 
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function () { var el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
