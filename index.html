@@ -411,7 +411,14 @@ a { color: var(--k-accent-ink); }
 :root[data-accent="teal"] { --g-third: #ffc24d; }
 /* persimmon and amber are neighbours on the colour wheel, so each gets its own company: persimmon is warm sand (terracotta, apricot, cream), magenta is dusk (lavender, blue, a streak of berry), amber is honey (gold, yellow, a little green) */
 :root[data-accent="persimmon"] { --g-second: #f2a65a; --g-third: #e8c590; }
-:root[data-accent="magenta"] { --g-second: #7a6cf0; --g-third: #5b9bf0; }
+:root[data-accent="magenta"] { --g-first: #8f56d8; --g-second: #5f7fe8; --g-third: #5b9bf0; }
+:root[data-theme="dark"][data-accent="magenta"] { --g-first: #c3a0ff; --g-second: #8fb0ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="magenta"] { --g-first: #c3a0ff; --g-second: #8fb0ff; } }
+/* The small label above a title takes the theme's third colour, never the accent. The accent is the button's alone, and each theme gains a quiet second voice */
+:root { --eyebrow: var(--k-muted); --eyebrow: oklch(from var(--g-third) .5 calc(c * .9) h); }
+:root[data-theme="dark"] { --eyebrow: oklch(from var(--g-third) .82 calc(c * .8) h); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --eyebrow: oklch(from var(--g-third) .82 calc(c * .8) h); } }
+section:not([data-view="kite"]) .k-eyebrow, section:not([data-view="kite"]) .hero-name > span:not(.kite-mark) { color: var(--eyebrow) !important; }
 :root[data-accent="amber"] { --g-first: #c08a00; --g-second: #dba900; --g-third: #4dbd8c; --btn-bright: #b47a00 !important; }
 :root[data-theme="dark"][data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; } }
@@ -2556,7 +2563,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     fxMode = { teal: 1, persimmon: 2, magenta: 3, amber: 4 }[root.getAttribute('data-accent')] || 0;
     /* plum keeps the original mix. The others are calmer: softer, lighter, and led by their quieter companion colours */
     var ac = root.getAttribute('data-accent'), F = gCols[2], S = gCols[1], T = gCols[3];
-    if (ac === 'magenta') gCols = dark ? [gCols[0], vivid(T, .42, .5), vivid(S, .46, .5), vivid(F, .5, .5)] : [vivid(S, .88, .7), vivid(T, .78, .7), vivid(S, .74, .65), vivid(F, .74, .6)];
+    if (ac === 'magenta') gCols = dark ? [gCols[0], vivid(T, .42, .5), vivid(S, .44, .5), vivid(F, .5, .45)] : [vivid(S, .9, .7), vivid(T, .8, .7), vivid(S, .76, .65), vivid(F, .8, .6)];
     else if (ac === 'persimmon') gCols = dark ? [gCols[0], vivid(S, .5, .55), vivid(F, .46, .55), vivid(T, .56, .45)] : [vivid(S, .9, .8), vivid(T, .84, .75), vivid(F, .72, .7), vivid(S, .78, .8)];
     else if (ac === 'teal') gCols = dark ? gCols : [vivid(F, .86, .7), vivid(S, .76, .75), vivid(F, .68, .7), vivid(T, .82, .75)];
     else if (!dark) gCols = [vivid(gCols[2], .80, .95), vivid(gCols[1], .68, 1), vivid(gCols[2], .62, .92), vivid(gCols[3], .74, 1)];
