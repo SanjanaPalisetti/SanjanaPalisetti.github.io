@@ -2664,14 +2664,14 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var pal = []; var free = [], armed = true, last = 0, over = null, octx = null, OW = 0, OH = 0, gust = 0, lastSY = window.scrollY;
     function ensureOver() { if (over) return; over = document.createElement('canvas'); over.setAttribute('aria-hidden', 'true'); over.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';
       OW = window.innerWidth; OH = window.innerHeight; over.width = Math.round(OW * dpr); over.height = Math.round(OH * dpr); octx = over.getContext('2d'); octx.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(over); }
-    /* Thirty kites set free by hand earns an achievement: a small card rises in the bottom right with a soft two-note chime, then leaves. Counted across visits, awarded once */
+    /* Thirty kites set free, by hand or by scrolling, earns an achievement: a small card rises in the bottom right with a soft two-note chime, then leaves. Counted across visits */
     var GOAL = 30;
     function freed() {
-      var n = 0, done = false; try { n = +localStorage.getItem('kites-freed') || 0; done = localStorage.getItem('kites-award') === '1'; } catch (e) {}
-      n += 1; try { localStorage.setItem('kites-freed', n); } catch (e) {} if (!freed.n) freed.n = 0; freed.n += 1;
-      if (done || freed.shown || Math.max(n, freed.n) < GOAL) return; freed.shown = true; try { localStorage.setItem('kites-award', '1'); } catch (e) {}
+      var n = 0; try { n = +localStorage.getItem('kites-freed') || 0; } catch (e) {}
+      freed.n = (freed.n || 0) + 1; n = Math.max(n + 1, freed.n); try { localStorage.setItem('kites-freed', n); } catch (e) {}
+      if (n < GOAL || document.querySelector('.achv')) return; freed.n = 0; try { localStorage.setItem('kites-freed', 0); } catch (e) {}   /* awarded: the count starts again, so it can be earned again */
       var el = document.createElement('div'); el.className = 'achv'; el.setAttribute('role', 'status');
-      el.innerHTML = '<span class="achv-ico" aria-hidden="true"><i></i></span><span class="achv-txt"><small>Achievement unlocked</small><b>Free flier</b><span>You set ' + GOAL + ' kites loose.</span></span>';
+      el.innerHTML = '<span class="achv-ico" aria-hidden="true"><i></i></span><span class="achv-txt"><small>Achievement unlocked</small><b>Be free, little ones</b><span>Detach ' + GOAL + ' kites.</span></span>';
       document.body.appendChild(el); requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
       setTimeout(function () { el.classList.remove('is-in'); setTimeout(function () { el.remove(); }, 700); }, 5600);
       try { var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), t0 = ac.currentTime + .05; if (ac.state === 'suspended') ac.resume();
@@ -2681,15 +2681,21 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         setTimeout(function () { ac.close(); }, 1800); } catch (e) {}
     }
     /* a kite slips its string: the very kite that was flying there lifts off and rises up the page */
-    function cutLoose(k, ms) { k.gone = ms; ensureOver(); var rc = cv.getBoundingClientRect();
+    function cutLoose(k, ms) { k.gone = ms; freed(); ensureOver(); var rc = cv.getBoundingClientRect();
       free.push({ x: rc.left + k.x, py: rc.top + window.scrollY + k.y, y: 0, vx: k.vx, vy: k.vy, rise: -(1.5 + Math.random() * .9), drift: (Math.random() - .4) * .9, trav: 0, far: 1500 + Math.random() * 900,
         s: k.s, wide: k.wide, tail: k.tail, ph: k.ph, sp: k.sp, c: 0, tilt: k.tilt, back: 0, a: 1 }); }
     /* at the end of the page a few of the kites already flying let go, one after another */
-    function release() {
-      if (calm || !kites.length) return; var n = W > 760 ? 4 : 2, now = performance.now();
+    function release(few) {
+      if (calm || !kites.length) return; var n = few || (W > 760 ? 4 : 2), now = performance.now();
       var pool = kites.filter(function (k) { return !k.back && !k.gone && !k.cut; }).sort(function () { return Math.random() - .5; }).slice(0, n);
-      pool.forEach(function (k, i) { k.cut = now + 200 + i * 420; }); kick();
+      pool.forEach(function (k, i) { k.cut = now + 120 + i * 320; }); kick();
     }
+    /* pushing on past the end of the page keeps shaking kites loose: wheel or trackpad momentum, or dragging up on a phone */
+    var atEnd = function () { return document.documentElement.scrollHeight - window.innerHeight - window.scrollY < 6; }, lastPush = 0, ty = null;
+    function push() { var now = performance.now(); if (now - lastPush < 380 || !atEnd()) return; lastPush = now; release(2); }
+    window.addEventListener('wheel', function (e) { if (e.deltaY > 4) push(); }, { passive: true });
+    window.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', function (e) { if (ty != null && ty - e.touches[0].clientY > 36) { ty = e.touches[0].clientY; push(); } }, { passive: true });
     window.addEventListener('scroll', function () {
       var gap = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
       if (gap < 6 && armed) { armed = false; release(); } else if (gap > 200) armed = true;
@@ -2757,7 +2763,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       var sy = window.scrollY; gust += Math.max(-80, Math.min(80, sy - lastSY)); lastSY = sy; gust *= Math.pow(.9, dt);
       var away = 0; kites.forEach(function (k) { if (k.gone) away++; });
       kites.forEach(function (k) {
-        if (k.gone) { if (ms - k.gone < 4500) return; k.gone = 0; k.x = k.ax; k.y = H + k.s * 2; k.vx = k.vy = 0; }   /* a new kite climbs back up the string */
+        if (k.gone) { if (ms - k.gone < 3000) return; k.gone = 0; k.x = k.ax; k.y = H + k.s * 2; k.vx = k.vy = 0; }   /* a new kite climbs back up the string */
         k.vy -= gust * .0035 * dt * (k.back ? .6 : 1); k.vx += gust * .0012 * dt * Math.sin(k.ph);   /* scrolling sends a gust through them */
         var gx = k.hx + (calm ? 0 : Math.sin(tt * .32 * k.sp + k.ph) * 30 + Math.sin(tt * .13 + k.ph * 2) * 14), gy = k.hy + (calm ? 0 : Math.cos(tt * .27 * k.sp + k.ph) * 12 + Math.sin(tt * .11 + k.ph) * 6);
         var dx = k.x - mx, dy = k.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1, R = 190;
@@ -2765,7 +2771,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         k.vx = (k.vx + (gx - k.x) * .0045 * dt) * Math.pow(.94, dt); k.vy = (k.vy + (gy - k.y) * .0045 * dt) * Math.pow(.94, dt); k.x += k.vx * dt; k.y += k.vy * dt;
         k.tilt += ((k.x - k.ax) * .0026 + k.vx * .03 - k.tilt) * (1 - Math.pow(.965, dt));
         var top = k.s * 1.25 + 10; if (k.y < top) { k.y = top; if (k.vy < 0) k.vy = 0; }
-        if (!calm && ((k.cut && ms >= k.cut) || (!k.back && away < 2 && d < 44))) { if (!k.cut) { away++; freed(); } k.cut = 0; cutLoose(k, ms); return; }
+        if (!calm && ((k.cut && ms >= k.cut) || (!k.back && away < 2 && d < 44))) { if (!k.cut) away++; k.cut = 0; cutLoose(k, ms); return; }
         /* string: sags a little, from the bottom edge to the kite */
         ctx.globalAlpha = k.back ? .65 : 1; ctx.strokeStyle = line; ctx.lineWidth = k.back ? .7 : 1; ctx.beginPath(); ctx.moveTo(k.ax, H + 6);
         ctx.quadraticCurveTo(k.ax + (k.x - k.ax) * .2, H - (H - k.y) * .35, k.x, k.y + k.s * .3); ctx.stroke(); ctx.globalAlpha = 1;
