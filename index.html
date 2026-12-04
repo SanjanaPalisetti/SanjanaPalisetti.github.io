@@ -822,6 +822,15 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
 /* Habit icons */
 .p-icon { width: 40px; height: 40px; display: block; margin-bottom: 4px; }
+/* Things I build: the workflow card starts crooked and a sketched hammer knocks it straight, twice, then leaves */
+.fixit { position: relative; overflow: visible; }
+.fixit-hammer { position: absolute; right: 14px; top: -50px; width: 96px; height: 96px; overflow: visible; opacity: 0; pointer-events: none; transform-origin: 78% 92%; transform: rotate(42deg); filter: url(#skWobble); z-index: 2; }
+.fixit-hammer path { fill: var(--k-bg); stroke: var(--k-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.fixit.is-crooked { rotate: -4deg; translate: 0 12px; }
+.fixit.is-fixing { animation: fixit-card 2s linear both; }
+.fixit.is-fixing .fixit-hammer { animation: fixit-hammer 2s linear both; }
+@keyframes fixit-card { 0%, 27% { rotate: -4deg; translate: 0 12px; } 30% { rotate: -1.2deg; translate: 0 7px; } 33%, 55% { rotate: -1.8deg; translate: 0 5px; } 58% { rotate: .5deg; translate: 0 2px; } 63%, 100% { rotate: 0deg; translate: 0 0; } }
+@keyframes fixit-hammer { 0% { opacity: 0; transform: rotate(42deg); } 10% { opacity: 1; transform: rotate(42deg); } 20% { transform: rotate(52deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); } 28% { transform: rotate(-6deg); } 40% { transform: rotate(48deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); } 56% { transform: rotate(-6deg); } 70% { opacity: 1; transform: rotate(30deg); } 100% { opacity: 0; transform: rotate(36deg) translateY(-14px); } }
 /* How I work: doodle icons in the sketchbook's hand, drawn as the row scrolls in and again on hover */
 .p-doodle { width: 60px; height: 60px; display: block; overflow: visible; margin-bottom: 6px; filter: url(#skWobble); }
 .p-doodle path { fill: none; stroke: var(--k-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--k-smooth); transition-delay: calc(.35s + var(--i) * .22s); }
@@ -1109,23 +1118,23 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="wrap">
       <div class="section-head">
         <span class="k-eyebrow">How I work</span>
-        <h2>Three habits I can’t switch off.</h2>
+        <h2>Habits I picked up shipping payments.</h2>
       </div>
       <div class="principles">
         <div class="principle">
-          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M50 16a34 34 0 1 0 .1 0"/><path pathLength="1" style="--i:1" d="M75 76l30 30"/><path pathLength="1" style="--i:2" d="M34 44c4-8 12-12 20-12"/></svg>
-          <h3><em>Find</em> where people give up.</h3>
-          <p>I start with the step where people stall, not the feature list. On the checkout, I owned the click logging that showed which screen customers left on.</p>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M34 14h52M34 106h52"/><path pathLength="1" style="--i:1" d="M40 14c0 26 40 34 40 46s-40 20-40 46"/><path pathLength="1" style="--i:2" d="M80 14c0 26-40 34-40 46s40 20 40 46"/><path pathLength="1" style="--i:3" d="M54 96h12"/></svg>
+          <h3><em>Design</em> the “not sure yet” screen first.</h3>
+          <p>A payment has three outcomes, not two: paid, failed, and pending. The third is where people panic and pay twice, so it gets designed before the happy path.</p>
         </div>
         <div class="principle">
-          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M10 56l100-42-36 92-18-36z"/><path pathLength="1" style="--i:1" d="M56 70l54-56"/><path pathLength="1" style="--i:2" d="M56 70v28l13-15"/></svg>
-          <h3><em>Ship</em> to the safest group first.</h3>
-          <p>New onboarding went to brand-new merchants before anyone with an existing account. Less to break, more to learn.</p>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M12 56l46-42h46v46L58 106z"/><path pathLength="1" style="--i:1" d="M84 30a7 7 0 1 0 .1 0"/><path pathLength="1" style="--i:2" d="M44 62l18 18M56 50l18 18"/></svg>
+          <h3><em>Price</em> every field.</h3>
+          <p>Each extra box on a checkout costs you customers. A field has to earn its place on the page, or it goes.</p>
         </div>
         <div class="principle">
-          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M16 20h88v58H58L36 100V78H16z"/><path pathLength="1" style="--i:1" d="M48 42c2-13 27-11 25 4-1 8-13 8-13 18"/><path pathLength="1" style="--i:2" d="M60 72h.1"/></svg>
-          <h3><em>Ask</em> what the rule protects.</h3>
-          <p>Compliance sets the rule. I find out what it’s guarding, then design the simplest screen that still respects it.</p>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M44 14h32v36l16 18v14H28V68l16-18z"/><path pathLength="1" style="--i:1" d="M20 104h80"/><path pathLength="1" style="--i:2" d="M28 82h64"/></svg>
+          <h3><em>Treat</em> the regulator as a user.</h3>
+          <p>Compliance is a second audience, not a blocker. If a flow can’t be audited, it isn’t finished, however good it looks.</p>
         </div>
       </div>
     </div>
@@ -1144,7 +1153,8 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <p>My own tokens and components for fintech interfaces: amounts, currency pickers, onboarding steppers, payment timelines. This site runs on it.</p>
           <span class="more">Browse the components <span class="k-arrow"></span></span>
         </a>
-        <a class="k-card work-card" href="#projects">
+        <a class="k-card work-card fixit" href="#projects">
+          <svg class="fixit-hammer" viewBox="0 0 100 100" aria-hidden="true"><path d="M80 94L44 40"/><path d="M12 38l40-27 16 24-40 27z"/><path d="M22 44l10 15"/></svg>
           <span class="k-eyebrow">Workflow</span>
           <h3>A job search run like a product</h3>
           <p>A daily industry brief, a quiz that drills how companies make money, and a dashboard that tracks it all. Built with Claude.</p>
@@ -2190,8 +2200,8 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   (function () {
     var root = document.getElementById('reasons'); if (!root) return;
     var R = [
-      ['I’m new to the title, not to the work.', 'Zero years with “product manager” on my badge. Three years of doing it anyway: requirements, UX, client calls and delivery.', 'See my work', '#work',
-        ['M18 32h84v60H18z', 'M18 50h84', 'M34 68h52M34 80h30', 'M50 32v-10h20v10', 'M92 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z']],
+      ['I turned an email chain into a product.', 'Merchant sign-up was staff filling in forms and chasing documents over email. I rebuilt it as a self-serve flow, with a journey for each business type.', 'Read the case study', '#onboarding',
+        ['M6 42h44v32H6z', 'M6 42l22 18 22-18', 'M58 58h14M67 52l6 6-6 6', 'M80 32h32v52H80z', 'M88 46h16M88 56h16', 'M88 70l5 5 10-11']],
       ['I find the balance.', 'I can empathise with a user and push for their experience while still holding to what the business needs. On AI risk underwriting I championed the UX and the feature requirements.', 'See risk underwriting', '#underwriting',
         ['M60 18v78', 'M38 98h44', 'M22 34c24-8 52-8 76 0', 'M22 34L10 64h24z', 'M98 34L86 64h24z']],
       ['I sweat the small stuff. Literally.', 'From clay charms the size of a fingernail to the odd 2.5 second delay on an important page. Attention to detail is a hobby, not a task.', 'See the charms', '#clay',
@@ -2200,8 +2210,8 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         ['M14 22h78v62H14z', 'M14 38h78', 'M26 52h32M26 64h46M26 74h20', 'M84 92l22 16M106 108l-8 2 2-8']],
       ['I notice the field you skipped.', 'I owned the click logging that shows where a customer gets stuck, without reading a single character they type.', 'See the checkout work', '#payflow',
         ['M16 26h88v18H16z', 'M26 35h.1M36 35h.1M46 35h.1M56 35h.1', 'M16 54h60v18H16z', 'M84 80a13 13 0 1 0 .1 0', 'M94 100l12 12']],
-      ['I turned an email chain into a product.', 'Merchant sign-up was staff filling in forms and chasing documents over email. I rebuilt it as a self-serve flow, with a journey for each business type.', 'Read the case study', '#onboarding',
-        ['M6 42h44v32H6z', 'M6 42l22 18 22-18', 'M58 58h14M67 52l6 6-6 6', 'M80 32h32v52H80z', 'M88 46h16M88 56h16', 'M88 70l5 5 10-11']],
+      ['I can push back when needed.', 'Some requirements arrived from other departments. When my due diligence showed one wasn’t viable, or needed to change, I said so and brought the reasons.', '', '',
+        ['M32 98V52c0-36 58-36 58 0v22', 'M74 60l16 16 16-16', 'M20 98h24']],
       ['I speak engineer.', 'I can envision like a product manager and execute like an engineer. I spent four years writing the code first.', 'See my resume', '#resume',
         ['M44 36L20 60l24 24', 'M76 36l24 24-24 24', 'M67 26L53 94']],
       ['I can make a rule feel simple.', 'Every onboarding screen I designed had a regulator’s rule behind it. I can explain the rule and still keep the screen easy.', '', '',
@@ -2249,6 +2259,24 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { root.classList.add('go'); io.disconnect(); } }); }, { threshold: .35 });
       io.observe(root);
     }
+  })();
+
+  /* Crooked card: straightened by the hammer the first time it is properly on screen */
+  (function () {
+    var card = document.querySelector('.fixit');
+    if (!card || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !(window.CSS && CSS.supports('rotate', '1deg'))) return;
+    card.classList.add('is-crooked');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          card.classList.add('is-fixing');
+          card.addEventListener('animationend', function (ev) { if (ev.animationName === 'fixit-card') card.classList.remove('is-crooked', 'is-fixing'); });
+        }, 700);
+      });
+    }, { threshold: .85 });
+    io.observe(card);
   })();
 
   document.querySelectorAll('[data-jump]').forEach(function (b) {
@@ -2503,7 +2531,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     copy.style.opacity = (1 - sstep(.08, .5, e)).toFixed(3);
     copy.style.transform = 'translateY(' + (-36 * e).toFixed(1) + 'px)';
     copy.style.pointerEvents = e > .4 ? 'none' : '';
-    homeGround.style.opacity = (1 - .8 * e).toFixed(3);
+    homeGround.style.opacity = (1 - .5 * e).toFixed(3);
   }
   /* momentum: the drawn position eases toward the scroll position; while stacked, the loop keeps the float alive */
   function fanTick(now) {
