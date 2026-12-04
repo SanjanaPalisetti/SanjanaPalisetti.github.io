@@ -491,8 +491,15 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
 :root[data-accent="magenta"] .sketch-btn { font: 600 var(--k-text-sm)/1 var(--k-font-body); border-radius: 999px; transform: none; border-width: 1px; padding: 9px 16px 9px 12px; }
 :root[data-accent="magenta"] .sketch-btn:hover { transform: none; }
 :root[data-accent="magenta"] .sketch-btn svg { filter: none; width: 16px; height: 16px; }
-:root[data-accent="magenta"] .p-doodle { filter: none !important; }
-:root[data-accent="magenta"] .p-doodle path { stroke-width: 2; }
+/* How I work in Midnight: each icon is struck into a small metal badge. Champagne gold, copper, rose gold: warm, but pale enough to sit on the cool background */
+:root[data-accent="magenta"] .principle .p-doodle { filter: none !important; width: 64px !important; height: 64px !important; padding: 15px !important; box-sizing: border-box !important; border-radius: 50% !important; overflow: hidden; margin-bottom: 10px;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .85) 0, rgba(255, 255, 255, 0) 34%), conic-gradient(from 215deg, var(--b1), var(--b2) 18%, var(--b3) 34%, var(--b2) 52%, var(--b1) 68%, var(--b4) 84%, var(--b1)) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 0 0 3px rgba(80, 50, 20, .12), inset 0 -8px 12px -6px rgba(70, 40, 10, .35), 0 8px 18px -10px rgba(40, 30, 110, .7); }
+:root[data-accent="magenta"] .principle:nth-child(1) .p-doodle { --b1: #f0dcae; --b2: #c9a35c; --b3: #fbf0d0; --b4: #a8823f; }
+:root[data-accent="magenta"] .principle:nth-child(2) .p-doodle { --b1: #eec3a2; --b2: #c07f55; --b3: #fbe2cf; --b4: #9c5f3b; }
+:root[data-accent="magenta"] .principle:nth-child(3) .p-doodle { --b1: #f0cfc4; --b2: #c7958a; --b3: #fdeae4; --b4: #a37468; }
+:root[data-accent="magenta"] .principle .p-doodle path { stroke: #4a3219 !important; stroke-width: 5.5; }
+:root[data-accent="magenta"] .principle:nth-child(2):hover .p-doodle { transform: none; }
 :root[data-accent="magenta"] .principles .principle { --pc: var(--k-accent); }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
@@ -2643,12 +2650,14 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var cv = document.getElementById('burst'); if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, kites = [], mx = -9999, my = -9999, raf = 0, onScreen = false, cols = [], line = '#999';
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pal = []; var free = [], armed = true;
+    var pal = []; var free = [], armed = true, last = 0, over = null, octx = null, OW = 0, OH = 0;
     function release() {
-      if (calm || !kites.length) return; var n = W > 760 ? 5 : 3, pool = kites.filter(function (k) { return !k.back; });
-      for (var i = 0; i < n; i++) { var src = pool[Math.floor(Math.random() * pool.length)];
-        free.push({ x: src.x + (Math.random() - .5) * 30, y: src.y + 10 + Math.random() * 30, vx: .2 + Math.random() * .5, vy: -.3 - Math.random() * .4, lift: Math.random() * .014, age: -i * 9,
-          s: src.s * (.7 + Math.random() * .35), wide: src.wide, tail: src.tail, ph: Math.random() * 6.28, sp: src.sp, c: 0, tilt: src.tilt, back: 0, a: 0 }); }
+      if (calm || !kites.length) return; var n = W > 760 ? 6 : 4, pool = kites.filter(function (k) { return !k.back; }), r = cv.getBoundingClientRect();
+      if (!over) { over = document.createElement('canvas'); over.setAttribute('aria-hidden', 'true'); over.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';
+        OW = window.innerWidth; OH = window.innerHeight; over.width = Math.round(OW * dpr); over.height = Math.round(OH * dpr); octx = over.getContext('2d'); octx.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(over); }
+      for (var i = 0; i < n; i++) { var src = pool[(i * 2 + Math.floor(Math.random() * 2)) % pool.length];
+        free.push({ x: r.left + src.x, y: r.top + src.y, vx: src.vx || 0, vy: 0, rise: -(1.5 + Math.random() * .9), drift: (Math.random() - .35) * .9, age: -i * 22,
+          s: src.s * (.8 + Math.random() * .3), wide: src.wide, tail: src.tail, ph: Math.random() * 6.28, sp: .7 + Math.random() * .5, c: 0, tilt: src.tilt, back: 0, a: 0 }); }
       kick();
     }
     window.addEventListener('scroll', function () {
@@ -2706,27 +2715,32 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       ctx.restore();
     }
     function frame(ms) {
-      raf = 0; ctx.clearRect(0, 0, W, H); var tt = ms / 1000;
+      raf = 0; ctx.clearRect(0, 0, W, H); var tt = ms / 1000, dt = Math.min(2.5, last ? (ms - last) / 16.667 : 1); last = ms;
       kites.forEach(function (k) {
-        var gx = k.hx + (calm ? 0 : Math.sin(tt * .55 * k.sp + k.ph) * 30 + Math.sin(tt * .23 + k.ph * 2) * 10), gy = k.hy + (calm ? 0 : Math.cos(tt * .6 * k.sp + k.ph) * 12);
+        var gx = k.hx + (calm ? 0 : Math.sin(tt * .32 * k.sp + k.ph) * 30 + Math.sin(tt * .13 + k.ph * 2) * 14), gy = k.hy + (calm ? 0 : Math.cos(tt * .27 * k.sp + k.ph) * 12 + Math.sin(tt * .11 + k.ph) * 6);
         var dx = k.x - mx, dy = k.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1, R = 190;
-        if (d < R) { var f = Math.pow(1 - d / R, 2) * (k.back ? .45 : .9); k.vx += dx / d * f; k.vy += dy / d * f; }   /* push away from the pointer */
-        k.vx = (k.vx + (gx - k.x) * .009) * .9; k.vy = (k.vy + (gy - k.y) * .009) * .9; k.x += k.vx; k.y += k.vy;
-        k.tilt += ((k.x - k.ax) * .003 + k.vx * .018 - k.tilt) * .05;
+        if (d < R) { var f = Math.pow(1 - d / R, 2) * (k.back ? .3 : .6) * dt; k.vx += dx / d * f; k.vy += dy / d * f; }   /* push away from the pointer */
+        k.vx = (k.vx + (gx - k.x) * .0045 * dt) * Math.pow(.94, dt); k.vy = (k.vy + (gy - k.y) * .0045 * dt) * Math.pow(.94, dt); k.x += k.vx * dt; k.y += k.vy * dt;
+        k.tilt += ((k.x - k.ax) * .0026 + k.vx * .03 - k.tilt) * (1 - Math.pow(.965, dt));
         /* string: sags a little, from the bottom edge to the kite */
         ctx.globalAlpha = k.back ? .65 : 1; ctx.strokeStyle = line; ctx.lineWidth = k.back ? .7 : 1; ctx.beginPath(); ctx.moveTo(k.ax, H + 6);
         ctx.quadraticCurveTo(k.ax + (k.x - k.ax) * .2, H - (H - k.y) * .35, k.x, k.y + k.s * .3); ctx.stroke(); ctx.globalAlpha = 1;
       });
       kites.forEach(function (k) { kite(k, tt); });
-      /* the ones that broke free: lift, drift on the wind, trail a cut string, fade as they leave */
-      free = free.filter(function (k) {
-        k.age += 1; k.vy -= .028 + k.lift; k.vx += .012 + Math.sin(tt * 1.3 + k.ph) * .03; k.vx *= .992; k.vy *= .992; k.x += k.vx; k.y += k.vy;
-        k.tilt += ((k.vx * .09 + Math.sin(tt * 1.7 + k.ph) * .12) - k.tilt) * .04;
-        k.a = Math.min(1, k.age / 24) * Math.max(0, Math.min(1, (k.y + k.s * 2) / (H * .28)));
-        ctx.globalAlpha = k.a * .8; ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(k.x, k.y + k.s * .3);
-        var sw = Math.sin(tt * 2.2 + k.ph) * 10; ctx.bezierCurveTo(k.x - k.vx * 8 + sw, k.y + k.s * 1.6, k.x - k.vx * 16 - sw, k.y + k.s * 2.8, k.x - k.vx * 22 + sw * .5, k.y + k.s * 4); ctx.stroke(); ctx.globalAlpha = 1;
-        kite(k, tt); return k.y > -k.s * 5 && k.x < W + k.s * 5;
-      });
+      /* the ones that broke free rise over the whole page on their own full-screen layer: steady lift, a slow sway, a cut string trailing behind */
+      if (over) { octx.clearRect(0, 0, OW, OH);
+        if (free.length) { var main = ctx; ctx = octx;
+          free = free.filter(function (k) {
+            k.age += dt; if (k.age < 0) return true;
+            var ease = Math.min(1, k.age / 90); k.vy += (k.rise - k.vy) * .012 * dt; k.vx += ((k.drift + Math.sin(tt * .5 * k.sp + k.ph) * .55) - k.vx) * .02 * dt;
+            k.x += k.vx * dt * ease; k.y += k.vy * dt * ease;
+            k.tilt += ((k.vx * .16 + Math.sin(tt * .6 + k.ph) * .07) - k.tilt) * (1 - Math.pow(.97, dt));
+            k.a = Math.min(1, k.age / 30) * Math.max(0, Math.min(1, (k.y + k.s * 3) / 160));
+            ctx.globalAlpha = k.a * .75; ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(k.x, k.y + k.s * .3);
+            var sw = Math.sin(tt * 1.1 + k.ph) * 9; ctx.bezierCurveTo(k.x - k.vx * 10 + sw, k.y + k.s * 1.8, k.x - k.vx * 20 - sw, k.y + k.s * 3.2, k.x - k.vx * 26 + sw * .5, k.y + k.s * 4.6); ctx.stroke(); ctx.globalAlpha = 1;
+            kite(k, tt); return k.y > -k.s * 6;
+          });
+          ctx = main; if (!free.length) { over.remove(); over = null; } } }
       if ((onScreen || free.length) && !calm && !document.hidden) raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
