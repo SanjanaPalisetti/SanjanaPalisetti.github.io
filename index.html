@@ -1072,9 +1072,28 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   .nav-links a { font-size: var(--k-text-sm); padding: 6px 8px; }
   .hero .lede { font-size: var(--k-text-base); line-height: 1.55; }
   .hero h1 { font-size: clamp(2rem, 8.6vw, 2.5rem); }
-  section[data-view="home"] .fan { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px 14px; scroll-padding-inline: 16px; }
+  section[data-view="home"] .fan { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: -20px; padding: 4px 20px 14px; scroll-padding-inline: 20px; }
   section[data-view="home"] .fan::-webkit-scrollbar { display: none; }
   section[data-view="home"] .fan .fan-card { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; transform: none !important; }
+  /* Clean and breathable: no full gradient, no long descriptions, no diagram. The colour stays in the heading, the button and one soft glow */
+  .not-phone { display: none; }
+  section[data-view="home"] .hero-ground { display: none; }
+  section[data-view="home"] .hero { background: radial-gradient(70% 46% at 100% 0%, color-mix(in srgb, var(--v-lilac) 55%, transparent), transparent 72%); padding-block: 44px 28px; }
+  section[data-view="home"] .hero-copy { gap: 18px; }
+  section[data-view="home"] .fan-card .body p, section[data-view="home"] .fan-card .tags { display: none; }
+  section[data-view="home"] .principles { gap: 0; }
+  section[data-view="home"] .principle, section[data-view="home"] .principle:first-child { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 16px 0; border-top: 1px solid var(--k-line); }
+  section[data-view="home"] .principle:first-child { border-top: 0; }
+  section[data-view="home"] .principle .p-doodle { width: 40px; height: 40px; margin: 0; }
+  section[data-view="home"] .principle p { display: none; }
+  section[data-view="home"] .principle h3 em { display: inline; font-size: inherit; }
+  section[data-view="home"] .principle h3 { font-size: var(--k-text-md); }
+  section[data-view="home"] .grid-2 .work-card p { display: none; }
+  section[data-view="work"] .journey, section[data-view="work"] .page-head p { display: none; }
+  .case-art .case-stats, .case-art .case-tags { display: none; }
+  .case-art .shot-grid { margin-top: 4px; }
+  .case { gap: 18px; padding-block: 36px; }
+  .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
   /* Selected work: the journey becomes a short list, and each story shows its summary first with the rest behind a button */
   .journey-dir { display: none; }
   .journey { padding: 18px 16px 20px; gap: 14px; }
@@ -1087,7 +1106,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   .case-copy > h3, .case-copy > p, .case-copy > ul, .case-copy > .flow { display: none; }
   .case.is-open .case-copy > h3, .case.is-open .case-copy > p, .case.is-open .case-copy > ul { display: block; }
   .case-more { display: inline-flex !important; }
-  section[data-view="home"] .band { padding-block: 52px; }
+  section[data-view="home"] .band { padding-block: 56px; }
   section[data-view="home"] .section-head { margin-bottom: 28px; }
   section[data-view="home"] .principle { padding-block: 18px; }
   .principle h3 em { font-size: var(--k-text-xl); }
@@ -1132,7 +1151,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       <div class="hero-copy" id="heroCopy">
         <p class="hero-name"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti <span>Product · Payments · UX</span></p>
         <h1>I do the thinking <span style="white-space:nowrap">so your customers</span> <em>don’t have to.</em></h1>
-        <p class="lede">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. I notice the small details customers feel but never mention. Help me help you build products that are loved &amp; last.</p>
+        <p class="lede"><span class="not-phone">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. </span>I notice the small details customers feel but never mention. Help me help you build products that are loved &amp; last.</p>
         <div class="cta-row">
           <a class="k-btn k-btn--primary" href="#work">See my work <span class="k-arrow"></span></a>
           <a class="k-btn k-btn--secondary" href="mailto:sanjana.palisetti.pm@gmail.com" data-copy="sanjana.palisetti.pm@gmail.com" data-done="Email copied">Reach out</a>
