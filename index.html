@@ -1118,6 +1118,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   /* Selected work as a feed: each story is a post with a header, a caption, swipeable pictures and a tap to open */
   section[data-view="work"] .case { display: flex; flex-direction: column; gap: 10px; padding: 22px 0 20px; margin: 0; border: 0; border-top: 1px solid var(--k-line); border-radius: 0; background: none; box-shadow: none; }
   section[data-view="work"] .case:first-of-type { border-top: 0; padding-top: 6px; }
+  section[data-view="work"] .case:not(.is-open) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   section[data-view="work"] .case-copy { display: contents; }
   section[data-view="work"] .case-copy > .k-eyebrow { order: 1; }
   section[data-view="work"] .case-copy > h2 { order: 2; font-size: var(--k-text-lg); line-height: 1.25; margin-top: 2px; }
@@ -2423,7 +2424,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var copy = c.querySelector('.case-copy'), h2 = copy.querySelector('h2'), dds = tl.querySelectorAll('dd');
     var cap = document.createElement('p'); cap.className = 'case-cap'; cap.textContent = dds[1] ? dds[1].textContent : '';
     h2.insertAdjacentElement('afterend', cap);
-    [h2, cap].forEach(function (el) { el.addEventListener('click', function () { if (window.matchMedia('(max-width: 640px)').matches) flip(); }); });
+    /* phone: a closed post opens from a tap anywhere on it, pictures included. Once open, only "Show less" closes it, so reading and tapping pictures behave normally */
+    c.addEventListener('click', function (e) {
+      if (!window.matchMedia('(max-width: 640px)').matches || c.classList.contains('is-open')) return;
+      if (e.target.closest('a, .case-more')) return;
+      e.preventDefault(); e.stopPropagation(); flip();
+    }, true);
   });
 
   document.querySelectorAll('[data-jump]').forEach(function (b) {
