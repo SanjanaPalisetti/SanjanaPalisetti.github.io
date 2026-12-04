@@ -2494,7 +2494,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       raf = 0; if (bar.closest('[hidden]')) return;
       var h = hdr ? hdr.getBoundingClientRect().bottom : 64; root.style.setProperty('--hdr', Math.round(h) + 'px');
       var line = h + bar.offsetHeight + 48, first = cases[0].getBoundingClientRect(), last = cases[cases.length - 1].getBoundingClientRect();
-      bar.classList.toggle('is-on', first.top < line + 40 && last.bottom > line + 60);
+      bar.classList.toggle('is-on', first.top < line && last.bottom > line + 60);
       var at = 0; cases.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) at = i; });
       if (at !== cur) { cur = at; items.forEach(function (b, i) { b.classList.toggle('is-active', i === at); if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
         var b = items[at]; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
