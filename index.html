@@ -420,12 +420,16 @@ body { letter-spacing: .004em; }
 .reasons-link { color: var(--k-ink) !important; text-decoration-color: var(--k-accent) !important; }
 /* Light mode: primary buttons use a brighter, more saturated take on the accent (not on the Kite UI page, which shows Kite as it ships) */
 :root { --btn-bright: var(--k-accent); --btn-bright: oklch(from var(--k-accent) calc(l + .045) calc(c * 1.35) h); }
-section:not([data-view="kite"]) .k-btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bright) 88%, #ffffff), var(--btn-bright)); box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 6px 16px -6px color-mix(in srgb, var(--btn-bright) 70%, transparent); }
+section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bright) 88%, #ffffff), var(--btn-bright)); box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 6px 16px -6px color-mix(in srgb, var(--btn-bright) 70%, transparent); }
 .galaxy-button a { --k-accent: var(--btn-bright); }
 /* Dark mode: the accent turns pale for text, so the button gets its own deep, saturated version with white lettering. It is the only thing on the page in that colour */
 :root[data-theme="dark"] { --btn-bright: #9a4be0; --btn-bright: oklch(from var(--k-accent) .58 calc(c * 1.5) h); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --btn-bright: #9a4be0; --btn-bright: oklch(from var(--k-accent) .58 calc(c * 1.5) h); } }
-section:not([data-view="kite"]) .k-btn--primary { color: #ffffff; }
+section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { color: #ffffff; }
+/* Persimmon and magenta drift to red when brightened, and red reads as an error. Pin their buttons to orange and pink */
+:root[data-accent="persimmon"] { --btn-bright: #e8650d !important; }
+:root[data-accent="magenta"] { --btn-bright: #d0339a !important; }
+.journey-step { padding: 14px 14px 15px !important; }
 .galaxy-button a { --k-on-accent: #ffffff; }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
@@ -1473,15 +1477,11 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span><span>Follow one merchant<span class="journey-dir">, left to right</span></span></p>
       </div>
       <div class="journey-row">
-        <div class="journey-step"><span class="journey-n">1</span><b>Finds PayGlocal</b><span class="journey-what">The website</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
-        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n">2</span><b>Signs up</b><span class="journey-what">Login and onboarding</span><span class="journey-line">One login, then a self-serve flow for their business type.</span><span class="journey-go">Read more</span></button>
-        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n">3</span><b>Gets approved</b><span class="journey-what">Risk underwriting</span><span class="journey-line">Automated checks score the business before it goes live.</span><span class="journey-go">Read more</span></button>
-        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n">4</span><b>Gets paid</b><span class="journey-what">International checkout</span><span class="journey-line">Their customers abroad pay on the hosted checkout.</span><span class="journey-go">Read more</span></button>
-        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n">5</span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span><span class="journey-line">They follow each payment through to settlement.</span><span class="journey-go">Read more</span></button>
-      </div>
-      <div class="journey-row journey-row--side">
-        <div class="journey-side" style="grid-column:4"><b>Clickstream analytics</b><span>Shows where their customers get stuck.</span></div>
-        <div class="journey-side" style="grid-column:5"><b>Chargeback 2.0</b><span>Handles payments that get disputed.</span></div>
+        <div class="journey-step"><span class="journey-n" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg></span><b>Finds PayGlocal</b><span class="journey-what">The website</span></div>
+        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 19.5c.6-3.4 3.2-5 6.5-5 1.4 0 2.7.3 3.8.9M18 13.5v6M15 16.5h6"/></svg></span><b>Signs up</b><span class="journey-what">Login and onboarding</span></button>
+        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.6v5.4c0 4.3-2.9 7.3-7 9-4.1-1.7-7-4.7-7-9V6.1z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg></span><b>Gets approved</b><span class="journey-what">Risk underwriting</span></button>
+        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 14.5h4"/></svg></span><b>Gets paid</b><span class="journey-what">International checkout</span></button>
+        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span></button>
       </div>
     </div>
   </div>
@@ -2235,15 +2235,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="wrap talk">
       <span class="talk-line">Don’t be shy, let’s talk.</span>
       <div class="cta-row" style="align-items:center;gap:12px">
-        <div class="galaxy-button">
-          <a id="galaxyBtn" href="mailto:sanjana.palisetti.pm@gmail.com" data-email="sanjana.palisetti.pm@gmail.com">
-            <span class="spark" aria-hidden="true"></span>
-            <span class="backdrop" aria-hidden="true"></span>
-            <span class="static" aria-hidden="true"></span>
-            <span class="galaxy__container" aria-hidden="true"><span class="galaxy"><span class="galaxy__ring"></span></span></span>
-            <span class="text">Reach out</span>
-          </a>
-        </div>
+        <a class="k-btn k-btn--primary" href="mailto:sanjana.palisetti.pm@gmail.com" data-copy="sanjana.palisetti.pm@gmail.com" data-done="Email copied">Reach out</a>
         <a class="k-btn k-btn--secondary" href="https://www.linkedin.com/in/sanjana-palisetti-968a87182/" target="_blank" rel="noopener">LinkedIn <span class="k-arrow"></span></a>
       </div>
       <span class="burst-hint">Spend a moment hovering over the kites while you deliberate.</span>
@@ -2827,6 +2819,5 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   route();
 })();
 </script>
-
 </body>
 </html>
