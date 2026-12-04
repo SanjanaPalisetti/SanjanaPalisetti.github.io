@@ -1345,29 +1345,33 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <span class="k-eyebrow">Engineering Manager · 2025</span>
         <h2>Unified login and self-serve onboarding</h2>
         <dl class="tldr">
-          <div><dt>Problem</dt><dd>Signing up a merchant took about two weeks of forms and email.</dd></div>
-          <div><dt>I did</dt><dd>Designed one login, then a self-serve flow with a journey for each business type.</dd></div>
-          <div><dt>Result</dt><dd>Active accounts in as little as 15 minutes, and fewer support tickets.</dd></div>
+          <div><dt>Problem</dt><dd>Signing up took a salesperson, a chain of emails and at least two weeks. Merchants who would rather do it themselves had no way to.</dd></div>
+          <div><dt>I did</dt><dd>Rebuilt the path from landing page to first login as one self-serve flow that asks only what each business type needs.</dd></div>
+          <div><dt>Result</dt><dd>Merchants signing up in under 15 minutes, without waiting on a salesperson’s calendar.</dd></div>
         </dl>
-        <h3>First, one login</h3>
-        <p>One entry point that adapts to where the visitor came from and whether they are new or returning. Password, email OTP and Google or Meta sign-in, with the edge cases designed out: locked accounts, expired passwords, more than one username. New visitors go into onboarding, merchants go to their dashboard.</p>
-        <h3>The problem</h3>
-        <p>Signing up a merchant took about two weeks. Sales and operations staff filled in forms on the merchant’s behalf and chased documents over email, and none of it was recorded in a way a regulator could audit.</p>
-        <h3>What I did</h3>
-        <ul>
-          <li>Rebuilt onboarding as a structured self-serve flow with a separate journey for each business type: <strong>freelancer, sole proprietor, private limited company and LLP</strong>. Sales-assisted onboarding ran inside the same flow, so assisted cases followed the same steps.</li>
-          <li>Made every UI and UX call. The compliance team set the requirements and the CTO approved the direction.</li>
-          <li>Launched in phases, starting with brand-new multi-currency account merchants, the lowest-risk group, before moving existing merchants over.</li>
-        </ul>
+        <h3>The problem: two weeks before a merchant saw the product</h3>
+        <p><strong>Onboarding ran on people, not on product.</strong> A salesperson collected details in person or over calls, then operations chased documents by email and ran the checks. Two weeks was the minimum, and freelancers and sole proprietors, too many to reach one by one, were slipping away.</p>
+        <h3>The insight: the funnel starts before the form</h3>
+        <p><strong>I treated the brief as “fix the funnel”, not “fix the form”.</strong> With the CTO, I built landing pages for each audience: freelancers, marketplace sellers and multi-currency accounts. I also redesigned and rewrote the main site so the first form was shorter and the message clearer.</p>
+        <h3>What I designed: a journey that asks for the minimum</h3>
+        <p><strong>Due diligence changes with the business, so the screens do too.</strong> A private limited company may owe us its shareholding; a freelancer does not. Each of the four business types got its own journey, and whatever we could fetch ourselves, we filled in for them.</p>
+        <h3>The trade-off: speed now, paperwork later</h3>
+        <p><strong>Every field I removed had a plan to be collected later.</strong> The merchant is still deciding whether we are worth the switch, so very little justified blocking a first transaction. Enough could be verified automatically to grant access before video KYC, the one manual step, and an account could always be limited if something looked wrong. The CTO guided how far we could push.</p>
+        <h3>One login for everyone</h3>
+        <p><strong>Login became its own product, shipped as its own phase.</strong> It had to serve merchants, internal teams, banks and partners, new and returning, and stay backward compatible throughout. Password, email OTP, Google or Meta, with locked accounts and expired passwords designed in rather than patched on.</p>
+        <h3>How we launched: lowest risk first</h3>
+        <p><strong>We started with freelancers and sole proprietors.</strong> They are low risk, used to signing up on their own, and there were plenty of them to learn from. I suggested the segment; the phasing came from working it through with the CTO.</p>
         <h3>What changed</h3>
-        <p>Multi-currency account merchants could go from sign-up to an active account in <strong>as little as 15 minutes</strong>, because they could get access before video KYC. Support tickets and turnaround time dropped, and the multi-currency accounts business started growing again.</p>
+        <p><strong>Merchants signed up in under 15 minutes.</strong> With targeted pages and ads in place, sign-ups began arriving without a salesperson in the loop. Support tickets and turnaround time fell.</p>
+        <h3>What I’d do differently</h3>
+        <p><strong>Bring compliance and legal in on day one.</strong> Their requirements shaped every screen, so they belong in the first conversation, not the review.</p>
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
-          <button class="shot-cell" type="button" data-full="shots/login.jpg" data-title="Unified login: one entry point with password, OTP, Google or Meta."><img src="shots/login.jpg" alt="Unified login: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/login-ba.jpg" data-title="Login, before and after: one entry point with password, OTP, Google or Meta."><img src="shots/login-ba.jpg" alt="Login, before and after: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/onb.jpg" data-title="Self-serve onboarding for multi-currency accounts, with progress across every step."><img src="shots/onb.jpg" alt="Self-serve onboarding for multi-currency accounts, with progress across every step." width="1800" height="1000" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>15 min</b><span>best-case sign-up, down from ~2 weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>ways to sign in</span></div></div>
+        <div class="case-stats"><div class="stat"><b>15 min</b><span>or less to sign up, down from two weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>audiences, each with its own landing page</span></div></div>
       </div>
     </article>
 
@@ -1376,23 +1380,29 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <span class="k-eyebrow">Engineering Manager · 2025</span>
         <h2>AI-assisted risk underwriting</h2>
         <dl class="tldr">
-          <div><dt>Problem</dt><dd>After onboarding went self-serve, manual risk review was the slowest step.</dd></div>
-          <div><dt>I did</dt><dd>Wrote requirements and owned the UX for an AI-assisted underwriting platform.</dd></div>
-          <div><dt>Result</dt><dd>Live in production for automated onboarding.</dd></div>
+          <div><dt>Problem</dt><dd>Once sign-up took minutes, the manual risk check behind it became the slow step.</dd></div>
+          <div><dt>I did</dt><dd>Owned the UX and the feature requirements of an AI-assisted review tool: what a reviewer sees, and what they can do about it.</dd></div>
+          <div><dt>Result</dt><dd>Live in production. AI does the reading, and a person still makes every call.</dd></div>
         </dl>
-        <p>Once onboarding was self-serve, the slowest step was a person reviewing each merchant’s risk by hand. To finish automating onboarding, that review had to be automated too.</p>
-        <ul>
-          <li>Worked on the requirements and owned the UX end to end. The backend lead owned the APIs and data; I managed the UI developer building it.</li>
-          <li>Designed a merchant risk score with configurable parameter weights, automated checks (website security, policy pages, social presence, line of business and merchant category), a case checklist, and approve or reject workflows with reasons.</li>
-        </ul>
-        <p>It went live and is used in production for automated onboarding.</p>
+        <h3>The problem: a fast front door, a slow check behind it</h3>
+        <p><strong>Self-serve onboarding moved the queue to risk review.</strong> Before a merchant can transact, someone has to judge the business: its website, its policies, its line of work, its reputation. That was manual work for every merchant.</p>
+        <h3>My part</h3>
+        <p><strong>The project was assigned to me, and I owned the experience end to end.</strong> I wrote the feature requirements for the screens, designed them, and managed the UI developer who built them. A backend lead owned the APIs and the data.</p>
+        <h3>What I designed: one score, and the reasons behind it</h3>
+        <p><strong>A reviewer sees a single risk score, then what drove it.</strong> Automated checks cover website vulnerability, policies, social media, public opinion, line of business and regulatory data. Each has its own score, and a check that fails to run says so plainly.</p>
+        <h3>The principle: AI reads, people decide</h3>
+        <p><strong>Every merchant still gets a human decision.</strong> Reviewers can override the score, approve or reject with a reason, leave comments and see the history of a case. Second and third-level reviewers take the escalations.</p>
+        <h3>Security: who can change the rules</h3>
+        <p><strong>Only an admin role can change how the score is weighted.</strong> Access is by role throughout, on the same access system as the rest of the platform, and every decision leaves a reason and a history behind it.</p>
+        <h3>Where it is now</h3>
+        <p><strong>It is live and used in production for automated onboarding.</strong> An AI assistant for reviewers followed in a later phase.</p>
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
           <button class="shot-cell" type="button" data-full="shots/risk.jpg" data-title="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/risk-reject.jpg" data-title="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>1</b><span>risk score with adjustable weights</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
+        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>100%</b><span>of merchants still get a human decision</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
       </div>
     </article>
 
@@ -1444,24 +1454,29 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <span class="k-eyebrow">Engineering Manager · 2025</span>
         <h2>Merchant dashboard</h2>
         <dl class="tldr">
-          <div><dt>Problem</dt><dd>The merchant dashboard looked and worked like an internal tool.</dd></div>
-          <div><dt>I did</dt><dd>Led the redesign: navigation, payment timelines and feature gating.</dd></div>
-          <div><dt>Result</dt><dd>A dashboard that adapts to each merchant and tells them what to do next.</dd></div>
+          <div><dt>Problem</dt><dd>Merchants were overwhelmed by what was on screen, and still couldn’t find simple things like a download.</dd></div>
+          <div><dt>I did</dt><dd>Redesigned the dashboard around who is signed in: what they sell, what they have switched on, and what they need to do next.</dd></div>
+          <div><dt>Result</dt><dd>Shipped in full for merchants. Each one sees only what applies to them.</dd></div>
         </dl>
-        <h3>The dashboard</h3>
-        <p>The old Control Center looked like an internal tool. I led the redesign into a merchant dashboard where navigation and content adapt to the merchant’s type, the products they have switched on, and where they are in onboarding.</p>
-        <ul>
-          <li>A payment timeline on every transaction, from funds received to settlement, with a plain answer to “what do I need to do?”</li>
-          <li>Modules gated by merchant type, so each merchant sees what they can use and what they could unlock.</li>
-          <li>Owned the UX and data requirements for a single-organization-ID model that ended duplicate onboarding across product lines.</li>
-        </ul>
+        <h3>The problem: an internal tool in a merchant’s hands</h3>
+        <p><strong>The old dashboard showed everyone everything.</strong> Merchants told us they were overwhelmed by the information on screen, and asked for simple things like a clear button to download what they needed.</p>
+        <h3>What I designed: a dashboard that knows who is signed in</h3>
+        <p><strong>The landing and the features change with the merchant.</strong> A multi-currency account merchant and a payment gateway merchant get different homes and different menus. What they have switched on, and how far their onboarding has got, decide the rest. It is the decision I am proudest of.</p>
+        <h3>Less on screen, more on request</h3>
+        <p><strong>A payment explains itself.</strong> Every transaction has a timeline from funds received to settled, with a plain “what do I need to do” when something is pending. Reports and downloads got buttons of their own.</p>
+        <h3>Security: one sign-in, the right access</h3>
+        <p><strong>The unified login leads straight into the dashboard, and access inside is by role.</strong> Merchants invite their team, create their own roles and can time-limit access, so people see only what their job needs.</p>
+        <h3>Under the hood: one organisation, many branches</h3>
+        <p><strong>One business can now hold many terminals under a single ID.</strong> The direction came from the CTO and the Director of Engineering. I owned the UX and the data requirements that came out of it.</p>
+        <h3>What shipped</h3>
+        <p><strong>The merchant dashboard shipped in full.</strong> The internal side was about two-thirds shipped when I left.</p>
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
-          <button class="shot-cell" type="button" data-full="shots/dash.jpg" data-title="The home view of the redesigned merchant dashboard."><img src="shots/dash.jpg" alt="The home view of the redesigned merchant dashboard." width="1800" height="1086" loading="lazy"></button>
+          <button class="shot-cell" type="button" data-full="shots/dash-ba.jpg" data-title="Transactions, before and after: from an internal control centre to a merchant dashboard."><img src="shots/dash-ba.jpg" alt="Transactions, before and after: from an internal control centre to a merchant dashboard." width="1800" height="1000" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/dash-txn.jpg" data-title="Transaction details open in a side panel: customer, payment method, settlement and documents in one place."><img src="shots/dash-txn.jpg" alt="Transaction details open in a side panel: customer, payment method, settlement and documents in one place." width="1800" height="1000" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>5</b><span>stages on every payment’s timeline</span></div><div class="stat"><b>2</b><span>merchant types the dashboard adapts to</span></div><div class="stat"><b>1</b><span>organization ID across product lines</span></div></div>
+        <div class="case-stats"><div class="stat"><b>1,640+</b><span>merchant IDs on the platform, up from 2</span></div><div class="stat"><b>32+</b><span>roles supported, up from 3</span></div><div class="stat"><b>5</b><span>stages on every payment’s timeline</span></div></div>
       </div>
     </article>
   </div>
