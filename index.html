@@ -497,6 +497,8 @@ p { margin: 0; }
 .case-copy p, .case-copy li { color: var(--k-muted); line-height: 1.65; max-width: 62ch; }
 .case-copy ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 .case-copy strong { color: var(--k-ink); font-weight: 600; }
+/* lead sentence of a section: darker, not bold, so a page of them stays calm */
+.case-copy h3 + p > strong:first-child { font-weight: 500; }
 .case-art { position: sticky; top: 92px; align-self: start; display: grid; gap: 14px; }
 .shot-grid { display: grid; gap: 10px; }
 .shot-grid--3 { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
@@ -697,12 +699,19 @@ p { margin: 0; }
 /* Journey and flow: boxes on a faint dot grid, joined by dotted arrows that move in the direction of travel */
 .journey, .flow { border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); background: radial-gradient(circle, var(--k-line-strong) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--k-surface); }
 .journey { --gap: 38px; padding: 26px 28px 30px; margin-bottom: 8px; display: grid; gap: 22px; }
-.journey-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 var(--k-text-sm)/1 var(--k-font-body); color: var(--k-ink); }
+.journey-head { display: grid; gap: 6px; }
+.journey-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 var(--k-text-xl)/1.15 var(--k-font-display); letter-spacing: -.02em; color: var(--k-ink); }
+.journey-sub { margin: 0; color: var(--k-muted); font-size: var(--k-text-sm); }
+.journey-step b { order: 0; }
+.journey-go { margin-top: 8px; font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--k-subtle); }
+.journey-step.is-link:hover .journey-go { color: var(--k-accent-ink); }
+.journey-step:first-child .journey-n { box-shadow: 0 0 0 4px var(--k-accent-soft); }
+.journey-step:first-child .journey-n::after { content: "Start here"; position: absolute; left: 52px; top: 20px; font: 600 var(--k-text-xs)/1 var(--k-font-body); color: var(--k-accent-ink); white-space: nowrap; }
 .journey-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
 .journey-step, .journey-side, .flow-node { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; font: inherit; color: inherit; background: var(--k-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-lg); box-shadow: var(--k-shadow-sm); }
 .journey-step { padding: 16px 16px 18px; }
 .journey-step b, .flow-node b { font: 600 var(--k-text-md)/1.2 var(--k-font-display); color: var(--k-ink); }
-.journey-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; background: var(--k-accent); color: var(--k-on-accent); font: 600 var(--k-text-xs)/1 var(--k-font-body); }
+.journey-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; background: var(--k-accent); color: var(--k-on-accent); font: 700 var(--k-text-sm)/1 var(--k-font-body); }
 .journey-what { font-weight: 600; font-size: var(--k-text-sm); color: var(--k-accent-ink); }
 .journey-line, .journey-side span, .flow-node span:not(.k-eyebrow) { color: var(--k-muted); font-size: var(--k-text-sm); line-height: 1.45; }
 .journey-step.is-link { cursor: pointer; transition: box-shadow .3s var(--k-smooth), border-color .3s; }
@@ -1324,13 +1333,16 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
   <div class="wrap">
     <div class="journey" aria-label="A merchant’s journey through the products I owned">
-      <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>One merchant’s journey, left to right</p>
+      <div class="journey-head">
+        <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>Follow one merchant, left to right</p>
+        <p class="journey-sub">Each step is something a merchant does, and the product I worked on behind it. Start at 1.</p>
+      </div>
       <div class="journey-row">
-        <div class="journey-step"><span class="journey-n">1</span><span class="k-eyebrow">Website</span><b>Finds PayGlocal</b><span class="journey-what">payglocal.in</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
-        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n">2</span><span class="k-eyebrow">Case study 1</span><b>Signs up</b><span class="journey-what">Login and onboarding</span><span class="journey-line">One login, then a self-serve flow for their business type.</span></button>
-        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n">3</span><span class="k-eyebrow">Case study 2</span><b>Gets approved</b><span class="journey-what">Risk underwriting</span><span class="journey-line">Automated checks score the business before it goes live.</span></button>
-        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n">4</span><span class="k-eyebrow">Case study 3</span><b>Gets paid</b><span class="journey-what">International checkout</span><span class="journey-line">Their customers abroad pay on the hosted checkout.</span></button>
-        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n">5</span><span class="k-eyebrow">Case study 4</span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span><span class="journey-line">They follow each payment through to settlement.</span></button>
+        <div class="journey-step"><span class="journey-n">1</span><b>Finds PayGlocal</b><span class="journey-what">The website</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
+        <button class="journey-step is-link" type="button" data-jump="onboarding"><span class="journey-n">2</span><b>Signs up</b><span class="journey-what">Login and onboarding</span><span class="journey-line">One login, then a self-serve flow for their business type.</span><span class="journey-go">Case study 1</span></button>
+        <button class="journey-step is-link" type="button" data-jump="underwriting"><span class="journey-n">3</span><b>Gets approved</b><span class="journey-what">Risk underwriting</span><span class="journey-line">Automated checks score the business before it goes live.</span><span class="journey-go">Case study 2</span></button>
+        <button class="journey-step is-link" type="button" data-jump="payflow"><span class="journey-n">4</span><b>Gets paid</b><span class="journey-what">International checkout</span><span class="journey-line">Their customers abroad pay on the hosted checkout.</span><span class="journey-go">Case study 3</span></button>
+        <button class="journey-step is-link" type="button" data-jump="dashboard"><span class="journey-n">5</span><b>Keeps track</b><span class="journey-what">Merchant dashboard</span><span class="journey-line">They follow each payment through to settlement.</span><span class="journey-go">Case study 4</span></button>
       </div>
       <div class="journey-row journey-row--side">
         <div class="journey-side" style="grid-column:4"><b>Clickstream analytics</b><span>Shows where their customers get stuck.</span></div>
@@ -1350,21 +1362,19 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <div><dt>Result</dt><dd>Merchants signing up in under 15 minutes, without waiting on a salesperson’s calendar.</dd></div>
         </dl>
         <h3>The problem: two weeks before a merchant saw the product</h3>
-        <p><strong>Onboarding ran on people, not on product.</strong> A salesperson collected details in person or over calls, then operations chased documents by email and ran the checks. Two weeks was the minimum, and freelancers and sole proprietors, too many to reach one by one, were slipping away.</p>
+        <p><strong>Onboarding ran on people, not on product.</strong> A salesperson collected details in person or over calls, then operations chased documents by email and ran the checks. Two weeks was the minimum. For freelancers and sole proprietors, who prefer to sign up on their own, there were simply too many to reach one by one.</p>
         <h3>The insight: the funnel starts before the form</h3>
         <p><strong>I treated the brief as “fix the funnel”, not “fix the form”.</strong> With the CTO, I built landing pages for each audience: freelancers, marketplace sellers and multi-currency accounts. I also redesigned and rewrote the main site so the first form was shorter and the message clearer.</p>
         <h3>What I designed: a journey that asks for the minimum</h3>
         <p><strong>Due diligence changes with the business, so the screens do too.</strong> A private limited company may owe us its shareholding; a freelancer does not. Each of the four business types got its own journey, and whatever we could fetch ourselves, we filled in for them.</p>
-        <h3>The trade-off: speed now, paperwork later</h3>
-        <p><strong>Every field I removed had a plan to be collected later.</strong> The merchant is still deciding whether we are worth the switch, so very little justified blocking a first transaction. Enough could be verified automatically to grant access before video KYC, the one manual step, and an account could always be limited if something looked wrong. The CTO guided how far we could push.</p>
-        <h3>One login for everyone</h3>
-        <p><strong>Login became its own product, shipped as its own phase.</strong> It had to serve merchants, internal teams, banks and partners, new and returning, and stay backward compatible throughout. Password, email OTP, Google or Meta, with locked accounts and expired passwords designed in rather than patched on.</p>
+        <h3>Asking less, without knowing less</h3>
+        <p><strong>For lower-risk business types, most of what we needed could be fetched instead of asked.</strong> So the form got shorter without the checks getting weaker. Anything still outstanding had a set point later in the journey, and video KYC, the one manual step, moved to after first access.</p>
+        <h3>A login that adapts to whoever arrives</h3>
+        <p><strong>The login changes with the person in front of it.</strong> Where they came from, and whether they are new or returning, decide the fields, the wording and the next step. A carousel beside the form became a channel for product news. It serves merchants, internal teams, banks and partners, with password, email OTP, Google or Meta, and it shipped as its own phase.</p>
         <h3>How we launched: lowest risk first</h3>
         <p><strong>We started with freelancers and sole proprietors.</strong> They are low risk, used to signing up on their own, and there were plenty of them to learn from. I suggested the segment; the phasing came from working it through with the CTO.</p>
         <h3>What changed</h3>
         <p><strong>Merchants signed up in under 15 minutes.</strong> With targeted pages and ads in place, sign-ups began arriving without a salesperson in the loop. Support tickets and turnaround time fell.</p>
-        <h3>What I’d do differently</h3>
-        <p><strong>Bring compliance and legal in on day one.</strong> Their requirements shaped every screen, so they belong in the first conversation, not the review.</p>
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
@@ -1386,14 +1396,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         </dl>
         <h3>The problem: a fast front door, a slow check behind it</h3>
         <p><strong>Self-serve onboarding moved the queue to risk review.</strong> Before a merchant can transact, someone has to judge the business: its website, its policies, its line of work, its reputation. That was manual work for every merchant.</p>
-        <h3>My part</h3>
-        <p><strong>The project was assigned to me, and I owned the experience end to end.</strong> I wrote the feature requirements for the screens, designed them, and managed the UI developer who built them. A backend lead owned the APIs and the data.</p>
-        <h3>What I designed: one score, and the reasons behind it</h3>
-        <p><strong>A reviewer sees a single risk score, then what drove it.</strong> Automated checks cover website vulnerability, policies, social media, public opinion, line of business and regulatory data. Each has its own score, and a check that fails to run says so plainly.</p>
-        <h3>The principle: AI reads, people decide</h3>
-        <p><strong>Every merchant still gets a human decision.</strong> Reviewers can override the score, approve or reject with a reason, leave comments and see the history of a case. Second and third-level reviewers take the escalations.</p>
-        <h3>Security: who can change the rules</h3>
-        <p><strong>Only an admin role can change how the score is weighted.</strong> Access is by role throughout, on the same access system as the rest of the platform, and every decision leaves a reason and a history behind it.</p>
+        <h3>What I designed: attention first</h3>
+        <p><strong>The screen shows what needs attention before anything else.</strong> Typography, colour and order do the sorting, so a reviewer’s eye lands on the risky parts first. The right amount of information sits upfront, and the rest waits in a drawer. I owned the experience and its feature requirements; a backend lead owned the APIs and data.</p>
+        <h3>The principle: built to scale</h3>
+        <p><strong>An LLM reads and structures the information, and a person decides.</strong> Today every merchant still gets a human decision, and a reviewer can override the score. The design leaves room for the system to decide on its own later, based on its confidence and the level of risk.</p>
+        <h3>Guardrails: who can change what</h3>
+        <p><strong>Only an admin role can change how the score is weighted.</strong> Reviewers approve or reject with a reason, escalate to second and third-level review, and every case keeps its history.</p>
         <h3>Where it is now</h3>
         <p><strong>It is live and used in production for automated onboarding.</strong> An AI assistant for reviewers followed in a later phase.</p>
       </div>
@@ -1417,22 +1425,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         </dl>
         <h3>Who’s on this page?</h3>
         <p><strong>Two people depend on this page, and neither can see the other.</strong> The payer is abroad, entering card details on a page they have never seen. The merchant is in India, waiting on a payment they cannot see into.</p>
-        <h3>The insight: payments fail quietly</h3>
-        <p><strong>Payments are won or lost on the screens nobody plans for.</strong> A wrong CVV, a declined card, a bank that times out. These moments are rare and always a surprise, and a confusing one turns a recoverable payment into a lost one.</p>
+        <h3>The insight: payments fail at the unfamiliar</h3>
+        <p><strong>A payment fails when something feels unfamiliar, or when a system does.</strong> A page the customer has never seen, a step their bank does not usually ask for, a timeout. These moments are rare and always a surprise, and a confusing one turns a recoverable payment into a lost one.</p>
         <h3>What I designed: screens for when things go wrong</h3>
         <p><strong>I owned the UX of every failure and in-between screen.</strong> Each followed one brief: say what happened in a plain sentence, use an icon that informs without alarming, and put the next step where the thumb already is.</p>
         <h3>What I owned: Synapse, our click logging</h3>
         <p><strong>I owned Synapse, which shows what a customer is doing on the page without reading what they type.</strong> I designed it and built the browser side; a backend engineer handled the APIs and storage. It reports each field’s state, counts characters, and masks everything before it leaves the browser. I wrote about it in <a href="https://payglocal.in/blog/click-click-goose" target="_blank" rel="noopener">Click, Click, Goose!</a></p>
-        <div class="flow" aria-label="How a click becomes help for the customer">
-          <div class="flow-node"><span class="k-eyebrow">1 · Customer’s browser</span><b>Every field reports its state</b><span>Focused, typing, verified, error, untouched.</span></div>
-          <span class="flow-arrow" aria-hidden="true"></span>
-          <div class="flow-node"><span class="k-eyebrow">2 · Before it leaves</span><b>Values are masked</b><span>Character counts and states only. No personal data.</span></div>
-          <span class="flow-arrow" aria-hidden="true"></span>
-          <div class="flow-pair">
-            <div class="flow-node"><span class="k-eyebrow">3a · Dashboard</span><b>Merchants guide their customer</b><span>Fields as dots, what was touched, and the steps left.</span></div>
-            <div class="flow-node"><span class="k-eyebrow">3b · System logs</span><b>Engineers find the drop-off</b><span>Labelled events, filtered to the exact step.</span></div>
-          </div>
-        </div>
         <p>Merchants could see where a customer was stuck and guide them. Our team could filter to the step where people left, and it became a routine part of debugging.</p>
         <h3>How I handled “can the screen also do this?”</h3>
         <p><strong>I mocked up every request before any code was written.</strong> New payment methods, currencies to promote, large merchants’ custom flows: a real screen on the table let us ship some, reshape some and say no to others.</p>
@@ -1454,29 +1452,29 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <span class="k-eyebrow">Engineering Manager · 2025</span>
         <h2>Merchant dashboard</h2>
         <dl class="tldr">
-          <div><dt>Problem</dt><dd>Merchants were overwhelmed by what was on screen, and still couldn’t find simple things like a download.</dd></div>
+          <div><dt>Problem</dt><dd>The dashboard was built for our own team first. Merchants got the same screens, and found them overwhelming.</dd></div>
           <div><dt>I did</dt><dd>Redesigned the dashboard around who is signed in: what they sell, what they have switched on, and what they need to do next.</dd></div>
           <div><dt>Result</dt><dd>Shipped in full for merchants. Each one sees only what applies to them.</dd></div>
         </dl>
         <h3>The problem: an internal tool in a merchant’s hands</h3>
-        <p><strong>The old dashboard showed everyone everything.</strong> Merchants told us they were overwhelmed by the information on screen, and asked for simple things like a clear button to download what they needed.</p>
+        <p><strong>The old dashboard was made for our own team, then handed to merchants.</strong> Every merchant saw the same screens whatever they had signed up for, with every detail we stored laid out at once. They told us it was too much.</p>
         <h3>What I designed: a dashboard that knows who is signed in</h3>
         <p><strong>The landing and the features change with the merchant.</strong> A multi-currency account merchant and a payment gateway merchant get different homes and different menus. What they have switched on, and how far their onboarding has got, decide the rest. It is the decision I am proudest of.</p>
         <h3>Less on screen, more on request</h3>
-        <p><strong>A payment explains itself.</strong> Every transaction has a timeline from funds received to settled, with a plain “what do I need to do” when something is pending. Reports and downloads got buttons of their own.</p>
+        <p><strong>A payment explains itself.</strong> Every transaction has a timeline from funds received to settled, with a plain “what do I need to do” when something is pending.</p>
         <h3>Security: one sign-in, the right access</h3>
         <p><strong>The unified login leads straight into the dashboard, and access inside is by role.</strong> Merchants invite their team, create their own roles and can time-limit access, so people see only what their job needs.</p>
-        <h3>Under the hood: one organisation, many branches</h3>
-        <p><strong>One business can now hold many terminals under a single ID.</strong> The direction came from the CTO and the Director of Engineering. I owned the UX and the data requirements that came out of it.</p>
+        <h3>Under the hood: one business, many branches</h3>
+        <p><strong>Rebuilding login and onboarding was our chance to reorganise how businesses are stored.</strong> Companies with several businesses on our records now sit under one organisation, with their branches beneath it. The direction came from the CTO and the Director of Engineering; I owned the UX and the data requirements that came out of it.</p>
         <h3>What shipped</h3>
-        <p><strong>The merchant dashboard shipped in full.</strong> The internal side was about two-thirds shipped when I left.</p>
+        <p><strong>The merchant dashboard shipped in full.</strong> It works on a phone as well as a desktop.</p>
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
           <button class="shot-cell" type="button" data-full="shots/dash-ba.jpg" data-title="Transactions, before and after: from an internal control centre to a merchant dashboard."><img src="shots/dash-ba.jpg" alt="Transactions, before and after: from an internal control centre to a merchant dashboard." width="1800" height="1000" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/dash-txn.jpg" data-title="Transaction details open in a side panel: customer, payment method, settlement and documents in one place."><img src="shots/dash-txn.jpg" alt="Transaction details open in a side panel: customer, payment method, settlement and documents in one place." width="1800" height="1000" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>1,640+</b><span>merchant IDs on the platform, up from 2</span></div><div class="stat"><b>32+</b><span>roles supported, up from 3</span></div><div class="stat"><b>5</b><span>stages on every payment’s timeline</span></div></div>
+        <div class="case-stats"><div class="stat"><b>1,640+</b><span>merchant IDs on the platform, up from 2</span></div><div class="stat"><b>32+</b><span>roles supported, up from 3</span></div><div class="stat"><b>2,000+</b><span>APIs behind it, up from 30</span></div></div>
       </div>
     </article>
   </div>
@@ -1485,12 +1483,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="wrap">
       <div class="section-head"><span class="k-eyebrow">Also at PayGlocal</span><h2>Smaller things I owned</h2></div>
       <ul class="also">
-        <li><strong>PayGlocal Status</strong><span>A service-status product I took from requirements and competitor research to a full-stack build on my own.</span></li>
-        <li><strong>Chargeback 2.0</strong><span>Led the requirements, information architecture and UX. It cut manual work for the operations team.</span></li>
         <li><strong>payglocal.in redesign</strong><span>Design and content for the company website, the top of the onboarding and sales funnel.</span></li>
         <li><strong>Enterprise payment flows</strong><span>Saved-card, digital mandate and insurance split-payment flows, reviewed directly with large clients.</span></li>
+        <li><strong>Clickstream analytics</strong><span>The drop-off logging behind the checkout’s UX changes, reused across teams.</span></li>
+        <li><strong>Chargeback 2.0</strong><span>Led the requirements, information architecture and UX. It cut manual work for the operations team.</span></li>
+        <li><strong>PayGlocal Status</strong><span>A service-status product I took from requirements and competitor research to a full-stack build on my own.</span></li>
         <li><strong>UI team lead</strong><span>Led 5–6 UI engineers and a designer: roadmap, design reviews, hiring and UI quality.</span></li>
-        <li><strong>Clickstream analytics</strong><span>The drop-off logging behind Payflow’s UX changes, reused across teams.</span></li>
       </ul>
     </div>
   </div>
