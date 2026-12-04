@@ -467,6 +467,24 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
   .work-index-list { margin-left: 0; }
   .case[id] { scroll-margin-top: 124px; }
 }
+/* Midnight is the special theme: indigo and champagne gold. Its accent is gold, its button is a dark jewel with a gold edge and a slow sheen, and its sketchbook becomes a navy notebook written in gold ink. The Kite UI page keeps Kite's own magenta */
+:root[data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #9a7430; --k-accent-ink: #7d5c1f; --k-accent-soft: #f3ecdc; --k-accent-2: #5f7fe8; --k-on-accent: #ffffff; }
+:root[data-theme="dark"][data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #e3c78f; --k-accent-ink: #ecd9ad; --k-accent-soft: #272238; --k-accent-2: #8fb0ff; --k-on-accent: #161006; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #e3c78f; --k-accent-ink: #ecd9ad; --k-accent-soft: #272238; --k-accent-2: #8fb0ff; --k-on-accent: #161006; } }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary { position: relative; overflow: hidden; isolation: isolate; color: #f4e5c0 !important; letter-spacing: .02em; border: 1px solid transparent !important;
+  background: linear-gradient(180deg, #20234f, #0c0e27) padding-box, linear-gradient(135deg, #f6e6b8, #a67c36 38%, #fbeecb 62%, #8c6628) border-box !important;
+  box-shadow: 0 10px 26px -12px rgba(16, 14, 60, .75), inset 0 1px 0 rgba(255, 255, 255, .1) !important; transition: box-shadow .5s ease, filter .5s ease; }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 36%, rgba(255, 236, 190, .3) 50%, transparent 64%); transform: translateX(-130%); animation: lux-sheen 6s ease-in-out infinite; pointer-events: none; }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary:hover { transform: none; filter: brightness(1.12); box-shadow: 0 0 0 1px rgba(246, 230, 184, .3), 0 14px 34px -12px rgba(124, 96, 230, .7), inset 0 1px 0 rgba(255, 255, 255, .14) !important; }
+@keyframes lux-sheen { 0%, 58% { transform: translateX(-130%); } 86%, 100% { transform: translateX(130%); } }
+@media (prefers-reduced-motion: reduce) { :root[data-accent="magenta"] .k-btn--primary::after { animation: none; } }
+:root[data-accent="magenta"] .reasons-link { color: var(--sk-ink) !important; text-decoration-color: #e3c78f !important; }
+:root[data-accent="magenta"] .reasons.reasons.reasons { --sk-paper: #12142f; --sk-ink: #f2e8cf; --sk-line: rgba(227, 199, 143, .13); --sk-tape: rgba(227, 199, 143, .6); }
+:root[data-accent="magenta"] .sketch-page { --k-accent: #e3c78f; --k-accent-ink: #ecd9ad; box-shadow: inset 0 0 0 1px rgba(227, 199, 143, .28), 0 22px 46px -22px rgba(10, 10, 40, .7), 6px 6px 0 -2px var(--sk-paper), 6px 6px 0 -1px rgba(227, 199, 143, .3); }
+:root[data-accent="magenta"] .sk-n { fill: #e9cf9a; stroke: #e9cf9a; }
+:root[data-accent="magenta"] .sk-no { fill: #e9cf9a; }
+:root[data-accent="magenta"] .sk-ring { stroke: #a9b8ff !important; }
+:root[data-accent="magenta"] .principles .principle { --pc: var(--k-accent); }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
 :root[data-theme="light"] { color-scheme: only light; }
