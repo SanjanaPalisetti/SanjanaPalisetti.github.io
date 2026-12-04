@@ -908,7 +908,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 .burst-wrap { position: relative; height: 190px; margin-top: 8px; overflow: hidden; }
 .talk-line { font: 600 var(--k-text-lg)/1.2 var(--k-font-display); letter-spacing: -.01em; color: var(--k-accent-ink); }
 .talk-mail { font-size: clamp(1.125rem, .8rem + 1.6vw, 1.75rem) !important; }
-.site-footer { padding-block: 44px 28px !important; }
+.site-footer { padding-block: clamp(56px, 6.5vw, 92px) 28px !important; }
 #burst { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .burst-hint { position: absolute; right: max(16px, calc(50% - 524px)); top: 6px; font: 400 var(--k-text-xs)/1 var(--k-font-mono); color: var(--k-subtle); pointer-events: none; white-space: nowrap; }
 .foot-meta { margin-top: 0; }
@@ -918,7 +918,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 /* Footer layout: text and buttons on the left, kites behind and to the right */
 .talk-area { position: relative; }
 .talk-area .burst-wrap { position: absolute; inset: 0; height: auto; margin: 0; }
-.site-footer .talk-area .wrap.talk { position: relative; z-index: 1; display: grid; justify-content: start; justify-items: start; gap: 22px; padding-block: 8px 96px; pointer-events: none; }
+.site-footer .talk-area .wrap.talk { position: relative; z-index: 1; display: grid; justify-content: start; justify-items: start; gap: 24px; padding-block: 0 112px; pointer-events: none; }
 .talk-area .wrap.talk a { pointer-events: auto; }
 .talk-area .burst-hint { position: static; transform: none; white-space: normal; max-width: 34ch; line-height: 1.5; }
 @media (max-width: 640px) { .talk-area .burst-wrap { height: auto; } .site-footer .talk-area .wrap.talk { padding-bottom: 130px; } }
