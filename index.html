@@ -467,12 +467,12 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
   .work-index-list { margin-left: 0; }
   .case[id] { scroll-margin-top: 124px; }
 }
-/* Midnight is the special theme: storm blue, indigo and violet. Its accent is violet, its button carries the same violet-to-blue as the headline, and its "nine reasons" drop the sketchbook for a pane of dark glass with an outlined numeral. The Kite UI page keeps Kite's own magenta */
+/* Midnight is the special theme: storm blue, indigo and violet. Its accent is violet, its button is the one warm thing on a cool page, a champagne gold, and its "nine reasons" drop the sketchbook for a pane of dark glass with an outlined numeral. The Kite UI page keeps Kite's own magenta */
 :root[data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #6f52d9; --k-accent-ink: #5a40c2; --k-accent-soft: #eeeafc; --k-accent-2: #5f7fe8; --k-on-accent: #ffffff; }
 :root[data-theme="dark"][data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #b7a3ff; --k-accent-ink: #cdbeff; --k-accent-soft: #24234a; --k-accent-2: #8fb0ff; --k-on-accent: #0f0d2a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #b7a3ff; --k-accent-ink: #cdbeff; --k-accent-soft: #24234a; --k-accent-2: #8fb0ff; --k-on-accent: #0f0d2a; } }
-:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary { color: #ffffff !important; border: 0 !important; background: linear-gradient(120deg, #8a55d6, #5b78e6) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 10px 24px -12px rgba(92, 84, 220, .85) !important; }
-:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary:hover { background: linear-gradient(120deg, #9762e0, #6a86ee) !important; }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary { color: #1b1640 !important; border: 0 !important; background: linear-gradient(180deg, #f0d596, #dcb468) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 10px 24px -12px rgba(150, 110, 30, .8) !important; }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary:hover { background: linear-gradient(180deg, #f5dea6, #e2bd75) !important; }
 /* Nine reasons in Midnight: no notebook, no doodles. A pane of dark glass lit from two corners, the number drawn as a fine outline */
 :root[data-accent="magenta"] .reasons.reasons.reasons { --sk-paper: #0f1130; --sk-ink: #f3f1ff; --sk-line: transparent; }
 :root[data-accent="magenta"] .sketch-page { transform: none; border-radius: 22px; border: 1px solid rgba(190, 178, 255, .26); padding: clamp(28px, 4vw, 52px);
@@ -491,14 +491,13 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
 :root[data-accent="magenta"] .sketch-btn { font: 600 var(--k-text-sm)/1 var(--k-font-body); border-radius: 999px; transform: none; border-width: 1px; padding: 9px 16px 9px 12px; }
 :root[data-accent="magenta"] .sketch-btn:hover { transform: none; }
 :root[data-accent="magenta"] .sketch-btn svg { filter: none; width: 16px; height: 16px; }
-/* How I work in Midnight: each icon is struck into a small metal badge. Champagne gold, copper, rose gold: warm, but pale enough to sit on the cool background */
-:root[data-accent="magenta"] .principle .p-doodle { filter: none !important; width: 64px !important; height: 64px !important; padding: 15px !important; box-sizing: border-box !important; border-radius: 50% !important; overflow: hidden; margin-bottom: 10px;
-  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .85) 0, rgba(255, 255, 255, 0) 34%), conic-gradient(from 215deg, var(--b1), var(--b2) 18%, var(--b3) 34%, var(--b2) 52%, var(--b1) 68%, var(--b4) 84%, var(--b1)) !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 0 0 3px rgba(80, 50, 20, .12), inset 0 -8px 12px -6px rgba(70, 40, 10, .35), 0 8px 18px -10px rgba(40, 30, 110, .7); }
-:root[data-accent="magenta"] .principle:nth-child(1) .p-doodle { --b1: #f0dcae; --b2: #c9a35c; --b3: #fbf0d0; --b4: #a8823f; }
-:root[data-accent="magenta"] .principle:nth-child(2) .p-doodle { --b1: #eec3a2; --b2: #c07f55; --b3: #fbe2cf; --b4: #9c5f3b; }
-:root[data-accent="magenta"] .principle:nth-child(3) .p-doodle { --b1: #f0cfc4; --b2: #c7958a; --b3: #fdeae4; --b4: #a37468; }
-:root[data-accent="magenta"] .principle .p-doodle path { stroke: #4a3219 !important; stroke-width: 5.5; }
+/* How I work in Midnight: fine metal linework on a small tile of dark glass. Gold, copper, rose gold */
+:root[data-accent="magenta"] .principle .p-doodle { filter: none !important; width: 56px !important; height: 56px !important; padding: 13px !important; box-sizing: border-box !important; border-radius: 16px !important; margin-bottom: 12px; overflow: visible;
+  background: linear-gradient(150deg, #23265a, #121433) !important; box-shadow: inset 0 0 0 1px rgba(190, 178, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .14), 0 10px 20px -12px rgba(30, 24, 100, .8); }
+:root[data-accent="magenta"] .principle .p-doodle path { stroke-width: 4.5; }
+:root[data-accent="magenta"] .principle:nth-child(1) .p-doodle path { stroke: url(#luxGold) !important; }
+:root[data-accent="magenta"] .principle:nth-child(2) .p-doodle path { stroke: url(#luxCopper) !important; }
+:root[data-accent="magenta"] .principle:nth-child(3) .p-doodle path { stroke: url(#luxRose) !important; }
 :root[data-accent="magenta"] .principle:nth-child(2):hover .p-doodle { transform: none; }
 :root[data-accent="magenta"] .principles .principle { --pc: var(--k-accent); }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
@@ -1392,7 +1391,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   <div class="band reasons-band">
     <div class="wrap">
       <div class="reasons" id="reasons">
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="skWobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs></svg>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="luxGold" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fbefc9"/><stop offset=".5" stop-color="#dcb86a"/><stop offset="1" stop-color="#f3dca4"/></linearGradient><linearGradient id="luxCopper" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fbd9bf"/><stop offset=".5" stop-color="#d28f62"/><stop offset="1" stop-color="#f1c3a0"/></linearGradient><linearGradient id="luxRose" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fde3dc"/><stop offset=".5" stop-color="#d79f94"/><stop offset="1" stop-color="#f3cdc4"/></linearGradient><filter id="skWobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs></svg>
         <div class="reasons-head">
           <span class="k-eyebrow">Still deciding?</span>
           <h2>Need more reasons? Here are nine.</h2>
@@ -2650,11 +2649,12 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var cv = document.getElementById('burst'); if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, kites = [], mx = -9999, my = -9999, raf = 0, onScreen = false, cols = [], line = '#999';
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pal = []; var free = [], armed = true, last = 0, over = null, octx = null, OW = 0, OH = 0;
+    var pal = []; var free = [], armed = true, last = 0, over = null, octx = null, OW = 0, OH = 0, gust = 0, lastSY = window.scrollY;
+    function ensureOver() { if (over) return; over = document.createElement('canvas'); over.setAttribute('aria-hidden', 'true'); over.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';
+      OW = window.innerWidth; OH = window.innerHeight; over.width = Math.round(OW * dpr); over.height = Math.round(OH * dpr); octx = over.getContext('2d'); octx.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(over); }
     function release() {
       if (calm || !kites.length) return; var n = W > 760 ? 6 : 4, pool = kites.filter(function (k) { return !k.back; }), r = cv.getBoundingClientRect();
-      if (!over) { over = document.createElement('canvas'); over.setAttribute('aria-hidden', 'true'); over.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';
-        OW = window.innerWidth; OH = window.innerHeight; over.width = Math.round(OW * dpr); over.height = Math.round(OH * dpr); octx = over.getContext('2d'); octx.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(over); }
+      ensureOver(); pool = pool.filter(function (k) { return !k.gone; }); if (!pool.length) return;
       for (var i = 0; i < n; i++) { var src = pool[(i * 2 + Math.floor(Math.random() * 2)) % pool.length];
         free.push({ x: r.left + src.x, y: r.top + src.y, vx: src.vx || 0, vy: 0, rise: -(1.5 + Math.random() * .9), drift: (Math.random() - .35) * .9, age: -i * 22,
           s: src.s * (.8 + Math.random() * .3), wide: src.wide, tail: src.tail, ph: Math.random() * 6.28, sp: .7 + Math.random() * .5, c: 0, tilt: src.tilt, back: 0, a: 0 }); }
@@ -2663,6 +2663,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     window.addEventListener('scroll', function () {
       var gap = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
       if (gap < 6 && armed) { armed = false; release(); } else if (gap > 200) armed = true;
+      if (onScreen) kick();
     }, { passive: true });
     function rgb3(v) { var m = /^#([0-9a-f]{6})$/i.exec(v), n = m ? parseInt(m[1], 16) : 0x888888; return [n >> 16, (n >> 8) & 255, n & 255]; }
     function palette() { var cs = getComputedStyle(root); cols = ['--k-accent', '--k-accent-2', '--k-info', '--k-accent-ink'].map(function (v) { return cs.getPropertyValue(v).trim(); }); line = cs.getPropertyValue('--k-line-strong').trim();
@@ -2685,6 +2686,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           s: (back ? 10 : 12) + 15 * (.35 + .65 * fx) * (.7 + Math.random() * .4), wide: .7 + Math.random() * .22, tail: 2.1 + Math.random() * 1,
           ph: Math.random() * 6.28, sp: .6 + Math.random() * .5, c: i % 3, tilt: 0 });
       }
+      kites.forEach(function (k) { var top = k.s * 1.25 + 34; if (k.hy < top) { k.hy = top; k.y = top; } });
       kites.sort(function (a, b) { return b.back - a.back || a.s - b.s; });
     }
     function kite(k, tt) {
@@ -2716,26 +2718,33 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     }
     function frame(ms) {
       raf = 0; ctx.clearRect(0, 0, W, H); var tt = ms / 1000, dt = Math.min(2.5, last ? (ms - last) / 16.667 : 1); last = ms;
+      var sy = window.scrollY; gust += Math.max(-80, Math.min(80, sy - lastSY)); lastSY = sy; gust *= Math.pow(.9, dt);
+      var away = 0; kites.forEach(function (k) { if (k.gone) away++; });
       kites.forEach(function (k) {
+        if (k.gone) { if (ms - k.gone < 7000) return; k.gone = 0; k.x = k.ax; k.y = H + k.s * 2; k.vx = k.vy = 0; }   /* a new kite climbs back up the string */
+        k.vy -= gust * .0035 * dt * (k.back ? .6 : 1); k.vx += gust * .0012 * dt * Math.sin(k.ph);   /* scrolling sends a gust through them */
         var gx = k.hx + (calm ? 0 : Math.sin(tt * .32 * k.sp + k.ph) * 30 + Math.sin(tt * .13 + k.ph * 2) * 14), gy = k.hy + (calm ? 0 : Math.cos(tt * .27 * k.sp + k.ph) * 12 + Math.sin(tt * .11 + k.ph) * 6);
         var dx = k.x - mx, dy = k.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1, R = 190;
         if (d < R) { var f = Math.pow(1 - d / R, 2) * (k.back ? .3 : .6) * dt; k.vx += dx / d * f; k.vy += dy / d * f; }   /* push away from the pointer */
         k.vx = (k.vx + (gx - k.x) * .0045 * dt) * Math.pow(.94, dt); k.vy = (k.vy + (gy - k.y) * .0045 * dt) * Math.pow(.94, dt); k.x += k.vx * dt; k.y += k.vy * dt;
         k.tilt += ((k.x - k.ax) * .0026 + k.vx * .03 - k.tilt) * (1 - Math.pow(.965, dt));
+        var top = k.s * 1.25 + 10; if (k.y < top) { k.y = top; if (k.vy < 0) k.vy = 0; }
+        if (!calm && !k.back && away < 2 && d < 44) { away++; k.gone = ms; ensureOver(); var rc = cv.getBoundingClientRect();   /* caught by the pointer: this one slips its string */
+          free.push({ x: rc.left + k.x, y: rc.top + k.y, vx: k.vx, vy: k.vy, rise: -(1.6 + Math.random() * .8), drift: (Math.random() - .4) * .9, age: 0, s: k.s, wide: k.wide, tail: k.tail, ph: k.ph, sp: k.sp, c: 0, tilt: k.tilt, back: 0, a: 1, keep: 1 }); return; }
         /* string: sags a little, from the bottom edge to the kite */
         ctx.globalAlpha = k.back ? .65 : 1; ctx.strokeStyle = line; ctx.lineWidth = k.back ? .7 : 1; ctx.beginPath(); ctx.moveTo(k.ax, H + 6);
         ctx.quadraticCurveTo(k.ax + (k.x - k.ax) * .2, H - (H - k.y) * .35, k.x, k.y + k.s * .3); ctx.stroke(); ctx.globalAlpha = 1;
       });
-      kites.forEach(function (k) { kite(k, tt); });
+      kites.forEach(function (k) { if (!k.gone) kite(k, tt); });
       /* the ones that broke free rise over the whole page on their own full-screen layer: steady lift, a slow sway, a cut string trailing behind */
       if (over) { octx.clearRect(0, 0, OW, OH);
         if (free.length) { var main = ctx; ctx = octx;
           free = free.filter(function (k) {
             k.age += dt; if (k.age < 0) return true;
-            var ease = Math.min(1, k.age / 90); k.vy += (k.rise - k.vy) * .012 * dt; k.vx += ((k.drift + Math.sin(tt * .5 * k.sp + k.ph) * .55) - k.vx) * .02 * dt;
+            var ease = k.keep ? 1 : Math.min(1, k.age / 90); k.vy += (k.rise - k.vy) * .012 * dt; k.vx += ((k.drift + Math.sin(tt * .5 * k.sp + k.ph) * .55) - k.vx) * .02 * dt;
             k.x += k.vx * dt * ease; k.y += k.vy * dt * ease;
             k.tilt += ((k.vx * .16 + Math.sin(tt * .6 + k.ph) * .07) - k.tilt) * (1 - Math.pow(.97, dt));
-            k.a = Math.min(1, k.age / 30) * Math.max(0, Math.min(1, (k.y + k.s * 3) / 160));
+            k.a = (k.keep ? 1 : Math.min(1, k.age / 30)) * Math.max(0, Math.min(1, (k.y + k.s * 3) / 160));
             ctx.globalAlpha = k.a * .75; ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(k.x, k.y + k.s * .3);
             var sw = Math.sin(tt * 1.1 + k.ph) * 9; ctx.bezierCurveTo(k.x - k.vx * 10 + sw, k.y + k.s * 1.8, k.x - k.vx * 20 - sw, k.y + k.s * 3.2, k.x - k.vx * 26 + sw * .5, k.y + k.s * 4.6); ctx.stroke(); ctx.globalAlpha = 1;
             kite(k, tt); return k.y > -k.s * 6;
