@@ -431,6 +431,29 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
 :root[data-accent="magenta"] { --btn-bright: #d0339a !important; }
 .journey-step { padding: 14px 14px 15px !important; }
 .galaxy-button a { --k-on-accent: #ffffff; }
+/* Work index: a slim bar that slides in under the header once you are inside the case studies, and marks the one you are reading. Named tabs on desktop, a swipeable chip row on phone */
+.work-index { position: fixed; left: 0; right: 0; top: var(--hdr, 64px); z-index: 19; background: color-mix(in srgb, var(--k-bg) 90%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--k-line); transform: translateY(-110%); opacity: 0; pointer-events: none; transition: transform .32s var(--k-smooth), opacity .2s; }
+.work-index.is-on { transform: none; opacity: 1; pointer-events: auto; }
+.work-index-in { display: flex; align-items: center; gap: 20px; min-height: 48px; }
+.work-index-label { font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--k-subtle); white-space: nowrap; }
+.work-index-list { display: flex; gap: 4px; min-width: 0; }
+.wi { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--k-muted); font: 500 var(--k-text-sm)/1 var(--k-font-body); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.wi i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--k-font-mono); font-style: normal; background: var(--k-surface); color: var(--k-subtle); transition: background .2s, color .2s; }
+.wi:hover { color: var(--k-ink); }
+.wi:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.wi.is-active { background: var(--k-accent-soft); color: var(--k-ink); font-weight: 600; }
+.wi.is-active i { background: var(--k-raised); color: var(--k-accent-ink); }
+.case[id] { scroll-margin-top: 136px; }
+.case-art { top: 132px !important; }
+@media (max-width: 640px) {
+  .work-index-label, .wi i { display: none; }
+  .work-index-in { min-height: 44px; padding-inline: 0 !important; }
+  .work-index-list { gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 7px 16px; width: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .work-index-list::-webkit-scrollbar { display: none; }
+  .wi { padding: 8px 14px; background: var(--k-surface); scroll-snap-align: center; font-size: var(--k-text-sm); }
+  .case[id] { scroll-margin-top: 124px; }
+}
+@media (prefers-reduced-motion: reduce) { .work-index { transition: none; } }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
 :root[data-theme="light"] { color-scheme: only light; }
@@ -1487,6 +1510,17 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   </div>
 
   <div class="wrap">
+    <nav class="work-index" id="workIndex" aria-label="Jump to a case study">
+      <div class="wrap work-index-in">
+        <span class="work-index-label">Selected work</span>
+        <div class="work-index-list">
+          <button class="wi" type="button" data-jump="onboarding"><i>1</i>Onboarding</button>
+          <button class="wi" type="button" data-jump="underwriting"><i>2</i>Risk underwriting</button>
+          <button class="wi" type="button" data-jump="payflow"><i>3</i>Checkout</button>
+          <button class="wi" type="button" data-jump="dashboard"><i>4</i>Dashboard</button>
+        </div>
+      </div>
+    </nav>
     <article class="case" id="onboarding">
       <div class="case-copy">
         <span class="k-eyebrow">Engineering Manager · 2025</span>
@@ -2443,6 +2477,26 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function () { var el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   });
+
+  /* Work index: show it between the first and last case study, and mark the one in view */
+  (function () {
+    var bar = document.getElementById('workIndex'); if (!bar) return;
+    var hdr = document.querySelector('.site-header'), list = bar.querySelector('.work-index-list');
+    var items = [].slice.call(bar.querySelectorAll('.wi')), cases = items.map(function (b) { return document.getElementById(b.dataset.jump); });
+    var cur = -1, raf = 0;
+    function paint() {
+      raf = 0; if (bar.closest('[hidden]')) return;
+      var h = hdr ? hdr.getBoundingClientRect().bottom : 64; root.style.setProperty('--hdr', Math.round(h) + 'px');
+      var line = h + bar.offsetHeight + 28, first = cases[0].getBoundingClientRect(), last = cases[cases.length - 1].getBoundingClientRect();
+      bar.classList.toggle('is-on', first.top < line + 40 && last.bottom > line + 60);
+      var at = 0; cases.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) at = i; });
+      if (at !== cur) { cur = at; items.forEach(function (b, i) { b.classList.toggle('is-active', i === at); if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        var b = items[at]; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(paint); }
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('hashchange', function () { setTimeout(ask, 60); });
+    document.addEventListener('click', function () { setTimeout(ask, 80); }); ask();
+  })();
 
   /* Case-study pages reuse the card screenshots */
   document.querySelectorAll('img[data-shot]').forEach(function (im) {
