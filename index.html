@@ -868,16 +868,10 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 .fixit.is-fixing .fixit-hammer { animation: fixit-hammer 2s linear both; }
 @keyframes fixit-card { 0%, 27% { rotate: -4deg; translate: 0 12px; } 30% { rotate: -1.2deg; translate: 0 7px; } 33%, 55% { rotate: -1.8deg; translate: 0 5px; } 58% { rotate: .5deg; translate: 0 2px; } 63%, 100% { rotate: 0deg; translate: 0 0; } }
 @keyframes fixit-hammer { 0% { opacity: 0; transform: rotate(42deg); } 10% { opacity: 1; transform: rotate(42deg); } 20% { transform: rotate(52deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); } 28% { transform: rotate(-6deg); } 40% { transform: rotate(48deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); } 56% { transform: rotate(-6deg); } 70% { opacity: 1; transform: rotate(30deg); } 100% { opacity: 0; transform: rotate(36deg) translateY(-14px); } }
-/* The hero's three colours, shared around the page */
+/* The hero's companion colours, used in small doses: the three habit icons and the marker ring */
 .principle:nth-child(1) { --pc: var(--v-violet); } .principle:nth-child(2) { --pc: var(--v-coral); } .principle:nth-child(3) { --pc: var(--v-sky); }
 .principle .p-doodle path { stroke: var(--pc, var(--k-accent)); }
-section[data-view="home"] .principle h3 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--pc, var(--k-accent)); }
-.journey-step:nth-child(1) .journey-n, .journey-step:nth-child(4) .journey-n { background: var(--v-violet); }
-.journey-step:nth-child(2) .journey-n, .journey-step:nth-child(5) .journey-n { background: var(--v-coral); }
-.journey-step:nth-child(3) .journey-n { background: var(--v-sky); }
-.band--alt { background: radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--v-coral) 13%, transparent), transparent 70%), radial-gradient(55% 90% at 0% 0%, color-mix(in srgb, var(--v-sky) 12%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--k-accent-soft) 60%, var(--k-surface)) 0%, var(--k-surface) 60%) !important; }
 .sk-ring { stroke: var(--v-coral) !important; }
-.site-footer { background: radial-gradient(50% 120% at 0% 100%, color-mix(in srgb, var(--v-sky) 12%, transparent), transparent 70%), radial-gradient(50% 120% at 100% 100%, color-mix(in srgb, var(--v-coral) 12%, transparent), transparent 70%), var(--k-surface) !important; }
 /* How I work: doodle icons in the sketchbook's hand, drawn as the row scrolls in and again on hover */
 .p-doodle { width: 60px; height: 60px; display: block; overflow: visible; margin-bottom: 6px; filter: url(#skWobble); }
 .p-doodle path { fill: none; stroke: var(--k-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--k-smooth); transition-delay: calc(.35s + var(--i) * .22s); }
