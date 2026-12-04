@@ -1078,6 +1078,13 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   section[data-view="home"] .fan { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: -20px; padding: 4px 20px 14px; scroll-padding-inline: 20px; }
   section[data-view="home"] .fan::-webkit-scrollbar { display: none; }
   section[data-view="home"] .fan .fan-card { flex: 0 0 auto; width: calc(100vw - 76px); min-width: 0; box-sizing: border-box; scroll-snap-align: start; transform: none !important; }
+  /* Nothing may push the page sideways, and scrolling settles on the start of each section or work post */
+  section[data-view], .site-footer { overflow-x: clip; }
+  .fixit-hammer { right: 44px; }
+  html { scroll-snap-type: y proximity; }
+  [id] { scroll-margin-top: 78px; }
+  section[data-view="work"] .case, section[data-view="home"] .band, section[data-view="home"] .hero, section[data-view="about"] .band, .site-footer { scroll-snap-align: start; scroll-margin-top: 70px; }
+  section[data-view="work"] .case.is-open { scroll-snap-align: none; }
   /* Clean and breathable: no full gradient, no long descriptions, no diagram. The colour stays in the heading, the button and one soft glow */
   .not-phone { display: none; }
   section[data-view="home"] .hero-ground { display: none; }
