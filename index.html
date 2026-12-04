@@ -408,9 +408,11 @@ body { letter-spacing: .004em; }
 :root { --btn-bright: var(--k-accent); --btn-bright: oklch(from var(--k-accent) calc(l + .045) calc(c * 1.35) h); }
 section:not([data-view="kite"]) .k-btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bright) 88%, #ffffff), var(--btn-bright)); box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 6px 16px -6px color-mix(in srgb, var(--btn-bright) 70%, transparent); }
 .galaxy-button a { --k-accent: var(--btn-bright); }
-:root[data-theme="dark"] section:not([data-view="kite"]) .k-btn--primary { background: var(--k-accent); box-shadow: var(--k-shadow-sm); }
-:root[data-theme="dark"] { --btn-bright: var(--k-accent); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --btn-bright: var(--k-accent); } :root:not([data-theme="light"]) section:not([data-view="kite"]) .k-btn--primary { background: var(--k-accent); box-shadow: var(--k-shadow-sm); } }
+/* Dark mode: the accent turns pale for text, so the button gets its own deep, saturated version with white lettering. It is the only thing on the page in that colour */
+:root[data-theme="dark"] { --btn-bright: #9a4be0; --btn-bright: oklch(from var(--k-accent) .58 calc(c * 1.5) h); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --btn-bright: #9a4be0; --btn-bright: oklch(from var(--k-accent) .58 calc(c * 1.5) h); } }
+section:not([data-view="kite"]) .k-btn--primary { color: #ffffff; }
+.galaxy-button a { --k-on-accent: #ffffff; }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
 :root[data-theme="light"] { color-scheme: only light; }
