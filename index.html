@@ -737,6 +737,8 @@ p { margin: 0; }
 /* Home: give the sections below the hero the same breathing room as the hero */
 section[data-view="home"] .band { padding-block: clamp(64px, 7vw, 100px); }
 section[data-view="home"] .section-head { margin-bottom: 44px; }
+/* the pinned hero already leaves air under the cards, so the first section starts closer */
+section[data-view="home"] .hero-track.pin-on + .band { padding-top: clamp(24px, 3vw, 44px); }
 section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
 /* Nine reasons: a sketchbook page. The number, its ring and a small doodle draw themselves in. */
@@ -1122,9 +1124,9 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       </div>
       <div class="principles">
         <div class="principle">
-          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M34 14h52M34 106h52"/><path pathLength="1" style="--i:1" d="M40 14c0 26 40 34 40 46s-40 20-40 46"/><path pathLength="1" style="--i:2" d="M80 14c0 26-40 34-40 46s40 20 40 46"/><path pathLength="1" style="--i:3" d="M54 96h12"/></svg>
-          <h3><em>Prioritise</em> the “not sure yet” screen.</h3>
-          <p>A payment has three outcomes, not two: paid, failed, and pending. The third is where people panic and pay twice, so it gets attention before the happy path gets polish.</p>
+          <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M60 14a46 46 0 1 0 .1 0"/><path pathLength="1" style="--i:1" d="M60 50a10 10 0 1 0 .1 0"/><path pathLength="1" style="--i:2" d="M60 14v36M60 70v36M14 60h36M70 60h36"/><path pathLength="1" style="--i:3" d="M28 28l25 25M67 67l25 25M92 28L67 53M53 67L28 92"/></svg>
+          <h3><em>Ride</em> the muscle memory.</h3>
+          <p>Paying is a habit, so don’t reinvent the wheel where you don’t have to. Follow what people’s hands already know until the outcome turns ambiguous. Then show the next step in the clearest, least effortful way.</p>
         </div>
         <div class="principle">
           <svg class="p-doodle" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" style="--i:0" d="M12 56l46-42h46v46L58 106z"/><path pathLength="1" style="--i:1" d="M84 30a7 7 0 1 0 .1 0"/><path pathLength="1" style="--i:2" d="M44 62l18 18M56 50l18 18"/></svg>
@@ -2200,7 +2202,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   (function () {
     var root = document.getElementById('reasons'); if (!root) return;
     var R = [
-      ['I find the balance.', 'I can empathise with a user and push for their experience while still holding to what the business needs. On AI risk underwriting I championed the UX and the feature requirements.', 'See risk underwriting', '#underwriting',
+      ['I find the balance.', 'I can empathise with a user and push for their experience while still holding to what the business needs.', 'See my work', '#work',
         ['M60 18v78', 'M38 98h44', 'M22 34c24-8 52-8 76 0', 'M22 34L10 64h24z', 'M98 34L86 64h24z']],
       ['I turned an email chain into a product.', 'Merchant sign-up was staff filling in forms and chasing documents over email. I rebuilt it as a self-serve flow, with a journey for each business type.', 'Read the case study', '#onboarding',
         ['M6 42h44v32H6z', 'M6 42l22 18 22-18', 'M58 58h14M67 52l6 6-6 6', 'M80 32h32v52H80z', 'M88 46h16M88 56h16', 'M88 70l5 5 10-11']],
@@ -2214,7 +2216,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         ['M32 98V52c0-36 58-36 58 0v22', 'M74 60l16 16 16-16', 'M20 98h24']],
       ['I speak engineer.', 'I can envision like a product manager and execute like an engineer. I can hold a conversation about APIs and architecture, or review a PR.', 'See my resume', '#resume',
         ['M44 36L20 60l24 24', 'M76 36l24 24-24 24', 'M67 26L53 94']],
-      ['I can make a rule feel simple.', 'Every onboarding screen I designed had a regulator’s rule behind it. I can explain the rule and still keep the screen easy.', '', '',
+      ['I make safe feel simple.', 'Every screen I designed had a regulator’s rule or a security principle behind it: masking, encryption, access by role. I can explain why it’s there and still keep the screen easy.', '', '',
         ['M60 14l36 12v28c0 26-16 42-36 52-20-10-36-26-36-52V26z', 'M44 60l12 12 22-26']],
       ['I wear whatever hat is needed.', 'I led the UI team and its designer, and worked with compliance, sales and backend as each project needed.', '', '',
         ['M38 78V34c14-6 30-6 44 0v44', 'M16 78c22 12 66 12 88 0', 'M38 64c14 5 30 5 44 0', 'M96 30l4-10M104 38l10-4']]
