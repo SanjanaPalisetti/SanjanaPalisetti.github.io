@@ -396,6 +396,14 @@ a { color: var(--k-accent-ink); }
 /* teal and its blue partner are both cool, so its third colour is a warm yellow */
 :root[data-accent="teal"] { --g-third: #ffc24d; }
 body { letter-spacing: .004em; }
+/* One rule for colour: the solid bright accent belongs to primary buttons only. Everything else that used it steps back to ink or a soft tint */
+.work-card .more { color: var(--k-ink) !important; }
+.work-card .more .k-arrow { color: var(--k-accent-ink); }
+.journey-n { background: var(--k-accent-soft) !important; color: var(--k-accent-ink) !important; }
+.journey-what { color: var(--k-muted) !important; }
+.journey-step.is-link:hover { border-color: var(--k-line-strong) !important; }
+.sketch-btn { border-color: var(--k-line-strong) !important; color: var(--k-ink) !important; }
+.reasons-link { color: var(--k-ink) !important; text-decoration-color: var(--k-accent) !important; }
 /* Light mode: primary buttons use a brighter, more saturated take on the accent (not on the Kite UI page, which shows Kite as it ships) */
 :root { --btn-bright: var(--k-accent); --btn-bright: oklch(from var(--k-accent) calc(l + .045) calc(c * 1.35) h); }
 section:not([data-view="kite"]) .k-btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bright) 88%, #ffffff), var(--btn-bright)); box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 6px 16px -6px color-mix(in srgb, var(--btn-bright) 70%, transparent); }
@@ -1443,7 +1451,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   <div class="wrap">
     <div class="journey" aria-label="A merchant’s journey through the products I owned">
       <div class="journey-head">
-        <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span>Follow one merchant<span class="journey-dir">, left to right</span></p>
+        <p class="journey-title"><span class="kite-mark" aria-hidden="true"></span><span>Follow one merchant<span class="journey-dir">, left to right</span></span></p>
       </div>
       <div class="journey-row">
         <div class="journey-step"><span class="journey-n">1</span><b>Finds PayGlocal</b><span class="journey-what">The website</span><span class="journey-line">The redesigned site explains the product and starts the sign-up.</span></div>
