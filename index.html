@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="color-scheme" content="light dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Sanjana Palisetti: product, payments and UX. Case studies, projects and Kite UI.">
@@ -392,7 +393,10 @@ a { color: var(--k-accent-ink); }
   --v-violet: var(--k-accent); --v-coral: var(--k-accent-2); --v-sky: var(--k-info); --v-lilac: var(--k-accent-soft);
   --v-violet: hsl(from var(--k-accent) h 88% 60%); --v-coral: hsl(from var(--k-accent-2) h 96% 62%); --v-sky: hsl(from var(--k-info) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
 body { letter-spacing: .004em; }
-h1, h2, h3 { font-family: var(--k-font-display); letter-spacing: -.018em; text-wrap: balance; margin: 0; color: var(--k-ink); }
+/* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
+:root { color-scheme: only light; }
+:root[data-theme="light"] { color-scheme: only light; }
+h1, h2, h3 { font-family: var(--k-font-display); letter-spacing: -.004em; text-wrap: balance; margin: 0; color: var(--k-ink); }
 p { margin: 0; }
 [id] { scroll-margin-top: 96px; }
 
@@ -411,7 +415,7 @@ p { margin: 0; }
   border-bottom: 1px solid var(--k-line);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding-block: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--k-ink); font: 700 var(--k-text-md)/1 var(--k-font-display); letter-spacing: -.02em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--k-ink); font: 700 var(--k-text-md)/1 var(--k-font-display); letter-spacing: -.005em; }
 .kite-mark { width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, var(--k-accent), var(--k-accent-2)); flex: none; }
 .nav-links { display: flex; gap: 2px; overflow-x: auto; min-width: 0; }
 .nav-links a { padding: 8px 10px; border-radius: var(--k-radius); color: var(--k-muted); font: 500 var(--k-text-sm)/1 var(--k-font-body); text-decoration: none; white-space: nowrap; }
@@ -456,6 +460,8 @@ p { margin: 0; }
 .lede { font-size: var(--k-text-md); line-height: 1.6; color: var(--k-muted); max-width: 52ch; }
 .hero .lede { color: color-mix(in srgb, var(--k-ink) 86%, transparent); }
 .hero-status { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin: 8px 0 0; padding: 6px 14px 6px 8px; border-radius: 999px; font: 500 var(--k-text-sm)/1.2 var(--k-font-body); color: #0b5c3f; background: color-mix(in srgb, #dff6ea 82%, transparent); border: 1.5px solid #3fae7d; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.hero-status { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 520px) { .hero-status { flex-wrap: wrap; row-gap: 4px; border-radius: 18px; padding: 8px 12px 8px 8px; } }
 .hero-status b { font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #2f9d6d; color: #ffffff; letter-spacing: .02em; }
 :root[data-theme="dark"] .hero-status { color: #bff0d8; background: color-mix(in srgb, #0f3a2a 80%, transparent); border-color: #3fae7d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-status { color: #bff0d8; background: color-mix(in srgb, #0f3a2a 80%, transparent); border-color: #3fae7d; } }
@@ -490,7 +496,7 @@ p { margin: 0; }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
 .principle { display: grid; gap: 10px; align-content: start; padding: 4px 28px; border-left: 2px dotted var(--k-line-strong); }
 .principle:first-child { padding-left: 0; border-left: 0; }
-.principle h3 em { font-style: normal; display: block; font-size: var(--k-text-2xl); line-height: 1.1; letter-spacing: -.03em; background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.principle h3 em { font-style: normal; display: block; font-size: var(--k-text-2xl); line-height: 1.1; letter-spacing: -.015em; background: linear-gradient(90deg, var(--k-accent), var(--k-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .p-mark-old { width: 28px; height: 28px; border-radius: 8px; transform: rotate(45deg) scale(.7); background: linear-gradient(135deg, var(--k-accent), var(--k-accent-2)); opacity: .9; margin-bottom: 4px; }
 .principle:nth-child(2) .p-mark { border-radius: 50%; }
 .principle:nth-child(3) .p-mark { border-radius: 8px 50% 50% 50%; }
@@ -503,7 +509,7 @@ p { margin: 0; }
 .case-copy { display: grid; gap: 18px; align-content: start; }
 .case-copy h2 { font-size: var(--k-text-2xl); line-height: 1.12; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; }
-.case-copy h3 { font: 600 var(--k-text-lg)/1.25 var(--k-font-display); letter-spacing: -.015em; color: var(--k-ink); margin-top: 14px; margin-bottom: -8px; }
+.case-copy h3 { font: 600 var(--k-text-lg)/1.25 var(--k-font-display); letter-spacing: 0; color: var(--k-ink); margin-top: 14px; margin-bottom: -8px; }
 .case-copy p, .case-copy li { color: var(--k-muted); line-height: 1.65; max-width: 62ch; }
 .case-copy ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 .case-copy strong { color: var(--k-ink); font-weight: 600; }
@@ -710,7 +716,7 @@ p { margin: 0; }
 .journey, .flow { border: 1px solid var(--k-line); border-radius: var(--k-radius-lg); background: radial-gradient(circle, var(--k-line-strong) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--k-surface); }
 .journey { --gap: 38px; padding: 26px 28px 30px; margin-bottom: 8px; display: grid; gap: 22px; }
 .journey-head { display: grid; gap: 6px; }
-.journey-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 var(--k-text-xl)/1.15 var(--k-font-display); letter-spacing: -.02em; color: var(--k-ink); }
+.journey-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 var(--k-text-xl)/1.15 var(--k-font-display); letter-spacing: -.005em; color: var(--k-ink); }
 .journey-sub { margin: 0; color: var(--k-muted); font-size: var(--k-text-sm); }
 .journey-step b { order: 0; }
 .journey-go { margin-top: 8px; font: 600 var(--k-text-xs)/1 var(--k-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--k-subtle); }
@@ -829,7 +835,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
 
 /* Hero name */
-.hero-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 var(--k-text-lg)/1.2 var(--k-font-display); letter-spacing: -.02em; color: var(--k-ink); }
+.hero-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 var(--k-text-lg)/1.2 var(--k-font-display); letter-spacing: -.005em; color: var(--k-ink); }
 .hero-name > span:last-child { font: 500 var(--k-text-xs)/1.2 var(--k-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-accent-ink); padding-left: 10px; border-left: 2px dotted var(--k-line-strong); }
 
 /* Case-study numbers */
@@ -930,7 +936,7 @@ section[data-view="home"] .principle h3 em { background: none; -webkit-backgroun
 @media (prefers-reduced-motion: reduce) { .galaxy-button .spark, .galaxy-button .spark::before, .galaxy-button .star { animation: none; } }
 .site-footer .wrap.talk { align-items: center; }
 .talk-line, .burst-hint { position: relative; z-index: 2; }
-.talk-line { font-size: clamp(1.375rem, 1rem + 1.8vw, 2.125rem) !important; font-weight: 700 !important; letter-spacing: -.025em !important; color: var(--k-ink) !important; }
+.talk-line { font-size: clamp(1.375rem, 1rem + 1.8vw, 2.125rem) !important; font-weight: 700 !important; letter-spacing: -.01em !important; color: var(--k-ink) !important; }
 
 /* Footer toy: a burst of threads that lean toward the cursor */
 .burst-wrap { position: relative; height: 190px; margin-top: 8px; overflow: hidden; }
@@ -1090,7 +1096,7 @@ section[data-view="home"] .principle h3 em { background: none; -webkit-backgroun
     <div class="wrap hero-grid">
       <div class="hero-copy" id="heroCopy">
         <p class="hero-name"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti <span>Product · Payments · UX</span></p>
-        <h1>I do the thinking so your customers <em>don’t have to.</em></h1>
+        <h1>I do the thinking <span style="white-space:nowrap">so your customers</span> <em>don’t have to.</em></h1>
         <p class="lede">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. I notice the small details customers feel but never mention. Help me help you build products that are loved &amp; last.</p>
         <div class="cta-row">
           <a class="k-btn k-btn--primary" href="#work">See my work <span class="k-arrow"></span></a>
