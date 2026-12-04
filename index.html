@@ -2702,6 +2702,9 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         note(659.25, .375, .55, .05, 'square', true); note(329.63, .375, .55, .03, 'triangle'); note(130.81, .375, .3, .05, 'triangle');
         setTimeout(function () { ac.close(); }, 2200); } catch (e) {}
     }
+    /* for testing: typing the word "kites" anywhere on the page forgets the award, so it can be earned again */
+    var typed = ''; window.addEventListener('keydown', function (e) { if (e.key && e.key.length === 1) { typed = (typed + e.key.toLowerCase()).slice(-5);
+      if (typed === 'kites') { typed = ''; freed.n = 0; freed.shown = false; try { localStorage.removeItem('kites-freed'); localStorage.removeItem('kites-award'); } catch (err) {} } } });
     /* a kite slips its string: the very kite that was flying there lifts off and rises up the page */
     function cutLoose(k, ms) { k.gone = ms; freed(); ensureOver(); var rc = cv.getBoundingClientRect();
       free.push({ x: rc.left + k.x, py: rc.top + window.scrollY + k.y, y: 0, vx: k.vx, vy: k.vy, rise: -(1.5 + Math.random() * .9), drift: (Math.random() - .4) * .9, trav: 0, far: 1500 + Math.random() * 900,
