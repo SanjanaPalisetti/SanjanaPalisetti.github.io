@@ -404,11 +404,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a { color: var(--k-accent-ink); }
 :root {
   /* bright companions to the accent, the same ones the hero is painted with */
-  --g-third: var(--k-info);
-  --v-violet: var(--k-accent); --v-coral: var(--k-accent-2); --v-sky: var(--g-third); --v-lilac: var(--k-accent-soft);
-  --v-violet: hsl(from var(--k-accent) h 88% 60%); --v-coral: hsl(from var(--k-accent-2) h 96% 62%); --v-sky: hsl(from var(--g-third) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
+  --g-first: var(--k-accent); --g-second: var(--k-accent-2); --g-third: var(--k-info);
+  --v-violet: var(--g-first); --v-coral: var(--g-second); --v-sky: var(--g-third); --v-lilac: var(--k-accent-soft);
+  --v-violet: hsl(from var(--g-first) h 88% 60%); --v-coral: hsl(from var(--g-second) h 96% 62%); --v-sky: hsl(from var(--g-third) h 92% 60%); --v-lilac: hsl(from var(--k-accent) h 95% 82%); }
 /* teal and its blue partner are both cool, so its third colour is a warm yellow */
 :root[data-accent="teal"] { --g-third: #ffc24d; }
+/* persimmon and amber are neighbours on the colour wheel, so each gets its own company: persimmon is a sunset (coral, rose, a little violet), amber is honey (gold, yellow, a little green) */
+:root[data-accent="persimmon"] { --g-second: #ff4f8b; --g-third: #8b6bff; }
+:root[data-accent="amber"] { --g-first: #c08a00; --g-second: #dba900; --g-third: #4dbd8c; --btn-bright: #b47a00 !important; }
+:root[data-theme="dark"][data-accent="persimmon"] { --g-second: #ff7aa8; }
+:root[data-theme="dark"][data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="persimmon"] { --g-second: #ff7aa8; } :root:not([data-theme="light"])[data-accent="amber"] { --g-first: #fbbf24; --g-second: #ffe27a; } }
+section:not([data-view="kite"]) .hero h1 em { background-image: linear-gradient(90deg, var(--g-first), var(--g-second)); }
 body { letter-spacing: .004em; }
 /* One rule for colour: the solid bright accent belongs to primary buttons only. Everything else that used it steps back to ink or a soft tint */
 .work-card .more { color: var(--k-ink) !important; }
@@ -2546,7 +2553,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   function readCols() {
     var cs = getComputedStyle(root), th = root.getAttribute('data-theme');
     var dark = th ? th === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    gCols = ['--k-accent-soft', '--k-accent-2', '--k-accent', '--g-third'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); });
+    gCols = ['--k-accent-soft', '--g-second', '--g-first', '--g-third'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); });
     fxMode = { teal: 1, persimmon: 2, magenta: 3, amber: 4 }[root.getAttribute('data-accent')] || 0;
     if (!dark) gCols = [vivid(gCols[2], .80, .95), vivid(gCols[1], .68, 1), vivid(gCols[2], .62, .92), vivid(gCols[3], .74, 1)];
   }
