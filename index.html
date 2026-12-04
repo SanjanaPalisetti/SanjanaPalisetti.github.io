@@ -431,18 +431,10 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
 :root[data-accent="magenta"] { --btn-bright: #d0339a !important; }
 .journey-step { padding: 14px 14px 15px !important; }
 .galaxy-button a { --k-on-accent: #ffffff; }
-/* Each accent gets its own quiet texture inside the hero colour: stars for teal, sun rings for persimmon, soft lights for magenta, honeycomb for amber. Plum stays plain */
-.hero-ground::before, .hero-ground::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; -webkit-mask-image: linear-gradient(100deg, transparent 34%, #000 72%); mask-image: linear-gradient(100deg, transparent 34%, #000 72%); }
-:root[data-accent="teal"] .hero-ground::after { opacity: .85; background-image: radial-gradient(1.9px 1.9px at 169px 81px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.4px 2.4px at 28px 41px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 52px 191px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.4px 1.4px at 263px 113px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.5px 1.5px at 226px 218px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.9px 1.9px at 50px 286px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.5px 2.5px at 293px 67px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 326px 325px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 35px 299px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.5px 1.5px at 29px 117px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.9px 1.9px at 72px 152px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 280px 64px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.5px 1.5px at 290px 96px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(1.6px 1.6px at 296px 331px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.3px 2.3px at 53px 284px, rgba(255,255,255,0.95) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 292px 34px, rgba(255,255,255,0.95) 60%, transparent 100%); background-size: 340px 340px; }
-:root[data-accent="teal"] .hero-ground::before { opacity: .9; background-image: radial-gradient(2.7px 2.7px at 131px 178px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.7px 2.7px at 202px 84px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.5px 2.5px at 240px 120px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.3px 2.3px at 67px 207px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 203px 66px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.7px 2.7px at 80px 138px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.6px 2.6px at 91px 190px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.1px 2.1px at 159px 254px, rgba(255,255,255,1) 60%, transparent 100%), radial-gradient(2.2px 2.2px at 135px 111px, rgba(255,255,255,1) 60%, transparent 100%); background-size: 260px 260px; animation: fx-twinkle 4.5s ease-in-out infinite; }
-@keyframes fx-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .15; } }
-:root[data-accent="persimmon"] .hero-ground::after { opacity: 1; background: repeating-radial-gradient(circle at 88% 4%, rgba(255,255,255,.22) 0 1.5px, transparent 1.5px 54px); }
-:root[data-accent="persimmon"] .hero-ground::before { opacity: 1; background: radial-gradient(circle at 88% 4%, rgba(255,255,255,.4) 0 60px, rgba(255,255,255,.12) 61px 110px, transparent 111px); }
-:root[data-accent="magenta"] .hero-ground::after { opacity: 1; background-image: radial-gradient(circle at 62% 30%, rgba(255,255,255,.2) 0 46px, transparent 60px), radial-gradient(circle at 80% 58%, rgba(255,255,255,.16) 0 70px, transparent 88px), radial-gradient(circle at 93% 22%, rgba(255,255,255,.22) 0 30px, transparent 42px), radial-gradient(circle at 71% 72%, rgba(255,255,255,.14) 0 24px, transparent 34px); animation: fx-float 14s ease-in-out infinite alternate; }
-:root[data-accent="magenta"] .hero-ground::before { opacity: 1; background-image: radial-gradient(circle at 54% 60%, rgba(255,255,255,.14) 0 34px, transparent 46px), radial-gradient(circle at 86% 40%, rgba(255,255,255,.12) 0 52px, transparent 68px), radial-gradient(circle at 97% 66%, rgba(255,255,255,.18) 0 40px, transparent 54px); animation: fx-float 18s ease-in-out infinite alternate-reverse; }
-@keyframes fx-float { from { transform: translate3d(0, 10px, 0); } to { transform: translate3d(-14px, -12px, 0); } }
-:root[data-accent="amber"] .hero-ground::after { opacity: .55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1l27 15.5v32L28 64 1 48.5v-32zM28 64v33M1 0v16.5M55 0v16.5' fill='none' stroke='white' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E"); background-size: 56px 97px; }
-@media (prefers-reduced-motion: reduce) { .hero-ground::before, .hero-ground::after { animation: none !important; } }
+/* Theme textures are drawn by a second, full-resolution canvas over the gradient (see the script): same flow field, same clock */
+.hero-ground canvas.fx { z-index: 1; opacity: 0; transition: opacity .6s; }
+.hero-ground canvas.fx.on { opacity: 1; }
+@media (max-width: 640px) { .hero-ground canvas.fx { display: none; } }
 /* tell browsers this page handles its own light and dark, so none of them force-darken the light theme */
 :root { color-scheme: only light; }
 :root[data-theme="light"] { color-scheme: only light; }
@@ -2471,6 +2463,32 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     'float w=fb(q*1.2+vec2(t*.05,-t*.03));q+=.35*vec2(w,fb(q+3.1));' +
     'float a=fb(q*1.3+vec2(-t*.06,t*.04));float b=fb(q*1.1+vec2(t*.04,t*.05)+5.);float d=fb(q*1.7+vec2(t*.03,-t*.06)+11.);' +
     'vec3 c=mix(c0,c1,smoothstep(.25,.7,a));c=mix(c,c2,smoothstep(.35,.75,b));c=mix(c,c3,smoothstep(.55,.85,d)*.8);gl_FragColor=vec4(c,1.);}';
+  /* Theme textures: stars (teal), sun ripples (persimmon), soft lights (magenta), honeycomb (amber). Drawn at full resolution over the gradient, reading the same flow field and clock, so they move with the colour beneath them */
+  var FX = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
+    'uniform float t,m,dp,k;uniform vec2 r;' +
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float fb(vec2 p){return .6*n(p)+.3*n(p*2.03+7.)+.1*n(p*4.01+13.);}' +
+    'float stars(vec2 sp,float cs,float tw){vec2 c=floor(sp/cs),f=fract(sp/cs);float e=step(.5,h(c+3.));vec2 o=.15+.7*vec2(h(c),h(c+7.));vec2 dl=(f-o)*cs;float dist=length(dl);float sz=.7+1.5*h(c+11.);' +
+      'float tk=.55+.45*sin(t*tw+h(c+5.)*6.283);float core=smoothstep(sz,sz*.25,dist);float glow=.22*smoothstep(sz*6.,0.,dist);' +
+      'float big=step(.86,h(c+17.));float ray=big*.5*max(smoothstep(.9,0.,abs(dl.x))*smoothstep(sz*9.,0.,abs(dl.y)),smoothstep(.9,0.,abs(dl.y))*smoothstep(sz*9.,0.,abs(dl.x)));' +
+      'return e*tk*(core+glow+ray);}' +
+    'float discs(vec2 sp,float cs){vec2 c=floor(sp/cs),f=fract(sp/cs);float R=cs*(.12+.2*h(c+2.));float pad=R/cs+.02;vec2 o=pad+(1.-2.*pad)*vec2(h(c),h(c+7.));float dist=length((f-o)*cs);' +
+      'float e=step(.35,h(c+3.));float fill=smoothstep(R,R-1.6,dist)*(.05+.09*h(c+9.));float rim=smoothstep(1.8,0.,abs(dist-R+1.6))*.07;return e*(fill+rim);}' +
+    'void main(){vec2 u=gl_FragCoord.xy/r;vec2 q=vec2(u.x*1.6,u.y*1.1);vec2 p=gl_FragCoord.xy/dp;' +
+    'float w=fb(q*1.2+vec2(t*.05,-t*.03));q+=.35*vec2(w,fb(q+3.1));' +
+    'float a=fb(q*1.3+vec2(-t*.06,t*.04));float b=fb(q*1.1+vec2(t*.04,t*.05)+5.);float d=fb(q*1.7+vec2(t*.03,-t*.06)+11.);' +
+    'float A=smoothstep(.25,.7,a),B=smoothstep(.35,.75,b),D=smoothstep(.55,.85,d);float v=0.;' +
+    'if(m<1.5){vec2 sp=p+70.*vec2(w,a);float deep=.3+.7*max(B,D);v=deep*(stars(sp,44.,.55)+.8*stars(sp*1.0+vec2(13.,29.),83.,.35))+.35*stars(p+30.*vec2(a,w)+vec2(71.,5.),27.,.8)*deep;}' +
+    'else if(m<2.5){vec2 c=vec2(.9,.97);float dd=length((u-c)*vec2(r.x/r.y,1.))*r.y/dp;float wd=dd+46.*(w-.5)+30.*(a-.5);float ph=wd/62.-t*.03;float ln=abs(fract(ph)-.5)*62.;' +
+      'float ring=smoothstep(1.3,.2,ln)*exp(-dd/620.)*(.2+.25*B);float sun=smoothstep(64.,60.,dd)*.3+exp(-dd/150.)*.22;v=ring+sun;}' +
+    'else if(m<3.5){vec2 fl=110.*vec2(w-.5,a-.5)+vec2(0.,t*1.6);v=(discs(p+fl,210.)+discs(p*1.+fl*.6+vec2(97.,41.),330.)+.8*discs(p+fl*1.4+vec2(31.,160.),130.))*(.45+.9*B);}' +
+    'else{vec2 sz=vec2(1.,1.7320508);vec2 hp=p/30.;vec4 hc=floor(vec4(hp,hp-vec2(.5,1.))/sz.xyxy)+.5;vec4 hh=vec4(hp-hc.xy*sz,hp-(hc.zw+.5)*sz);' +
+      'vec2 lo=dot(hh.xy,hh.xy)<dot(hh.zw,hh.zw)?hh.xy:hh.zw;vec2 ctr=hp-lo;vec2 al=abs(lo);float hd=max(dot(al,sz*.5),al.x);float edge=(.5-hd)*30.;' +
+      'vec2 cu=ctr*30.*dp/r;vec2 qc=vec2(cu.x*1.6,cu.y*1.1);float cw=fb(qc*1.2+vec2(t*.05,-t*.03));qc+=.35*vec2(cw,fb(qc+3.1));float cb=fb(qc*1.1+vec2(t*.04,t*.05)+5.);float ca=fb(qc*1.3+vec2(-t*.06,t*.04));' +
+      'float lit=smoothstep(.52,.74,cb);float ln=smoothstep(1.3,.15,edge)*(.07+.2*smoothstep(.3,.7,ca));float fill=lit*.13*smoothstep(0.,3.,edge);v=ln+fill;}' +
+    'v*=k*smoothstep(.26,.6,u.x);v=clamp(v,0.,.9);gl_FragColor=vec4(v);}';
+  var fxMode = 0, fxK = 1;
   function hex3(v) { var m = /^#([0-9a-f]{6})$/i.exec(v); var n = m ? parseInt(m[1], 16) : 0xffffff; return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
   var grounds = [], still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, gRaf = 0, gCols = [];
   document.querySelectorAll('.hero-ground').forEach(function (el) {
@@ -2485,7 +2503,18 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     gl.uniform2f(gl.getUniformLocation(pr, 'r'), cv.width, cv.height);
     el.appendChild(cv); el.classList.add('is-live');
-    grounds.push({ el: el, gl: gl, pr: pr, pinned: !!el.closest('.hero-pin') });
+    var g = { el: el, gl: gl, pr: pr, pinned: !!el.closest('.hero-pin') }; grounds.push(g);
+    var fc = document.createElement('canvas'); fc.className = 'fx'; var fg = null; try { fg = fc.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); } catch (e) {}
+    if (!fg) return;
+    var mk2 = function (type, src) { var sh = fg.createShader(type); fg.shaderSource(sh, src); fg.compileShader(sh); return sh; };
+    var fp = fg.createProgram(); fg.attachShader(fp, mk2(fg.VERTEX_SHADER, VS)); fg.attachShader(fp, mk2(fg.FRAGMENT_SHADER, FX)); fg.linkProgram(fp);
+    if (!fg.getProgramParameter(fp, fg.LINK_STATUS)) return;
+    fg.useProgram(fp);
+    fg.bindBuffer(fg.ARRAY_BUFFER, fg.createBuffer()); fg.bufferData(fg.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), fg.STATIC_DRAW);
+    var fl = fg.getAttribLocation(fp, 'a'); fg.enableVertexAttribArray(fl); fg.vertexAttribPointer(fl, 2, fg.FLOAT, false, 0, 0);
+    el.appendChild(fc); g.fx = { cv: fc, gl: fg, pr: fp, dp: 1 };
+    g.size = function () { var bx = el.getBoundingClientRect(), dp = Math.min(window.devicePixelRatio || 1, 2), W = Math.max(2, Math.round(bx.width * dp)), H = Math.max(2, Math.round(bx.height * dp));
+      if (fc.width !== W || fc.height !== H) { fc.width = W; fc.height = H; fg.viewport(0, 0, W, H); } g.fx.dp = dp; };
   });
   /* Light mode wants luminous colour, not ink: lift each tone to a bright, saturated version of itself */
   function vivid(c, light, sat) {
@@ -2499,6 +2528,8 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     var cs = getComputedStyle(root), th = root.getAttribute('data-theme');
     var dark = th ? th === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     gCols = ['--k-accent-soft', '--k-accent-2', '--k-accent', '--g-third'].map(function (v) { return hex3(cs.getPropertyValue(v).trim()); });
+    fxMode = { teal: 1, persimmon: 2, magenta: 3, amber: 4 }[root.getAttribute('data-accent')] || 0; fxK = dark ? 1 : 1.55;
+    (grounds || []).forEach(function (g) { if (g.fx) g.fx.cv.classList.toggle('on', fxMode > 0); });
     if (!dark) gCols = [vivid(gCols[2], .80, .95), vivid(gCols[1], .68, 1), vivid(gCols[2], .62, .92), vivid(gCols[3], .74, 1)];
   }
   function drawGrounds(ms) {
@@ -2509,6 +2540,9 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       gl.uniform1f(gl.getUniformLocation(o.pr, 't'), ms / 1000 * 5.5);
       ['c0', 'c1', 'c2', 'c3'].forEach(function (nme, i) { gl.uniform3fv(gl.getUniformLocation(o.pr, nme), gCols[i]); });
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (o.fx && fxMode) { var f = o.fx.gl, fp = o.fx.pr; o.size();
+        f.uniform1f(f.getUniformLocation(fp, 't'), ms / 1000 * 5.5); f.uniform1f(f.getUniformLocation(fp, 'm'), fxMode); f.uniform1f(f.getUniformLocation(fp, 'dp'), o.fx.dp); f.uniform1f(f.getUniformLocation(fp, 'k'), fxK);
+        f.uniform2f(f.getUniformLocation(fp, 'r'), o.fx.cv.width, o.fx.cv.height); f.drawArrays(f.TRIANGLE_STRIP, 0, 4); }
     });
     if (live && !still && !document.hidden) gRaf = requestAnimationFrame(drawGrounds);
   }
