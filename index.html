@@ -2463,7 +2463,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     'float w=fb(q*1.2+vec2(t*.05,-t*.03));q+=.35*vec2(w,fb(q+3.1));' +
     'float a=fb(q*1.3+vec2(-t*.06,t*.04));float b=fb(q*1.1+vec2(t*.04,t*.05)+5.);float d=fb(q*1.7+vec2(t*.03,-t*.06)+11.);' +
     'vec3 c=mix(c0,c1,smoothstep(.25,.7,a));c=mix(c,c2,smoothstep(.35,.75,b));c=mix(c,c3,smoothstep(.55,.85,d)*.8);gl_FragColor=vec4(c,1.);}';
-  /* Theme textures: contour lines (teal), sun ripples (persimmon), halftone dots (magenta), honeycomb (amber). Drawn at full resolution over the gradient, reading the same flow field and clock, so they move with the colour beneath them */
+  /* Theme textures: aurora veils (teal), sun ripples (persimmon), silk sheen (magenta), honeycomb (amber). Drawn at full resolution over the gradient, reading the same flow field and clock, so they move with the colour beneath them */
   var FX = '#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
     'uniform float t,m,dp,k;uniform vec2 r;' +
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
@@ -2473,13 +2473,11 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     'float w=fb(q*1.2+vec2(t*.05,-t*.03));q+=.35*vec2(w,fb(q+3.1));' +
     'float a=fb(q*1.3+vec2(-t*.06,t*.04));float b=fb(q*1.1+vec2(t*.04,t*.05)+5.);float d=fb(q*1.7+vec2(t*.03,-t*.06)+11.);' +
     'float A=smoothstep(.25,.7,a),B=smoothstep(.35,.75,b),D=smoothstep(.55,.85,d);float v=0.;' +
-    'if(m<1.5){\n#ifdef GL_OES_standard_derivatives\nfloat g=(.62*n(q*1.15+vec2(-t*.05,t*.035))+.38*n(q*2.1+vec2(t*.03,t*.04)+9.))*30.;float fw=max(fwidth(g),.0001);float dl=abs(fract(g-.5)-.5)/fw/dp;' +
-      'float idx=step(mod(floor(g+.5),4.),.5);float ln=smoothstep(1.1,.2,dl);v=ln*(.3+.3*idx)*(.55+.6*max(B,D));\n#endif\n}' +
+    'if(m<1.5){float x=u.x*5.2+2.2*(w-.5)+.9*(a-.5);float c1=n(vec2(x,t*.022));float c2=n(vec2(x*2.3+4.,-t*.03+2.));float veil=pow(c1,3.)*.8+pow(c2,4.)*.45;' +
+      'float fall=smoothstep(.05,.95,u.y)*(.55+.45*n(vec2(x*.7,u.y*1.6-t*.02)));float mist=pow(fb(q*.9+vec2(t*.02,-t*.015)+21.),2.)*.35;v=(veil*fall+mist*.5)*.36*(.5+.5*max(B,D));}' +
     'else if(m<2.5){vec2 c=vec2(.9,.97);float dd=length((u-c)*vec2(r.x/r.y,1.))*r.y/dp;float wd=dd+46.*(w-.5)+30.*(a-.5);float ph=wd/62.-t*.03;float ln=abs(fract(ph)-.5)*62.;' +
       'float ring=smoothstep(1.3,.2,ln)*exp(-dd/620.)*(.2+.25*B);float sun=smoothstep(64.,60.,dd)*.3+exp(-dd/150.)*.22;v=ring+sun;}' +
-    'else if(m<3.5){float G=14.;mat2 R=mat2(.8660254,-.5,.5,.8660254);vec2 rp=R*p;vec2 ce=(floor(rp/G)+.5)*G;vec2 cp=ce*R;vec2 cu=cp*dp/r;vec2 qc=vec2(cu.x*1.6,cu.y*1.1);' +
-      'float cw=fb(qc*1.2+vec2(t*.05,-t*.03));qc+=.35*vec2(cw,fb(qc+3.1));float cb=smoothstep(.3,.78,fb(qc*1.1+vec2(t*.04,t*.05)+5.));float cd=smoothstep(.5,.85,fb(qc*1.7+vec2(t*.03,-t*.06)+11.));' +
-      'float rad=G*.5*(.06+.66*max(cb,cd*.8));float dist=length(rp-ce);v=smoothstep(rad,rad-1.1,dist)*.2*smoothstep(.9,2.2,rad);}' +
+    'else if(m<3.5){float ph=(q.x*.9+q.y*1.5)*3.4+5.*(w-.5)+2.2*(a-.5)+t*.018;float f1=pow(.5+.5*sin(ph),9.);float f2=pow(.5+.5*sin(ph*1.9+1.7+2.*(b-.5)),14.);v=(f1*.11+f2*.06)*(.4+.6*B);}' +
     'else{vec2 sz=vec2(1.,1.7320508);vec2 hp=p/30.;vec4 hc=floor(vec4(hp,hp-vec2(.5,1.))/sz.xyxy)+.5;vec4 hh=vec4(hp-hc.xy*sz,hp-(hc.zw+.5)*sz);' +
       'vec2 lo=dot(hh.xy,hh.xy)<dot(hh.zw,hh.zw)?hh.xy:hh.zw;vec2 ctr=hp-lo;vec2 al=abs(lo);float hd=max(dot(al,sz*.5),al.x);float edge=(.5-hd)*30.;' +
       'vec2 cu=ctr*30.*dp/r;vec2 qc=vec2(cu.x*1.6,cu.y*1.1);float cw=fb(qc*1.2+vec2(t*.05,-t*.03));qc+=.35*vec2(cw,fb(qc+3.1));float cb=fb(qc*1.1+vec2(t*.04,t*.05)+5.);float ca=fb(qc*1.3+vec2(-t*.06,t*.04));' +
