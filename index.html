@@ -2402,23 +2402,6 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     io.observe(card);
   })();
 
-  /* Phones: when a downward scroll stops just short of a work post or section, finish the move so it sits under the header. Never pulls backwards. */
-  (function () {
-    var phone = window.matchMedia('(max-width: 640px)'), lastY = window.scrollY, dir = 0, timer = 0, touching = false, busy = false;
-    function targets() { return document.querySelectorAll('section[data-view="work"]:not([hidden]) .case:not(.is-open), section[data-view="home"]:not([hidden]) .band, section[data-view="about"]:not([hidden]) .band'); }
-    function settle() {
-      if (!phone.matches || touching || busy || dir <= 0) return;
-      var hdr = document.querySelector('.site-header'), top = (hdr ? hdr.offsetHeight : 66) + 4, best = null, bestGap = 1e9;
-      targets().forEach(function (el) { var gap = el.getBoundingClientRect().top - top; if (gap > 6 && gap < 110 && gap < bestGap) { best = el; bestGap = gap; } });
-      if (!best) return;
-      if (window.scrollY + bestGap > document.documentElement.scrollHeight - window.innerHeight - 2) return;
-      busy = true; window.scrollBy({ top: bestGap, behavior: 'smooth' }); setTimeout(function () { busy = false; lastY = window.scrollY; }, 500);
-    }
-    window.addEventListener('scroll', function () { var y = window.scrollY; if (!busy) dir = y > lastY ? 1 : y < lastY ? -1 : dir; lastY = y; clearTimeout(timer); timer = setTimeout(settle, 160); }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(timer); }, { passive: true });
-    window.addEventListener('touchend', function () { touching = false; clearTimeout(timer); timer = setTimeout(settle, 220); }, { passive: true });
-  })();
-
   /* On phones each habit is a row that opens to show its explanation */
   document.querySelectorAll('section[data-view="home"] .principle').forEach(function (el) {
     var phone = window.matchMedia('(max-width: 640px)');
