@@ -1428,6 +1428,26 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 :root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary::after, :root[data-accent="magenta"] .sketch-page::before, :root[data-accent="magenta"] .sketch-page::after { display: none; content: none; }
 /* the resume page sits in the middle of the page */
 .resume { margin-inline: auto; }
+
+/* Midnight hammer: polished, not sketched. A violet glass head with a lit edge on a dark grip, and each strike leaves a soft ring of light on the card's edge */
+.fixit-hammer--mid, .fixit-spark { display: none; }
+:root[data-accent="magenta"] .fixit-hammer:not(.fixit-hammer--mid) { display: none; }
+:root[data-accent="magenta"] .fixit-hammer--mid { display: block; filter: drop-shadow(0 6px 10px rgba(20, 14, 70, .45)) drop-shadow(0 0 10px var(--hm-glow));
+  --hm-1: #f3efff; --hm-2: #a996ff; --hm-3: #5a49d8; --hm-g1: #3b3570; --hm-g2: #1d1a3f; --hm-edge: rgba(255, 255, 255, .85); --hm-glow: rgba(150, 130, 255, .45); }
+:root[data-accent="magenta"] .fixit-hammer--mid path { fill: none; stroke: none; }
+:root[data-accent="magenta"] .fixit-hammer--mid .hm-grip { stroke: url(#hmGrip); stroke-width: 7.5; stroke-linecap: round; }
+:root[data-accent="magenta"] .fixit-hammer--mid .hm-grip-hi { stroke: rgba(200, 188, 255, .35); stroke-width: 1.4; stroke-linecap: round; }
+:root[data-accent="magenta"] .fixit-hammer--mid .hm-head { fill: url(#hmHead); stroke: url(#hmHead); stroke-width: 4; stroke-linejoin: round; }
+:root[data-accent="magenta"] .fixit-hammer--mid .hm-hi { stroke: var(--hm-edge); stroke-width: 1.6; stroke-linecap: round; }
+:root[data-accent="magenta"] .fixit-hammer--mid .hm-face { stroke: #ffffff; stroke-width: 4.5; stroke-linecap: round; opacity: .9; }
+:root[data-theme="light"][data-accent="magenta"] .fixit-hammer--mid { --hm-1: #d9d0ff; --hm-2: #8670f0; --hm-3: #4a37c4; --hm-g1: #4a4380; --hm-g2: #29244f; --hm-glow: rgba(120, 96, 255, .25); }
+@media not (prefers-color-scheme: dark) { :root:not([data-theme="dark"])[data-accent="magenta"] .fixit-hammer--mid { --hm-1: #d9d0ff; --hm-2: #8670f0; --hm-3: #4a37c4; --hm-g1: #4a4380; --hm-g2: #29244f; --hm-glow: rgba(120, 96, 255, .25); } }
+:root[data-accent="magenta"] .fixit-spark { display: block; position: absolute; right: 62px; top: -4px; width: 34px; height: 12px; border-radius: 50%; pointer-events: none; z-index: 1; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(190, 172, 255, .55) 45%, transparent); box-shadow: 0 0 18px 4px rgba(150, 130, 255, .45); }
+:root[data-theme="light"][data-accent="magenta"] .fixit-spark { background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(110, 86, 230, .45) 45%, transparent); box-shadow: 0 0 16px 3px rgba(110, 86, 230, .3); }
+:root[data-accent="magenta"] .fixit.is-fixing .fixit-spark { animation: fixit-spark 2s linear both; }
+@keyframes fixit-spark { 0%, 27% { opacity: 0; transform: scale(.4); } 29% { opacity: 1; transform: scale(.8); } 38% { opacity: 0; transform: scale(1.9); } 54% { opacity: 0; transform: scale(.4); } 56.5% { opacity: 1; transform: scale(.9); } 68%, 100% { opacity: 0; transform: scale(2.2); } }
+@media (max-width: 640px) { :root[data-accent="magenta"] .fixit-spark { right: 92px; } }
 </style>
 
 <div class="loader" aria-hidden="true"><div class="loader-inner"><span class="kite-mark"></span><span class="loader-name"><span>Sanjana Palisetti</span></span></div></div>
@@ -1560,7 +1580,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <span class="more">Browse the components <span class="k-arrow"></span></span>
         </a>
         <a class="k-card work-card fixit" href="#projects">
-          <svg class="fixit-hammer" viewBox="0 0 100 100" aria-hidden="true"><path d="M80 94L44 40"/><path d="M12 38l40-27 16 24-40 27z"/><path d="M22 44l10 15"/></svg>
+          <svg class="fixit-hammer" viewBox="0 0 100 100" aria-hidden="true"><path d="M80 94L44 40"/><path d="M12 38l40-27 16 24-40 27z"/><path d="M22 44l10 15"/></svg><svg class="fixit-hammer fixit-hammer--mid" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hmHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hm-1)"/><stop offset=".55" style="stop-color:var(--hm-2)"/><stop offset="1" style="stop-color:var(--hm-3)"/></linearGradient><linearGradient id="hmGrip" gradientUnits="userSpaceOnUse" x1="44" y1="40" x2="80" y2="94"><stop offset="0" style="stop-color:var(--hm-g1)"/><stop offset="1" style="stop-color:var(--hm-g2)"/></linearGradient></defs><path class="hm-grip" d="M80 92L46 42"/><path class="hm-grip-hi" d="M78 89L48 45"/><path class="hm-head" d="M14 38.5l37-25 15 22.5-37 25z"/><path class="hm-hi" d="M17 36.5l33-22.3"/><path class="hm-face" d="M14 38.5l15 22.5"/></svg><span class="fixit-spark" aria-hidden="true"></span>
           <span class="k-eyebrow">Workflow</span>
           <h3>A job search run like a product</h3>
           <p>A daily industry brief, a quiz that drills how companies make money, and a dashboard that tracks it all. Built with Claude.</p>
