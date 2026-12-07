@@ -467,12 +467,10 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
   .work-index-list { margin-left: 0; }
   .case[id] { scroll-margin-top: 124px; }
 }
-/* Midnight is the special theme: storm blue, indigo and violet. Its accent is violet, its button is the one warm thing on a cool page, a champagne gold, and its "nine reasons" drop the sketchbook for a pane of dark glass with an outlined numeral. The Kite UI page keeps Kite's own magenta */
+/* Midnight is the special theme: storm blue, indigo and violet. Its accent is violet, its button glows lavender with a glinting star, and its "nine reasons" drop the sketchbook for a pane of dark glass with an outlined numeral. The Kite UI page keeps Kite's own magenta */
 :root[data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #6f52d9; --k-accent-ink: #5a40c2; --k-accent-soft: #eeeafc; --k-accent-2: #5f7fe8; --k-on-accent: #ffffff; }
 :root[data-theme="dark"][data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #b7a3ff; --k-accent-ink: #cdbeff; --k-accent-soft: #24234a; --k-accent-2: #8fb0ff; --k-on-accent: #0f0d2a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-accent="magenta"] :is(.site-header, .site-footer, .work-index, section:not([data-view="kite"])) { --k-accent: #b7a3ff; --k-accent-ink: #cdbeff; --k-accent-soft: #24234a; --k-accent-2: #8fb0ff; --k-on-accent: #0f0d2a; } }
-:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary { color: #1b1640 !important; border: 0 !important; background: linear-gradient(180deg, #f0d596, #dcb468) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 10px 24px -12px rgba(150, 110, 30, .8) !important; }
-:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary:hover { background: linear-gradient(180deg, #f5dea6, #e2bd75) !important; }
 /* Nine reasons in Midnight: no notebook, no doodles. A pane of dark glass lit from two corners, the number drawn as a fine outline */
 :root[data-accent="magenta"] .reasons.reasons.reasons { --sk-paper: #0f1130; --sk-ink: #f3f1ff; --sk-line: transparent; }
 :root[data-accent="magenta"] .sketch-page { transform: none; border-radius: 22px; border: 1px solid rgba(190, 178, 255, .26); padding: clamp(28px, 4vw, 52px);
@@ -491,7 +489,7 @@ section:not([data-view="kite"]) .k-btn--primary, .site-footer .k-btn--primary { 
 :root[data-accent="magenta"] .sketch-btn { font: 600 var(--k-text-sm)/1 var(--k-font-body); border-radius: 999px; transform: none; border-width: 1px; padding: 9px 16px 9px 12px; }
 :root[data-accent="magenta"] .sketch-btn:hover { transform: none; }
 :root[data-accent="magenta"] .sketch-btn svg { filter: none; width: 16px; height: 16px; }
-/* How I work in Midnight: fine metal linework on a small tile of dark glass. Gold, copper, rose gold */
+/* How I work in Midnight: fine starlight linework on a small tile of dark glass */
 :root[data-accent="magenta"] .principle .p-doodle { filter: none !important; width: 56px !important; height: 56px !important; padding: 13px !important; box-sizing: border-box !important; border-radius: 16px !important; margin-bottom: 12px; overflow: visible;
   background: linear-gradient(150deg, #23265a, #121433) !important; box-shadow: inset 0 0 0 1px rgba(190, 178, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .14), 0 10px 20px -12px rgba(30, 24, 100, .8); }
 :root[data-accent="magenta"] .principle .p-doodle path { stroke-width: 4.5; }
@@ -1295,6 +1293,52 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 /* Light mode on a softer base: a dim lavender-grey page with cards a step lighter, so nothing glares at full white */
 :root[data-theme="light"] { --k-bg: #eceaf1; --k-surface: #e3e0ea; --k-raised: #f6f5f9; --k-ink: #1c1a33; --k-muted: #4d4a64; --k-subtle: #6a6782; --k-line: #d6d2e0; --k-line-strong: #c0bbcf; }
 @media not (prefers-color-scheme: dark) { :root:not([data-theme="dark"]) { --k-bg: #eceaf1; --k-surface: #e3e0ea; --k-raised: #f6f5f9; --k-ink: #1c1a33; --k-muted: #4d4a64; --k-subtle: #6a6782; --k-line: #d6d2e0; --k-line-strong: #c0bbcf; } }
+
+/* Open to work: a small badge in line with the name */
+.otw { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 8px; border-radius: 999px; font: 600 var(--k-text-xs)/1 var(--k-font-body); letter-spacing: 0; color: var(--k-ink); background: color-mix(in srgb, var(--k-raised) 70%, transparent); border: 1px solid var(--k-line); }
+.otw i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--v-coral); }
+.otw i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--v-coral); opacity: 0; animation: status-ping 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .otw i::after { animation: none; } }
+/* Light mode, take two: a deeper lavender base, alternate bands clearly a shade darker, and the hero colour spread evenly instead of fading out on the left */
+:root[data-theme="light"] { --k-bg: #e7e4ee; --k-surface: #d9d5e4; --k-raised: #f3f1f7; --k-line: #cfcadb; --k-line-strong: #b9b3ca; }
+@media not (prefers-color-scheme: dark) { :root:not([data-theme="dark"]) { --k-bg: #e7e4ee; --k-surface: #d9d5e4; --k-raised: #f3f1f7; --k-line: #cfcadb; --k-line-strong: #b9b3ca; } }
+:root[data-theme="light"] .band--alt { background: var(--k-surface); }
+@media (min-width: 1281px) { :root[data-theme="light"] .hero-pin .hero-ground { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.62) 0%, rgba(0,0,0,.72) 40%, #000 70%); mask-image: linear-gradient(to right, rgba(0,0,0,.62) 0%, rgba(0,0,0,.72) 40%, #000 70%); } }
+@media (min-width: 901px) and (max-width: 1280px) { :root[data-theme="light"] .hero-pin .hero-ground { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.42) 0%, rgba(0,0,0,.5) 40%, #000 72%); mask-image: linear-gradient(to right, rgba(0,0,0,.42) 0%, rgba(0,0,0,.5) 40%, #000 72%); } }
+:root[data-theme="light"] .hero-pin .lede { color: var(--k-ink); }
+
+/* Midnight, take two: a glowing lavender-to-periwinkle button with a star that glints on its corner, starlight linework on the icons, glints on the glass pane, and a few stars over the footer kites */
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary { position: relative; overflow: visible; border: 0 !important; color: #ffffff !important;
+  background: linear-gradient(135deg, #6a4ee0 0%, #4f5fe0 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 0 1px rgba(160, 140, 255, .35), 0 0 22px -4px rgba(130, 110, 255, .7), 0 10px 22px -14px rgba(30, 20, 110, .8) !important; transition: box-shadow .4s ease, filter .4s ease; }
+:root[data-theme="dark"][data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary { color: #150f38 !important; background: linear-gradient(135deg, #ddd2ff 0%, #b9a8ff 50%, #a3b9ff 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 0 26px -4px rgba(170, 150, 255, .75), 0 10px 22px -14px rgba(0, 0, 0, .7) !important; }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary:hover { transform: none; filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(180, 160, 255, .5), 0 0 34px -2px rgba(150, 130, 255, .85), 0 12px 26px -14px rgba(30, 20, 110, .8) !important; }
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary::after { content: ""; position: absolute; top: -6px; right: -5px; width: 13px; height: 13px; background: #ffffff; pointer-events: none;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 3px rgba(200, 180, 255, 1)); animation: mid-glint 3.4s ease-in-out infinite; }
+@keyframes mid-glint { 0%, 60%, 100% { transform: scale(.55) rotate(0deg); opacity: .7; } 75% { transform: scale(1.1) rotate(45deg); opacity: 1; } 88% { transform: scale(.8) rotate(90deg); opacity: .9; } }
+/* the kite mark by the name catches the light now and then */
+:root[data-accent="magenta"] .hero-name .kite-mark { box-shadow: 0 0 10px rgba(170, 150, 255, .8); animation: mid-mark 4s ease-in-out infinite; }
+@keyframes mid-mark { 0%, 100% { box-shadow: 0 0 6px rgba(170, 150, 255, .45); } 50% { box-shadow: 0 0 16px rgba(190, 170, 255, 1); } }
+/* work cards glow faintly when you hover */
+:root[data-accent="magenta"] .work-card:hover { box-shadow: 0 0 0 1px rgba(150, 130, 255, .35), 0 0 34px -8px rgba(130, 110, 255, .55), var(--k-shadow-lg); }
+/* How I work icons: starlight linework, lavender, periwinkle and pale orchid, with a soft glow that breathes */
+:root[data-accent="magenta"] .principle .p-doodle { box-shadow: inset 0 0 0 1px rgba(190, 178, 255, .32), inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 22px -8px rgba(140, 120, 255, .7), 0 10px 20px -12px rgba(30, 24, 100, .8) !important; }
+:root[data-accent="magenta"] .principle .p-doodle path { filter: drop-shadow(0 0 2px rgba(200, 185, 255, .8)); }
+:root[data-accent="magenta"] .principle:hover .p-doodle { box-shadow: inset 0 0 0 1px rgba(200, 188, 255, .5), 0 0 30px -4px rgba(150, 130, 255, .85) !important; }
+/* the glass pane: two small glints in its corners */
+:root[data-accent="magenta"] .sketch-page { position: relative; }
+:root[data-accent="magenta"] .sketch-page::before, :root[data-accent="magenta"] .sketch-page::after { content: ""; position: absolute; width: 12px; height: 12px; background: #ffffff; pointer-events: none; z-index: 2;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px rgba(200, 180, 255, 1)); animation: mid-glint 4.2s ease-in-out infinite; }
+:root[data-accent="magenta"] .sketch-page::before { top: 18px; right: 22px; }
+:root[data-accent="magenta"] .sketch-page::after { bottom: 22px; left: 26%; width: 8px; height: 8px; animation-delay: 2.1s; }
+:root[data-accent="magenta"] .sk-n { filter: drop-shadow(0 0 6px rgba(190, 170, 255, .55)); }
+/* a few stars over the footer kites */
+:root[data-accent="magenta"] .talk-area::before { content: ""; position: absolute; inset: 0 0 30% 40%; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(1.6px 1.6px at 12% 22%, #fff 50%, transparent 100%), radial-gradient(1.2px 1.2px at 34% 8%, #fff 50%, transparent 100%), radial-gradient(1.8px 1.8px at 58% 30%, #fff 50%, transparent 100%), radial-gradient(1.2px 1.2px at 76% 12%, #fff 50%, transparent 100%), radial-gradient(1.5px 1.5px at 91% 40%, #fff 50%, transparent 100%), radial-gradient(1.2px 1.2px at 46% 52%, #fff 50%, transparent 100%);
+  opacity: .0; animation: mid-stars 5s ease-in-out infinite; }
+:root[data-theme="dark"][data-accent="magenta"] .talk-area::before { opacity: .8; }
+:root[data-theme="light"][data-accent="magenta"] .talk-area::before { filter: invert(1) hue-rotate(200deg) brightness(.6); }
+@keyframes mid-stars { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { :root[data-accent="magenta"] :is(.k-btn--primary::after, .hero-name .kite-mark, .sketch-page::before, .sketch-page::after, .talk-area::before) { animation: none; } }
 </style>
 
 <div class="loader" aria-hidden="true"><div class="loader-inner"><span class="kite-mark"></span><span class="loader-name"><span>Sanjana Palisetti</span></span></div></div>
@@ -1332,8 +1376,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="hero-ground" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy" id="heroCopy">
-        <p class="hero-status"><i aria-hidden="true"></i><span><b>Open to work</b></span></p>
-        <p class="hero-name"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti <span>Product · Payments · UX</span></p>
+        <p class="hero-name"><span class="kite-mark" aria-hidden="true"></span>Sanjana Palisetti <small class="otw"><i aria-hidden="true"></i>Open to work</small> <span>Product · Payments · UX</span></p>
         <h1>I do the thinking <span style="white-space:nowrap">so your customers</span> <em>don’t have to.</em></h1>
         <p class="lede"><span class="not-phone">I’ve been the engineer, the UX owner and the person in the compliance review, so I can sketch the screen, question the API and explain the rule in the same meeting. </span>I notice the small details customers feel but never mention. Help me help you build products that are loved &amp; last.</p>
         <div class="cta-row">
@@ -1440,7 +1483,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   <div class="band reasons-band">
     <div class="wrap">
       <div class="reasons" id="reasons">
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="luxGold" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fbefc9"/><stop offset=".5" stop-color="#dcb86a"/><stop offset="1" stop-color="#f3dca4"/></linearGradient><linearGradient id="luxCopper" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fbd9bf"/><stop offset=".5" stop-color="#d28f62"/><stop offset="1" stop-color="#f1c3a0"/></linearGradient><linearGradient id="luxRose" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fde3dc"/><stop offset=".5" stop-color="#d79f94"/><stop offset="1" stop-color="#f3cdc4"/></linearGradient><filter id="skWobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs></svg>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="luxGold" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#f4efff"/><stop offset=".5" stop-color="#bba8ff"/><stop offset="1" stop-color="#e6ddff"/></linearGradient><linearGradient id="luxCopper" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#eef4ff"/><stop offset=".5" stop-color="#9db6ff"/><stop offset="1" stop-color="#dbe6ff"/></linearGradient><linearGradient id="luxRose" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" stop-color="#fbefff"/><stop offset=".5" stop-color="#d2a9f2"/><stop offset="1" stop-color="#f2e1ff"/></linearGradient><filter id="skWobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs></svg>
         <div class="reasons-head">
           <span class="k-eyebrow">Still deciding?</span>
           <h2>Need more reasons? Here are nine.</h2>
