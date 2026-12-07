@@ -748,6 +748,8 @@ p { margin: 0; }
 .role-line span { font: 400 var(--k-text-xs)/1.4 var(--k-font-mono); color: var(--k-subtle); font-variant-numeric: tabular-nums; }
 .resume h3 { font: 600 var(--k-text-sm)/1.3 var(--k-font-body); color: var(--k-ink); margin-top: 6px; }
 .resume b { color: var(--k-ink); font-weight: 600; }
+.resume .row { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: var(--k-text-sm); color: var(--k-muted); }
+.resume .row h3 { margin-top: 10px; }
 
 
 /* Loader: the diamond spins in, then the name slides out from behind it */
@@ -1321,7 +1323,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <a class="k-btn k-btn--primary" href="mailto:sanjana.palisetti.pm@gmail.com" data-copy="sanjana.palisetti.pm@gmail.com" data-done="Email copied">Reach out</a>
           <a class="k-btn k-btn--secondary" href="#work">See my work <span class="k-arrow"></span></a>
         </div>
-        <p class="hero-status"><i aria-hidden="true"></i><span><b>Open to work</b> · product manager roles in the US</span></p>
+        <p class="hero-status"><i aria-hidden="true"></i><span><b>Open to work</b></span></p>
       </div>
       <div class="fan-slot" id="fanSlot" aria-hidden="true"></div>
     </div>
@@ -1463,7 +1465,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       <div class="bento">
         <div class="k-card tile s4">
           <p class="big">I’m an engineer who kept drifting toward the product questions. Why are people dropping off here? What should this screen actually say?</p>
-          <p>I spent four years as an engineer in Bengaluru, most of it building payment products at PayGlocal, where I ended up running the UI team and making the product and UX calls on the things merchants touch. In 2026 I moved to Connecticut, and now I’m looking for my first product manager role in the US.</p>
+          <p>I spent four years as an engineer in Bengaluru, most of it building payment products at PayGlocal, where I ended up running the UI team and making the product and UX calls on the things merchants touch. In 2026 I moved to Connecticut, and now I’m looking for product manager roles in the US.</p>
         </div>
         <div class="k-card tile tile--accent s2">
           <span class="k-eyebrow">Right now</span>
@@ -1572,7 +1574,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     <div class="section-head" style="margin-bottom:0">
       <span class="k-eyebrow">PayGlocal · 2022–2025</span>
       <h1>Selected work</h1>
-      <p>Four products from my time at PayGlocal, which helps Indian businesses get paid from abroad. Each one covers the problem, what I did and what changed.</p>
+      <p>Four products from my time at PayGlocal, which helps Indian businesses get paid from abroad and reports over $4B processed. Each one covers the problem, what I did and what changed.</p>
     </div>
   </div>
 
@@ -1611,7 +1613,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <dl class="tldr">
           <div><dt>Problem</dt><dd>Signing up took a salesperson, a chain of emails and at least two weeks. Merchants who would rather do it themselves had no way to.</dd></div>
           <div><dt>I did</dt><dd>Rebuilt the path from landing page to first login as one self-serve flow that asks only what each business type needs.</dd></div>
-          <div><dt>Result</dt><dd>Merchants signing up in under 15 minutes, without waiting on a salesperson’s calendar.</dd></div>
+          <div><dt>Result</dt><dd>Merchants go from starting sign-up to an account they can transact from in under 15 minutes, without waiting on a salesperson’s calendar.</dd></div>
         </dl>
         <h3>The problem: two weeks before a merchant saw the product</h3>
         <p><strong>Onboarding ran on people, not on product.</strong> A salesperson collected details in person or over calls, then operations chased documents by email and ran the checks. Two weeks was the minimum. For freelancers and sole proprietors, who prefer to sign up on their own, there were simply too many to reach one by one.</p>
@@ -1626,14 +1628,14 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <h3>How we launched: lowest risk first</h3>
         <p><strong>We started with freelancers and sole proprietors.</strong> They are low risk, used to signing up on their own, and there were plenty of them to learn from. I suggested the segment; the phasing came from working it through with the CTO.</p>
         <h3>What changed</h3>
-        <p><strong>Merchants signed up in under 15 minutes.</strong> With targeted pages and ads in place, sign-ups began arriving without a salesperson in the loop. Support tickets and turnaround time fell.</p>
+        <p><strong>Merchants reached an account they could transact from in under 15 minutes.</strong> With targeted pages and ads in place, sign-ups began arriving without a salesperson in the loop. Support tickets and turnaround time fell.</p>
       </div>
       <div class="case-art">
         <div class="shot-grid shot-grid--2">
           <button class="shot-cell" type="button" data-full="shots/login-ba.jpg" data-title="Login, before and after: one entry point with password, OTP, Google or Meta."><img src="shots/login-ba.jpg" alt="Login, before and after: one entry point with password, OTP, Google or Meta." width="1800" height="1000" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/onb.jpg" data-title="Self-serve onboarding for multi-currency accounts, with progress across every step."><img src="shots/onb.jpg" alt="Self-serve onboarding for multi-currency accounts, with progress across every step." width="1800" height="1000" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>15 min</b><span>or less to sign up, down from two weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>audiences, each with its own landing page</span></div></div>
+        <div class="case-stats"><div class="stat"><b>15 min</b><span>or less from sign-up to a transaction-ready account, down from at least two weeks</span></div><div class="stat"><b>4</b><span>business types, each with its own journey</span></div><div class="stat"><b>3</b><span>audiences, each with its own landing page</span></div></div>
       </div>
     </article>
 
@@ -1662,13 +1664,13 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
           <button class="shot-cell" type="button" data-full="shots/risk.jpg" data-title="The risk review screen: an overall score, the sources found, and one card per automated check."><img src="shots/risk.jpg" alt="The risk review screen: an overall score, the sources found, and one card per automated check." width="1800" height="863" loading="lazy"></button>
           <button class="shot-cell" type="button" data-full="shots/risk-reject.jpg" data-title="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score."><img src="shots/risk-reject.jpg" alt="Rejecting a merchant asks for a reason and lets the reviewer adjust the risk category and score." width="1800" height="855" loading="lazy"></button>
         </div>
-        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks on every merchant</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
+        <div class="case-stats"><div class="stat"><b>6</b><span>automated checks</span></div><div class="stat"><b>Live</b><span>in production for automated onboarding</span></div></div>
       </div>
     </article>
 
     <article class="case" id="payflow">
       <div class="case-copy">
-        <span class="k-eyebrow">Senior Software Developer · 2022–2025</span>
+        <span class="k-eyebrow">Senior Software Development Engineer · 2022–2025</span>
         <h2>International checkout</h2>
         <dl class="tldr">
           <div><dt>Problem</dt><dd>A checkout fails quietly. The customer leaves, and all anyone sees is an abandoned page.</dd></div>
@@ -1733,14 +1735,14 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
 
   <div class="band band--alt">
     <div class="wrap">
-      <div class="section-head"><span class="k-eyebrow">Also at PayGlocal</span><h2>Smaller things I owned</h2></div>
+      <div class="section-head"><span class="k-eyebrow">Also owned</span><h2>More from PayGlocal</h2></div>
       <ul class="also">
         <li><strong>payglocal.in redesign</strong><span>Design and content for the company website, the top of the onboarding and sales funnel.</span></li>
         <li><strong>Enterprise payment flows</strong><span>Saved-card, digital mandate and insurance split-payment flows, reviewed directly with large clients.</span></li>
         <li><strong>Clickstream analytics</strong><span>The drop-off logging behind the checkout’s UX changes, reused across teams.</span></li>
         <li><strong>Chargeback 2.0</strong><span>Led the requirements, information architecture and UX. It cut manual work for the operations team.</span></li>
         <li><strong>PayGlocal Status</strong><span>A service-status product I took from requirements and competitor research to a full-stack build on my own.</span></li>
-        <li><strong>UI team lead</strong><span>Led 5–6 UI engineers and a designer: roadmap, design reviews, hiring and UI quality.</span></li>
+        <li><strong>UI team lead</strong><span>Led a 6-person UI team and a designer: roadmap, design reviews, hiring and UI quality.</span></li>
       </ul>
     </div>
   </div>
@@ -2281,63 +2283,42 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         <h1>Sanjana Palisetti</h1>
         <div class="contact"><span>Danbury, Connecticut · open to relocating</span><span class="email-text">sanjana.palisetti.pm@gmail.com</span><a href="https://www.linkedin.com/in/sanjana-palisetti-968a87182/" target="_blank" rel="noopener">linkedin.com/in/sanjana-palisetti-968a87182</a></div>
       </header>
-
       <section>
         <h2>Summary</h2>
-        <p>Product-minded engineering leader from cross-border payments. At PayGlocal I went from frontend engineer to engineering manager and owned the product direction and UX of merchant-facing products, including a rebuild of merchant onboarding from a two-week, email-driven process into a self-serve flow merchants could finish in as little as 15 minutes. Moving into product management, where engineering fluency, UX judgment and payments knowledge meet.</p>
+        <p>Engineering manager moving into product management, with <b>3+ years in fintech making regulated payment flows simple to use</b>: owned requirements, UX and delivery for self-serve onboarding, checkout, drop-off analytics and risk review products.</p>
       </section>
-
       <section>
         <h2>Experience</h2>
-        <div class="role-line"><strong>PayGlocal · Bengaluru, India</strong><span>Mar 2022 – Sep 2025</span></div>
-        <div class="role-line"><span style="font-family:var(--k-font-body);font-size:var(--k-text-sm);color:var(--k-ink)">Engineering Manager, Product &amp; Frontend</span><span>May 2025 – Sep 2025</span></div>
-        <div class="role-line"><span style="font-family:var(--k-font-body);font-size:var(--k-text-sm);color:var(--k-ink)">Senior Software Developer</span><span>Mar 2022 – May 2025</span></div>
-
-        <h3>Merchant onboarding, underwriting and dashboard</h3>
+        <div class="row"><h3>PayGlocal</h3><span>Bengaluru, India</span></div>
+        <div class="row"><span><b>Engineering Manager</b></span><span>May 2025 – Sep 2025</span></div>
+        <div class="row"><span><b>Senior Software Development Engineer</b></span><span>Mar 2022 – May 2025</span></div>
         <ul>
-          <li>Rebuilt merchant onboarding from a ~2-week, sales-mediated email process into structured self-service with a journey for each business type; multi-currency merchants could activate in <b>as little as 15 minutes</b>, support tickets fell, and the multi-currency accounts business grew again.</li>
-          <li>Took on the next bottleneck, manual risk review: wrote requirements and owned the UX for an AI-assisted merchant risk underwriting platform, now in production for automated onboarding.</li>
-          <li>Designed unified login: entry that adapts to referral source and new or returning users, three sign-in methods, and full edge-case flows.</li>
-          <li>Led the merchant dashboard redesign: role-based, merchant-type-aware and feature-gated, with a payment timeline that tells merchants what to do next.</li>
-          <li>Launched in phases, starting with the lowest-risk group (new multi-currency merchants) before moving existing merchants over.</li>
+          <li>Cut merchant onboarding from <b>2+ weeks to under 15 minutes</b> from sign-up to a transaction-ready account, replacing a sales-led process with a self-serve flow; support tickets fell and the multi-currency accounts line returned to growth.</li>
+          <li>Shipped <b>unified login</b> for merchants, internal teams, banks and partners: <b>3 sign-in methods</b> (password, email OTP, Google and Meta), account lock and recovery flows, and entry that adapts to referral source and to new or returning users, backward compatible with existing accounts.</li>
+          <li>Designed <b>team and access management</b> for the merchant dashboard: invites, custom roles built from policies, and time-limited access for merchants and partners such as auditors.</li>
+          <li>Owned UX and feature requirements for an <b>LLM-assisted merchant risk review tool</b>, live in production: one risk score, <b>6 automated checks</b>, reviewer override with reasons, admin-only score weights and three levels of escalation.</li>
+          <li>Defined onboarding journeys for <b>4 business types</b>, pre-filling fetched data and moving video KYC to after first access; proposed the low-risk, high-volume launch segment for a phased rollout.</li>
+          <li>Launched <b>3 audience-specific landing pages</b> with the CTO and redesigned payglocal.in, opening a self-serve sign-up channel for freelancers and sole proprietors.</li>
+          <li>Led the merchant dashboard redesign, shipped in full including mobile; navigation and features adapt to merchant type, enabled products and onboarding state.</li>
+          <li>Owned UX for the <b>live international checkout</b>: failure and pending screens, retry strategy, card-detail disclosure and currency-conversion journeys.</li>
+          <li>Designed and built the browser side of <b>Synapse</b>, privacy-safe click analytics with no personal data leaving the page; adopted by merchants and engineers to find where customers drop off.</li>
+          <li>Designed custom payment flows (saved cards, mandates, split payments) and reviewed them directly with large enterprise clients before build.</li>
+          <li>Led requirements, information architecture and UX for <b>Chargeback 2.0</b>, reducing manual work for operations; built <b>PayGlocal Status</b>, a service status page, solo from requirements to full-stack delivery.</li>
+          <li>Led a <b>6-person UI team</b> and a UX designer: roadmap, hiring, design reviews and UI quality.</li>
         </ul>
-
-        <h3>Payflow, hosted international checkout</h3>
-        <ul>
-          <li>Owned UX decisions on PayGlocal’s live checkout: status and recovery screens, retry strategy, card-detail disclosure, and currency journeys (preselected currency, forced USD, domestic and prepaid card paths).</li>
-          <li>Built privacy-safe clickstream analytics as a React hook with no personal data; it became one of the main tools teams used to find customer drop-offs.</li>
-          <li>Designed client-specific payment flows reviewed directly with enterprise clients: saved cards, digital mandates, insurance split payments.</li>
-        </ul>
-
-        <h3>Also</h3>
-        <ul>
-          <li>PayGlocal Status, solo from requirements to full-stack build · Chargeback 2.0 requirements, IA and UX · payglocal.in redesign.</li>
-          <li>Led a UI team of 5–6 engineers and a designer: roadmap, design reviews, hiring and UI quality.</li>
-        </ul>
-
-        <div class="role-line" style="margin-top:10px"><strong>Publicis Sapient · Bengaluru, India</strong><span>Jul 2021 – Mar 2022</span></div>
-        <div class="role-line"><span style="font-family:var(--k-font-body);font-size:var(--k-text-sm);color:var(--k-ink)">Associate Software Development Engineer</span><span></span></div>
-        <ul><li>Built React features for U.S. Bank inside an enterprise engineering and code-review process.</li></ul>
+        <div class="row"><h3>Publicis Sapient</h3><span>Bengaluru, India</span></div>
+        <div class="row"><span><b>Associate Software Development Engineer</b></span><span>Jul 2021 – Mar 2022</span></div>
+        <ul><li>Built and shipped React frontend features for <b>U.S. Bank</b> within an enterprise-scale engineering and code-review process.</li></ul>
       </section>
-
-      <section>
-        <h2>Projects</h2>
-        <ul>
-          <li><b>Kite UI</b>: a design system for fintech interfaces, tokens and 22 components, light and dark themes. Powers this site.</li>
-          <li><b>Job-search workflow</b>: a daily industry brief, a business-model quiz and a tracking dashboard, built with Claude.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Skills</h2>
-        <p><b>Product:</b> PRDs, user segmentation, prioritization, phased rollouts, funnel and clickstream analysis, Figma.<br>
-        <b>Domain:</b> cross-border payments, checkout, merchant onboarding, KYC and risk, multi-currency accounts.<br>
-        <b>Technical:</b> React, TypeScript, JavaScript, frontend architecture, REST APIs, SQL.</p>
-      </section>
-
       <section>
         <h2>Education</h2>
-        <div class="role-line"><strong>B.Tech, Computer Science &amp; Engineering · NIT Surathkal</strong><span>2017 – 2021</span></div>
+        <div class="row"><span><b>NIT Surathkal</b> · B.Tech, Computer Science &amp; Engineering</span><span>2017 – 2021</span></div>
+      </section>
+      <section>
+        <h2>Skills</h2>
+        <p><b>Product:</b> Requirements and PRDs, user segmentation, prioritization, phased rollouts, funnel and drop-off analytics, SQL, Figma</p>
+        <p><b>Domain:</b> Payments, checkout, self-serve onboarding, KYC and compliance, risk underwriting, authentication, role-based access</p>
+        <p><b>Technical:</b> React, TypeScript, JavaScript, Next.js, frontend architecture, REST APIs, SQL</p>
       </section>
     </article>
   </div>
