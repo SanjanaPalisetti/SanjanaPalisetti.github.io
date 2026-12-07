@@ -1423,6 +1423,11 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
   :root:not([data-theme="dark"])[data-accent="magenta"] .reasons-card p { color: #3d4166; }
   :root:not([data-theme="dark"])[data-accent="magenta"] .reasons-link { color: #5a40c2 !important; text-decoration-color: rgba(90, 64, 194, .45) !important; }
   :root:not([data-theme="dark"])[data-accent="magenta"] .rs-sky { --rs-line: rgba(84, 64, 196, .2); --rs-hi: #5a43d6; --rs-dim: rgba(84, 64, 196, .32); --rs-glow: rgba(120, 96, 255, .5); --rs-text: #5a40c2; } }
+
+/* No star effects in Midnight: no glints on the button or the glass pane */
+:root[data-accent="magenta"] :is(.site-footer, section:not([data-view="kite"])) .k-btn--primary::after, :root[data-accent="magenta"] .sketch-page::before, :root[data-accent="magenta"] .sketch-page::after { display: none; content: none; }
+/* the resume page sits in the middle of the page */
+.resume { margin-inline: auto; }
 </style>
 
 <div class="loader" aria-hidden="true"><div class="loader-inner"><span class="kite-mark"></span><span class="loader-name"><span>Sanjana Palisetti</span></span></div></div>
@@ -2752,8 +2757,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
     'vec2 hd=s0+dr*(ph/.05)*.42;vec2 rel=(u-hd)*asp;float al=dot(rel,dr*asp/length(dr*asp));float pe=length(rel-al*dr*asp/length(dr*asp));' +
     'float fall=step(ph,.05)*step(h(vec2(k,5.)),.8)*smoothstep(.0035,0.,pe)*smoothstep(-.16,0.,al)*step(al,.002)*(1.-ph/.05);' +
     'vec3 tint=mix(vec3(.78,.74,1.),clamp(c*2.4+vec3(.25,.22,.4),0.,1.),.55);' +
-    'if(lm<.5){c+=vec3(.55,.5,1.)*band*.1;c+=tint*st*vis*.95;c+=tint*fall;}' +
-    'else{c=mix(c,vec3(1.,.98,1.),clamp(st*vis*.75,0.,1.));c+=vec3(.25,.2,.45)*band*.06;}}' +
+    '}' +
     'gl_FragColor=vec4(c,1.);}';
   var fxMode = 0;
   function hex3(v) { var m = /^#([0-9a-f]{6})$/i.exec(v); var n = m ? parseInt(m[1], 16) : 0xffffff; return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
@@ -2798,7 +2802,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
       if (o.el.closest('[hidden]') || o.el.style.opacity === '0') return;
       var gl = o.gl; live = true;
       /* the stars need real pixels, so Midnight draws at screen resolution; the other themes are soft and draw small */
-      var bx = o.el.getBoundingClientRect(), k = fxMode === 3 ? Math.min(1.5, window.devicePixelRatio || 1) : 0, Wt = k ? Math.min(2200, Math.round(bx.width * k)) : 320, Ht = k ? Math.min(1400, Math.round(bx.height * k)) : 200;
+      var bx = o.el.getBoundingClientRect(), k = 0, Wt = k ? Math.min(2200, Math.round(bx.width * k)) : 320, Ht = k ? Math.min(1400, Math.round(bx.height * k)) : 200;
       if (Wt > 0 && Ht > 0 && (o.cv.width !== Wt || o.cv.height !== Ht)) { o.cv.width = Wt; o.cv.height = Ht; gl.viewport(0, 0, Wt, Ht); gl.uniform2f(gl.getUniformLocation(o.pr, 'r'), Wt, Ht); }
       gl.uniform1f(gl.getUniformLocation(o.pr, 'sc'), k || 1); gl.uniform1f(gl.getUniformLocation(o.pr, 'lm'), lightMode ? 1 : 0);
       gl.uniform1f(gl.getUniformLocation(o.pr, 't'), ms / 1000 * 5.5); gl.uniform1f(gl.getUniformLocation(o.pr, 'm'), fxMode);
@@ -2899,7 +2903,7 @@ section[data-view="home"] .principle p { font-size: var(--k-text-base, 1rem); }
         g.addColorStop(0, 'rgba(' + c + ',1)'); g.addColorStop(.1, 'rgba(' + c + ',.85)'); g.addColorStop(.22, 'rgba(' + c + ',.18)'); g.addColorStop(.5, 'rgba(' + c + ',.04)'); g.addColorStop(1, 'rgba(' + c + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return k; }); sprites.dark = dark; }
     function seedStars() { stars = []; var v = root.getAttribute('data-mid-sky') || 'a', x0 = v === 'now' ? 0 : W * .36, y1 = v === 'now' ? .94 : .72, n = Math.round((W - x0) * H * y1 / 7000); for (var i = 0; i < n; i++) stars.push({ x: x0 + Math.random() * (W - x0), y: H * .04 + Math.random() * H * (y1 - .04), r: 1 + Math.pow(Math.random(), 3) * 2.4, ph: Math.random() * 6.28, sp: .3 + Math.random() * .9, z: .3 + Math.random() * .7, c: Math.floor(Math.random() * 4) }); }
     function sky(tt, dt) {
-      if (root.getAttribute('data-accent') !== 'magenta') return;
+      return; /* Midnight has no stars in the footer now */
       var dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
       if (!stars.length) seedStars(); if (!sprites || sprites.dark !== dark) makeSprites(dark);
       if (root.getAttribute('data-mid-sky') !== stars.v) { seedStars(); stars.v = root.getAttribute('data-mid-sky'); }
